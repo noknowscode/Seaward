@@ -1,0 +1,500 @@
+﻿<Page x:Class="UnoSurvey.Presentation.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:c="using:UnoSurvey.Controls"
+      xmlns:uen="using:Uno.Extensions.Navigation.UI"
+      xmlns:utu="using:Uno.Toolkit.UI"
+      Background="{StaticResource PaperBrush}"
+      Foreground="{StaticResource InkBrush}"
+      NavigationCacheMode="Required">
+
+  <Page.Resources>
+    <c:BoolToObjectConverter x:Key="ActiveDotFill"
+                             FalseValue="{StaticResource ClearBrush}"
+                             TrueValue="{StaticResource SeaInkBrush}" />
+    <c:BoolToObjectConverter x:Key="ActiveViewFont"
+                             FalseValue="{StaticResource PlexSans}"
+                             TrueValue="{StaticResource PlexSansSemiBold}" />
+    <Style x:Key="SheetFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+      <Setter Property="Background" Value="{StaticResource PaperHiBrush}" />
+      <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="18,16,18,14" />
+      <Setter Property="MinWidth" Value="260" />
+    </Style>
+  </Page.Resources>
+
+  <Grid x:Name="Shell"
+        utu:SafeArea.Insets="VisibleBounds"
+        uen:Region.Attached="True">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition x:Name="SidebarColumn" Width="232" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <VisualStateManager.VisualStateGroups>
+      <VisualStateGroup x:Name="Layout">
+        <VisualState x:Name="Narrow">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="0" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="Sidebar.Visibility" Value="Collapsed" />
+            <Setter Target="SidebarColumn.Width" Value="0" />
+            <Setter Target="AppBar.Visibility" Value="Visible" />
+            <Setter Target="BottomTabs.Visibility" Value="Visible" />
+          </VisualState.Setters>
+        </VisualState>
+        <VisualState x:Name="Wide">
+          <VisualState.StateTriggers>
+            <AdaptiveTrigger MinWindowWidth="840" />
+          </VisualState.StateTriggers>
+          <VisualState.Setters>
+            <Setter Target="Sidebar.Visibility" Value="Visible" />
+            <Setter Target="SidebarColumn.Width" Value="232" />
+            <Setter Target="AppBar.Visibility" Value="Collapsed" />
+            <Setter Target="BottomTabs.Visibility" Value="Collapsed" />
+          </VisualState.Setters>
+        </VisualState>
+      </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+
+    <!--  ============================================================ Sidebar (≥ 840)  -->
+    <Grid x:Name="Sidebar"
+          Grid.RowSpan="3"
+          Background="{StaticResource SidebarBrush}">
+      <Border Width="1"
+              HorizontalAlignment="Right"
+              Background="{StaticResource LineBrush}" />
+      <Grid Padding="14,26,14,18" RowSpacing="0">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Brand  -->
+        <StackPanel Margin="10,0,0,0"
+                    Orientation="Horizontal"
+                    Spacing="12">
+          <c:BrandMark VerticalAlignment="Center" />
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock x:Uid="App_Name"
+                       Style="{StaticResource BrandTextStyle}"
+                       Text="Uno Survey" />
+            <TextBlock x:Uid="App_Vessel"
+                       Style="{StaticResource SmallTextStyle}"
+                       Text="RV Laurentide" />
+          </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="0,30,0,12"
+                      HorizontalScrollMode="Disabled"
+                      VerticalScrollBarVisibility="Hidden">
+          <StackPanel Spacing="0">
+            <TextBlock x:Uid="Nav_Workspace"
+                       Margin="10,0,0,10"
+                       Style="{StaticResource EyebrowTextStyle}"
+                       Text="WORKSPACE" />
+            <utu:TabBar x:Name="SideTabs"
+                        uen:Region.Attached="True"
+                        AutomationProperties.Name="Workspace"
+                        Style="{StaticResource SidebarTabBarStyle}">
+              <utu:TabBarItem uen:Region.Name="Today"
+                              AutomationProperties.Name="Today"
+                              Style="{StaticResource SideTabItemStyle}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <c:LineIcon Data="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5l2.5 -2.5M4 12l1.5 1.5l2.5 -2.5M4 18l1.5 1.5l2.5 -2.5" />
+                  <TextBlock x:Uid="Nav_Today"
+                             Grid.Column="1"
+                             Style="{StaticResource NavTextStyle}"
+                             Text="Today" />
+                  <TextBlock Grid.Column="2"
+                             VerticalAlignment="Center"
+                             Style="{StaticResource CountTextStyle}"
+                             Text="{Binding Views.ToDo}" />
+                </Grid>
+              </utu:TabBarItem>
+              <utu:TabBarItem uen:Region.Name="Plan"
+                              AutomationProperties.Name="Station plan"
+                              Style="{StaticResource SideTabItemStyle}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <c:LineIcon Data="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M17.66 16.66l-4.25 4.24a2 2 0 0 1 -2.82 0l-4.25 -4.24a8 8 0 1 1 11.32 0z" />
+                  <TextBlock x:Uid="Nav_Plan"
+                             Grid.Column="1"
+                             Style="{StaticResource NavTextStyle}"
+                             Text="Station plan" />
+                  <TextBlock Grid.Column="2"
+                             VerticalAlignment="Center"
+                             Style="{StaticResource CountTextStyle}"
+                             Text="14" />
+                </Grid>
+              </utu:TabBarItem>
+              <utu:TabBarItem uen:Region.Name="Windows"
+                              AutomationProperties.Name="Working windows"
+                              Style="{StaticResource SideTabItemStyle}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <c:LineIcon Data="M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6" />
+                  <TextBlock x:Uid="Nav_Windows"
+                             Grid.Column="1"
+                             Style="{StaticResource NavTextStyle}"
+                             Text="Windows" />
+                </Grid>
+              </utu:TabBarItem>
+              <utu:TabBarItem uen:Region.Name="Along"
+                              AutomationProperties.Name="Survey lines"
+                              Style="{StaticResource SideTabItemStyle}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <c:LineIcon Data="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 19h4.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h3.5" />
+                  <TextBlock x:Uid="Nav_Lines"
+                             Grid.Column="1"
+                             Style="{StaticResource NavTextStyle}"
+                             Text="Survey lines" />
+                  <TextBlock Grid.Column="2"
+                             VerticalAlignment="Center"
+                             Style="{StaticResource CountTextStyle}"
+                             Text="3" />
+                </Grid>
+              </utu:TabBarItem>
+              <utu:TabBarItem uen:Region.Name="Casts"
+                              AutomationProperties.Name="Casts and data"
+                              Style="{StaticResource SideTabItemStyle}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <c:LineIcon Data="M3 3v18h18M7 15l4 -4l3 3l5 -6" />
+                  <TextBlock x:Uid="Nav_Casts"
+                             Grid.Column="1"
+                             Style="{StaticResource NavTextStyle}"
+                             Text="Casts and data" />
+                  <TextBlock Grid.Column="2"
+                             VerticalAlignment="Center"
+                             Style="{StaticResource CountTextStyle}"
+                             Text="11" />
+                </Grid>
+              </utu:TabBarItem>
+              <utu:TabBarItem uen:Region.Name="Crew"
+                              AutomationProperties.Name="Crew"
+                              Style="{StaticResource SideTabItemStyle}">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <c:LineIcon Data="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                  <TextBlock x:Uid="Nav_Crew"
+                             Grid.Column="1"
+                             Style="{StaticResource NavTextStyle}"
+                             Text="Crew" />
+                  <TextBlock Grid.Column="2"
+                             VerticalAlignment="Center"
+                             Style="{StaticResource CountTextStyle}"
+                             Text="9" />
+                </Grid>
+              </utu:TabBarItem>
+            </utu:TabBar>
+
+            <!--  Saved views: filters over the plan and the casts  -->
+            <TextBlock x:Uid="Nav_Views"
+                       Margin="10,30,0,8"
+                       Style="{StaticResource EyebrowTextStyle}"
+                       Text="VIEWS" />
+            <Button AutomationProperties.Name="Saved view: slack water only"
+                    Command="{Binding ShowView}"
+                    CommandParameter="SlackOnly"
+                    Style="{StaticResource RowButtonStyle}">
+              <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Width="6"
+                           Height="6"
+                           VerticalAlignment="Center"
+                           Fill="{Binding Views.IsSlack, Converter={StaticResource ActiveDotFill}}" />
+                  <TextBlock x:Uid="View_Slack"
+                             FontFamily="{Binding Views.IsSlack, Converter={StaticResource ActiveViewFont}}"
+                             Style="{StaticResource NavPlainTextStyle}"
+                             Text="Slack water only" />
+                </StackPanel>
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource CountTextStyle}"
+                           Text="{Binding Views.Slack}" />
+              </Grid>
+            </Button>
+            <Button AutomationProperties.Name="Saved view: before the front"
+                    Command="{Binding ShowView}"
+                    CommandParameter="BeforeFront"
+                    Style="{StaticResource RowButtonStyle}">
+              <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Width="6"
+                           Height="6"
+                           VerticalAlignment="Center"
+                           Fill="{Binding Views.IsFront, Converter={StaticResource ActiveDotFill}}" />
+                  <TextBlock x:Uid="View_Front"
+                             FontFamily="{Binding Views.IsFront, Converter={StaticResource ActiveViewFont}}"
+                             Style="{StaticResource NavPlainTextStyle}"
+                             Text="Before the front" />
+                </StackPanel>
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource CountTextStyle}"
+                           Text="{Binding Views.Front}" />
+              </Grid>
+            </Button>
+            <Button AutomationProperties.Name="Saved view: casts awaiting QC"
+                    Command="{Binding ShowView}"
+                    CommandParameter="AwaitingQc"
+                    Style="{StaticResource RowButtonStyle}">
+              <Grid ColumnSpacing="8">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Width="6"
+                           Height="6"
+                           VerticalAlignment="Center"
+                           Fill="{Binding Views.IsQc, Converter={StaticResource ActiveDotFill}}" />
+                  <TextBlock x:Uid="View_Qc"
+                             FontFamily="{Binding Views.IsQc, Converter={StaticResource ActiveViewFont}}"
+                             Style="{StaticResource NavPlainTextStyle}"
+                             Text="Awaiting QC" />
+                </StackPanel>
+                <TextBlock Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Style="{StaticResource CountTextStyle}"
+                           Text="{Binding Views.AwaitingQc}" />
+              </Grid>
+            </Button>
+          </StackPanel>
+        </ScrollViewer>
+
+        <!--  On watch  -->
+        <Border Grid.Row="2"
+                Margin="0,0,0,16"
+                Padding="14,12,14,10"
+                Style="{StaticResource SheetStyle}"
+                Translation="0,0,8">
+          <StackPanel Spacing="8">
+            <TextBlock x:Uid="Watch_Title"
+                       Style="{StaticResource EyebrowTextStyle}"
+                       Text="ON WATCH" />
+            <ItemsRepeater ItemsSource="{Binding Watches}">
+              <ItemsRepeater.Layout>
+                <StackLayout Spacing="6" />
+              </ItemsRepeater.Layout>
+              <ItemsRepeater.ItemTemplate>
+                <DataTemplate>
+                  <Grid Height="24" ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Ellipse Width="6"
+                             Height="6"
+                             VerticalAlignment="Center"
+                             Fill="{Binding IsActive, Converter={StaticResource ActiveDotFill}}"
+                             Stroke="{StaticResource SeaInkBrush}"
+                             StrokeThickness="1" />
+                    <TextBlock Grid.Column="1"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource NavPlainTextStyle}"
+                               Text="{Binding Name}" />
+                    <TextBlock Grid.Column="2"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource MonoSmallTextStyle}"
+                               Text="{Binding Hours}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+          </StackPanel>
+        </Border>
+
+        <!--  Who is signed in + motion preference  -->
+        <Grid Grid.Row="3"
+              Padding="6,0,0,0"
+              ColumnSpacing="12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <Border Width="34"
+                  Height="34"
+                  Background="{StaticResource InkBrush}"
+                  CornerRadius="17">
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource PaperHiBrush}"
+                       Style="{StaticResource CastIdTextStyle}"
+                       Text="MM" />
+          </Border>
+          <StackPanel Grid.Column="1"
+                      VerticalAlignment="Center"
+                      Spacing="1">
+            <TextBlock Style="{StaticResource LabelStrongTextStyle}" Text="Matthew Mattei" />
+            <TextBlock x:Uid="User_Role"
+                       Style="{StaticResource SmallTextStyle}"
+                       Text="Chief scientist" />
+          </StackPanel>
+          <Button Grid.Column="2"
+                  AutomationProperties.Name="Settings"
+                  Style="{StaticResource QuietButtonStyle}">
+            <c:LineIcon Data="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6h8M16 6h4M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12h2M10 12h10M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18h11M19 18h1" Foreground="{StaticResource Ink2Brush}" />
+            <Button.Flyout>
+              <Flyout FlyoutPresenterStyle="{StaticResource SheetFlyoutPresenterStyle}" Placement="TopEdgeAlignedRight">
+                <StackPanel Spacing="6">
+                  <TextBlock x:Uid="Settings_Title"
+                             Style="{StaticResource EyebrowTextStyle}"
+                             Text="DISPLAY" />
+                  <ToggleSwitch x:Name="ReduceMotionWide"
+                                x:Uid="Settings_ReduceMotion"
+                                Header="Reduce motion"
+                                Toggled="OnReduceMotionToggled" />
+                  <TextBlock x:Uid="Settings_ReduceMotionHint"
+                             MaxWidth="240"
+                             Style="{StaticResource SmallTextStyle}"
+                             Text="Skips the entrance choreography and holds the compass card still between readings."
+                             TextWrapping="Wrap" />
+                </StackPanel>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <!--  ============================================================ Phone app bar (< 840)  -->
+    <Grid x:Name="AppBar"
+          Grid.Column="1"
+          Height="56"
+          Padding="16,0,12,0"
+          Visibility="Collapsed">
+      <StackPanel VerticalAlignment="Center"
+                  Orientation="Horizontal"
+                  Spacing="10">
+        <c:BrandMark Width="24" Height="24" />
+        <TextBlock x:Uid="App_NameShort"
+                   VerticalAlignment="Center"
+                   Style="{StaticResource BrandTextStyle}"
+                   Text="Uno Survey" />
+      </StackPanel>
+      <Button HorizontalAlignment="Right"
+              AutomationProperties.Name="Settings"
+              Padding="0"
+              Style="{StaticResource QuietButtonStyle}">
+        <Border Width="34"
+                Height="34"
+                Background="{StaticResource InkBrush}"
+                CornerRadius="17">
+          <TextBlock HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Foreground="{StaticResource PaperHiBrush}"
+                     Style="{StaticResource CastIdTextStyle}"
+                     Text="MM" />
+        </Border>
+        <Button.Flyout>
+          <Flyout FlyoutPresenterStyle="{StaticResource SheetFlyoutPresenterStyle}" Placement="BottomEdgeAlignedRight">
+            <StackPanel Spacing="6">
+              <TextBlock Style="{StaticResource LabelStrongTextStyle}" Text="Matthew Mattei" />
+              <TextBlock x:Uid="User_RoleVessel"
+                         Margin="0,0,0,8"
+                         Style="{StaticResource SmallTextStyle}"
+                         Text="Chief scientist · RV Laurentide" />
+              <ToggleSwitch x:Name="ReduceMotionNarrow"
+                            x:Uid="Settings_ReduceMotion2"
+                            Header="Reduce motion"
+                            Toggled="OnReduceMotionToggled" />
+            </StackPanel>
+          </Flyout>
+        </Button.Flyout>
+      </Button>
+    </Grid>
+
+    <!--  ============================================================ Content region  -->
+    <Grid x:Name="ContentRegion"
+          Grid.Row="1"
+          Grid.Column="1"
+          uen:Region.Attached="True"
+          uen:Region.Navigator="Visibility" />
+
+    <!--  ============================================================ Bottom tabs (< 840)  -->
+    <utu:TabBar x:Name="BottomTabs"
+                Grid.Row="2"
+                Grid.Column="1"
+                uen:Region.Attached="True"
+                AutomationProperties.Name="Destinations"
+                Style="{StaticResource BottomTabBarStyle}"
+                Visibility="Collapsed">
+      <utu:TabBarItem x:Uid="Tab_Today"
+                      uen:Region.Name="Today"
+                      AutomationProperties.Name="Today"
+                      Style="{StaticResource BottomTabItemStyle}"
+                      Tag="Today">
+        <c:LineIcon Data="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5l2.5 -2.5M4 12l1.5 1.5l2.5 -2.5M4 18l1.5 1.5l2.5 -2.5" />
+      </utu:TabBarItem>
+      <utu:TabBarItem x:Uid="Tab_Windows"
+                      uen:Region.Name="Windows"
+                      AutomationProperties.Name="Working windows"
+                      Style="{StaticResource BottomTabItemStyle}"
+                      Tag="Windows">
+        <c:LineIcon Data="M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6" />
+      </utu:TabBarItem>
+      <utu:TabBarItem x:Uid="Tab_Line"
+                      uen:Region.Name="Along"
+                      AutomationProperties.Name="Along the line"
+                      Style="{StaticResource BottomTabItemStyle}"
+                      Tag="Line">
+        <c:LineIcon Data="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 19h4.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h3.5" />
+      </utu:TabBarItem>
+      <!--
+        Sidebar-only destinations. Both TabBars must know every route, or the region treats a
+        sidebar request as local to the sidebar and the content never switches. Hidden on phone.
+      -->
+      <utu:TabBarItem uen:Region.Name="Plan" Visibility="Collapsed" />
+      <utu:TabBarItem uen:Region.Name="Casts" Visibility="Collapsed" />
+      <utu:TabBarItem uen:Region.Name="Crew" Visibility="Collapsed" />
+    </utu:TabBar>
+  </Grid>
+</Page>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!--
+    Microsoft ResX Schema
+
+    Version 2.0
+
+    The primary goals of this format is to allow a simple XML format
+    that is mostly human readable. The generation and parsing of the
+    various data types are done through the TypeConverter classes
+    associated with the data types.
+
+    Example:
+
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+
+    There are any number of "resheader" rows that contain simple
+    name/value pairs.
+
+    Each data row contains a name, and value. The row also contains a
+    type or mimetype. Type corresponds to a .NET class that support
+    text/value conversion through the TypeConverter architecture.
+    Classes that don't support this are serialized and stored with the
+    mimetype set.
+
+    The mimetype is used for serialized objects, and tells the
+    ResXResourceReader how to depersist the object. This is currently not
+    extensible. For a given mimetype the value must be set accordingly:
+
+    Note - application/x-microsoft.net.object.binary.base64 is the format
+    that the ResXResourceWriter will generate, however the reader can
+    read any of the formats listed below.
+
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ApplicationName" xml:space="preserve">
+    <value>Uno Survey</value>
+  </data>
+  <data name="Along_PageTitle.Text" xml:space="preserve">
+    <value>Le long de SL-04</value>
+  </data>
+  <data name="Along_Segmented.FirstLabel" xml:space="preserve">
+    <value>Température</value>
+  </data>
+  <data name="Along_Segmented.SecondLabel" xml:space="preserve">
+    <value>Échogramme</value>
+  </data>
+  <data name="Along_Segmented2.FirstLabel" xml:space="preserve">
+    <value>Température</value>
+  </data>
+  <data name="Along_Segmented2.SecondLabel" xml:space="preserve">
+    <value>Échogramme</value>
+  </data>
+  <data name="Along_Title.Text" xml:space="preserve">
+    <value>Le long de SL-04</value>
+  </data>
+  <data name="App_Name.Text" xml:space="preserve">
+    <value>Uno Survey</value>
+  </data>
+  <data name="App_NameShort.Text" xml:space="preserve">
+    <value>Uno Survey</value>
+  </data>
+  <data name="App_Vessel.Text" xml:space="preserve">
+    <value>NR Laurentide</value>
+  </data>
+  <data name="Binnacle_Heading.Text" xml:space="preserve">
+    <value>CAP · VRAI</value>
+  </data>
+  <data name="Binnacle_Heading2.Text" xml:space="preserve">
+    <value>CAP · VRAI</value>
+  </data>
+  <data name="Binnacle_NextStation.Text" xml:space="preserve">
+    <value>PROCHAINE STATION</value>
+  </data>
+  <data name="Casts_Title.Text" xml:space="preserve">
+    <value>Profils sur cette ligne</value>
+  </data>
+  <data name="Common_Retry.Content" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Common_Retry2.Content" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Common_Retry3.Content" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Common_Retry4.Content" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Legend_Between.Text" xml:space="preserve">
+    <value>Entre les profils ·</value>
+  </data>
+  <data name="Legend_Observed.Text" xml:space="preserve">
+    <value>Observé</value>
+  </data>
+  <data name="Legend_Planned.Text" xml:space="preserve">
+    <value>Planifié</value>
+  </data>
+  <data name="Legend_Predicted.Text" xml:space="preserve">
+    <value>Prédit</value>
+  </data>
+  <data name="Legend_Ship.Text" xml:space="preserve">
+    <value>navire</value>
+  </data>
+  <data name="Legend_Slack.Text" xml:space="preserve">
+    <value>Étale</value>
+  </data>
+  <data name="Legend_Weather.Text" xml:space="preserve">
+    <value>Limité par la météo</value>
+  </data>
+  <data name="Nav_Casts.Text" xml:space="preserve">
+    <value>Profils et données</value>
+  </data>
+  <data name="Nav_Crew.Text" xml:space="preserve">
+    <value>Équipage</value>
+  </data>
+  <data name="Nav_Lines.Text" xml:space="preserve">
+    <value>Lignes de levé</value>
+  </data>
+  <data name="Nav_Plan.Text" xml:space="preserve">
+    <value>Plan des stations</value>
+  </data>
+  <data name="Nav_Today.Text" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+  <data name="Nav_Views.Text" xml:space="preserve">
+    <value>VUES</value>
+  </data>
+  <data name="Nav_Windows.Text" xml:space="preserve">
+    <value>Fenêtres</value>
+  </data>
+  <data name="Nav_Workspace.Text" xml:space="preserve">
+    <value>ESPACE DE TRAVAIL</value>
+  </data>
+  <data name="Plan_Add.PlaceholderText" xml:space="preserve">
+    <value>Ajouter un événement</value>
+  </data>
+  <data name="Plan_AddHint.Text" xml:space="preserve">
+    <value>Vérifié selon les fenêtres</value>
+  </data>
+  <data name="Plan_Error.Text" xml:space="preserve">
+    <value>Impossible de bâtir le plan à partir des données de marée.</value>
+  </data>
+  <data name="Plan_Loading.Text" xml:space="preserve">
+    <value>Ajustement de la journée à la marée…</value>
+  </data>
+  <data name="Plan_Logged.Text" xml:space="preserve">
+    <value>consigné</value>
+  </data>
+  <data name="Plan_NoMatch.Text" xml:space="preserve">
+    <value>Rien au plan ne correspond. Retirez le filtre pour voir toute la journée.</value>
+  </data>
+  <data name="Plan_Title.Text" xml:space="preserve">
+    <value>Plan de la journée</value>
+  </data>
+  <data name="Plan_Title2.Text" xml:space="preserve">
+    <value>Plan de la journée</value>
+  </data>
+  <data name="Plan_Title3.Text" xml:space="preserve">
+    <value>Plan de la journée</value>
+  </data>
+  <data name="Settings_ReduceMotion.Header" xml:space="preserve">
+    <value>Réduire les animations</value>
+  </data>
+  <data name="Settings_ReduceMotion2.Header" xml:space="preserve">
+    <value>Réduire les animations</value>
+  </data>
+  <data name="Settings_ReduceMotionHint.Text" xml:space="preserve">
+    <value>Saute la chorégraphie d’entrée et garde la rose immobile entre les lectures.</value>
+  </data>
+  <data name="Settings_Title.Text" xml:space="preserve">
+    <value>AFFICHAGE</value>
+  </data>
+  <data name="Soon_Back.Text" xml:space="preserve">
+    <value>Retour à aujourd’hui</value>
+  </data>
+  <data name="Soon_Badge.Text" xml:space="preserve">
+    <value>À VENIR</value>
+  </data>
+  <data name="Tab_Line.Tag" xml:space="preserve">
+    <value>Ligne</value>
+  </data>
+  <data name="Tab_Today.Tag" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+  <data name="Tab_Windows.Tag" xml:space="preserve">
+    <value>Fenêtres</value>
+  </data>
+  <data name="Tide_Error.Text" xml:space="preserve">
+    <value>Marégraphe injoignable</value>
+  </data>
+  <data name="Tide_Error2.Text" xml:space="preserve">
+    <value>Marégraphe injoignable</value>
+  </data>
+  <data name="Tide_Loading.Text" xml:space="preserve">
+    <value>Lecture du marégraphe de Rimouski…</value>
+  </data>
+  <data name="Tide_Loading2.Text" xml:space="preserve">
+    <value>Lecture du marégraphe de Rimouski…</value>
+  </data>
+  <data name="Today_LogEvent.Text" xml:space="preserve">
+    <value>Consigner</value>
+  </data>
+  <data name="Today_LogEvent2.Text" xml:space="preserve">
+    <value>Consigner</value>
+  </data>
+  <data name="Today_Search.PlaceholderText" xml:space="preserve">
+    <value>Chercher stations, lignes, profils</value>
+  </data>
+  <data name="Today_SearchPhone.PlaceholderText" xml:space="preserve">
+    <value>Chercher dans le plan</value>
+  </data>
+  <data name="Today_Title.Text" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+  <data name="User_Role.Text" xml:space="preserve">
+    <value>Chef scientifique</value>
+  </data>
+  <data name="User_RoleVessel.Text" xml:space="preserve">
+    <value>Chef scientifique · NR Laurentide</value>
+  </data>
+  <data name="View_Front.Text" xml:space="preserve">
+    <value>Avant le front</value>
+  </data>
+  <data name="View_Qc.Text" xml:space="preserve">
+    <value>En attente de CQ</value>
+  </data>
+  <data name="View_Slack.Text" xml:space="preserve">
+    <value>Étale seulement</value>
+  </data>
+  <data name="Watch_Title.Text" xml:space="preserve">
+    <value>DE QUART</value>
+  </data>
+  <data name="Windows_Error.Text" xml:space="preserve">
+    <value>Les fenêtres dépendent de la marée. Le marégraphe n’a pas répondu.</value>
+  </data>
+  <data name="Windows_Next.Text" xml:space="preserve">
+    <value>Prochaines fenêtres</value>
+  </data>
+  <data name="Windows_None.Text" xml:space="preserve">
+    <value>Aucune fenêtre de travail dans les prochaines 24 heures.</value>
+  </data>
+  <data name="Windows_Open.Text" xml:space="preserve">
+    <value>Ouverte</value>
+  </data>
+  <data name="Windows_PageTitle.Text" xml:space="preserve">
+    <value>Fenêtres de travail</value>
+  </data>
+  <data name="Windows_PlanLink.Content" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Windows_Title.Text" xml:space="preserve">
+    <value>Fenêtres de travail</value>
+  </data>
+</root>
