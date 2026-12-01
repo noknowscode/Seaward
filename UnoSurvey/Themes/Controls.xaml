@@ -1,0 +1,775 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="using:UnoSurvey.Controls"
+                    xmlns:utu="using:Uno.Toolkit.UI">
+
+  <ThemeShadow x:Key="AppShadow" />
+
+  <c:BoolToVisibilityConverter x:Key="TrueToVisible" />
+  <c:BoolToVisibilityConverter x:Key="TrueToCollapsed" Invert="True" />
+  <c:HasValueToVisibilityConverter x:Key="HasValueToVisible" />
+  <c:HasValueToVisibilityConverter x:Key="HasValueToCollapsed" Invert="True" />
+  <c:VisibilityInverseConverter x:Key="VisibilityInverse" />
+
+  <!--  ============================================================  Line icon  -->
+  <Style TargetType="c:LineIcon">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="c:LineIcon">
+          <Viewbox>
+            <Path Width="24"
+                  Height="24"
+                  Data="{TemplateBinding Data}"
+                  Stroke="{TemplateBinding Foreground}"
+                  StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round"
+                  StrokeStartLineCap="Round"
+                  StrokeThickness="{TemplateBinding StrokeThickness}" />
+          </Viewbox>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  ============================================================  Buttons  -->
+  <LinearGradientBrush x:Key="PrimaryFaceBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="#2D3633" />
+    <GradientStop Offset="1" Color="#1A201E" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="PrimaryRimBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="#40FFFFFF" />
+    <GradientStop Offset="0.3" Color="#0DFFFFFF" />
+    <GradientStop Offset="1" Color="#66000000" />
+  </LinearGradientBrush>
+
+  <Style x:Key="FocusRingBase" TargetType="Control">
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="FocusVisualPrimaryThickness" Value="2" />
+    <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource PaperHiBrush}" />
+    <Setter Property="FocusVisualSecondaryThickness" Value="1" />
+    <Setter Property="FocusVisualMargin" Value="-3" />
+  </Style>
+
+  <!--  Primary: the one dark, raised action on a screen  -->
+  <Style x:Key="PrimaryButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
+    <Setter Property="Foreground" Value="#F3F8F6" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
+    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="Padding" Value="16,0,18,0" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root"
+                Shadow="{StaticResource AppShadow}"
+                Translation="0,0,14">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Lift" />
+            </Grid.RenderTransform>
+            <Border Background="{StaticResource PrimaryFaceBrush}"
+                    BorderBrush="{StaticResource PrimaryRimBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="HoverLayer"
+                    Background="#14FFFFFF"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <Border x:Name="PressLayer"
+                    Background="#40000000"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter x:Name="ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="-1" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.4" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Quiet: text action on paper, wash on hover  -->
+  <Style x:Key="QuietButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Padding" Value="10,0,10,0" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="MinWidth" Value="36" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root" Background="Transparent">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Lift" />
+            </Grid.RenderTransform>
+            <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="HoverLayer"
+                    Background="{StaticResource HoverBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <Border x:Name="PressLayer"
+                    Background="{StaticResource PressBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter x:Name="ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.4" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Row button: full-width quiet surface for list rows and view filters  -->
+  <Style x:Key="RowButtonStyle" BasedOn="{StaticResource QuietButtonStyle}" TargetType="Button">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSans}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="10,0,12,0" />
+    <Setter Property="MinHeight" Value="38" />
+  </Style>
+
+  <!--  Glass quiet button (icon actions on the instrument)  -->
+  <Style x:Key="LinkButtonStyle" BasedOn="{StaticResource QuietButtonStyle}" TargetType="Button">
+    <Setter Property="Padding" Value="6,0,6,0" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="ContentTemplate">
+      <Setter.Value>
+        <DataTemplate>
+          <StackPanel Spacing="3">
+            <TextBlock FontFamily="{StaticResource PlexSansMedium}"
+                       FontSize="13"
+                       Text="{Binding}" />
+            <Border Height="1" Background="{StaticResource LineStrongBrush}" />
+          </StackPanel>
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Window chip: magenta = planned; links to Working windows  -->
+  <Style x:Key="WindowChipStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
+    <Setter Property="Foreground" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Padding" Value="8,0,10,0" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="CornerRadius" Value="{StaticResource ChipRadius}" />
+    <Setter Property="Background" Value="{StaticResource MagentaWashBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource MagentaLineBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Lift" />
+            </Grid.RenderTransform>
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="HoverLayer"
+                    Background="{StaticResource MagentaWashBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter Padding="{TemplateBinding Padding}"
+                              VerticalContentAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="-1" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Dot toggle: the plan's done/undone control (44 hit area, 18 dot)  -->
+  <Style x:Key="DotToggleStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="ToggleButton">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{StaticResource Ink3Brush}" />
+    <Setter Property="CornerRadius" Value="22" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Grid x:Name="Root" Background="Transparent">
+            <Grid x:Name="Dot"
+                  Width="18"
+                  Height="18"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  RenderTransformOrigin="0.5,0.5">
+              <Grid.RenderTransform>
+                <ScaleTransform x:Name="DotScale" />
+              </Grid.RenderTransform>
+              <Ellipse x:Name="Ring"
+                       Fill="{StaticResource PaperHiBrush}"
+                       Stroke="{TemplateBinding BorderBrush}"
+                       StrokeThickness="1.5" />
+              <Ellipse x:Name="Fill"
+                       Fill="{StaticResource InkBrush}"
+                       Opacity="0" />
+              <Path x:Name="Check"
+                    Width="18"
+                    Height="18"
+                    Data="M5.2 9.3l2.6 2.6l5 -5.2"
+                    Opacity="0"
+                    Stroke="{StaticResource PaperHiBrush}"
+                    StrokeEndLineCap="Round"
+                    StrokeLineJoin="Round"
+                    StrokeStartLineCap="Round"
+                    StrokeThickness="2" />
+            </Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24" />
+                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1.15" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1.15" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24" />
+                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.1" />
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.1" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Checked">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.5" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.5" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.24" />
+                    <DoubleAnimation BeginTime="0:0:0.06" Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="CheckedPointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1.15" Duration="0:0:0.3" />
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1.15" Duration="0:0:0.3" />
+                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.24" />
+                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.1" />
+                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.1" />
+                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
+                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+                <VisualState x:Name="CheckedDisabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  ============================================================  Text inputs  -->
+  <!--  Search and Add-an-event share one shell: icon, field, trailing hint. Focus = magenta halo.  -->
+  <Style x:Key="FieldBoxStyle" TargetType="TextBox">
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSans}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="{StaticResource PaperHiBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
+    <Setter Property="UseSystemFocusVisuals" Value="False" />
+    <Setter Property="IsSpellCheckEnabled" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Grid x:Name="Root">
+            <Border x:Name="Halo"
+                    Margin="-4"
+                    BorderBrush="#24A63A72"
+                    BorderThickness="4"
+                    CornerRadius="16"
+                    Opacity="0" />
+            <Border x:Name="Shell"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="FocusFace"
+                    Background="#FFFFFF"
+                    BorderBrush="#2E1E2422"
+                    BorderThickness="1"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <Grid Padding="14,0,10,0" ColumnSpacing="10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <ContentPresenter x:Name="HeaderContentPresenter"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding Header}"
+                                Foreground="{StaticResource Ink2Brush}"
+                                IsHitTestVisible="False" />
+              <ContentPresenter x:Name="PlaceholderTextContentPresenter"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding PlaceholderText}"
+                                FontFamily="{TemplateBinding FontFamily}"
+                                FontSize="{TemplateBinding FontSize}"
+                                Foreground="{StaticResource Ink2Brush}"
+                                IsHitTestVisible="False" />
+              <ScrollViewer x:Name="ContentElement"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AccessibilityView="Raw"
+                            HorizontalScrollBarVisibility="Hidden"
+                            HorizontalScrollMode="Auto"
+                            IsTabStop="False"
+                            VerticalScrollBarVisibility="Disabled"
+                            VerticalScrollMode="Disabled"
+                            ZoomMode="Disabled" />
+              <ContentPresenter Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding Description}"
+                                IsHitTestVisible="False" />
+            </Grid>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Halo" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="FocusFace" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="FocusFace" Storyboard.TargetProperty="Opacity" To="0.45" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Focused">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Halo" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="FocusFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.22" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.5" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Add-an-event row: inset tray on paper  -->
+  <Style x:Key="AddRowBoxStyle" BasedOn="{StaticResource FieldBoxStyle}" TargetType="TextBox">
+    <Setter Property="Background" Value="#091E2422" />
+    <Setter Property="BorderBrush" Value="#141E2422" />
+    <Setter Property="MinHeight" Value="48" />
+  </Style>
+
+  <!--  ============================================================  Navigation  -->
+  <!--  Sidebar TabBar: vertical list, no chrome  -->
+  <Style x:Key="SidebarTabBarStyle" TargetType="utu:TabBar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Vertical" Spacing="4" />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBar">
+          <ItemsPresenter />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Sidebar item: a sheet lifts under the current destination  -->
+  <Style x:Key="SideTabItemStyle" TargetType="utu:TabBarItem">
+    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
+    <Setter Property="FontSize" Value="14.5" />
+    <Setter Property="Height" Value="42" />
+    <Setter Property="Padding" Value="12,0,14,0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="FocusVisualMargin" Value="-2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBarItem">
+          <Grid x:Name="LayoutRoot" Background="Transparent">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Lift" />
+            </Grid.RenderTransform>
+            <Border x:Name="HoverLayer"
+                    Background="#0D1E2422"
+                    CornerRadius="10"
+                    Opacity="0" />
+            <Border x:Name="SelectedFace"
+                    Background="{StaticResource SheetBrush}"
+                    BorderBrush="{StaticResource SheetRimBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Opacity="0"
+                    Shadow="{StaticResource AppShadow}"
+                    Translation="0,0,6" />
+            <ContentPresenter x:Name="ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.26" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOverSelected">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PressedSelected">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.Opacity" Value="0.4" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Bottom TabBar: paper bar with a hairline top edge  -->
+  <Style x:Key="BottomTabBarStyle" TargetType="utu:TabBar">
+    <Setter Property="Background" Value="{StaticResource PaperBrush}" />
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <utu:TabBarListPanel />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBar">
+          <Grid Background="{TemplateBinding Background}">
+            <Border Height="1"
+                    VerticalAlignment="Top"
+                    Background="{StaticResource LineBrush}" />
+            <ItemsPresenter Padding="12,6,12,4" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Bottom tab item: Content = icon, Tag = label; an ink pill rises under the current icon  -->
+  <Style x:Key="BottomTabItemStyle" TargetType="utu:TabBarItem">
+    <Setter Property="Foreground" Value="{StaticResource Ink2Brush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="MinHeight" Value="60" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBarItem">
+          <Grid x:Name="LayoutRoot" Background="Transparent">
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="5">
+              <Grid Width="54" Height="32">
+                <Border x:Name="Pill"
+                        Background="{StaticResource InkBrush}"
+                        CornerRadius="16"
+                        Opacity="0"
+                        RenderTransformOrigin="0.5,0.5">
+                  <Border.RenderTransform>
+                    <ScaleTransform x:Name="PillScale" ScaleX="0.6" />
+                  </Border.RenderTransform>
+                </Border>
+                <Border x:Name="HoverLayer"
+                        Background="#0F1E2422"
+                        CornerRadius="16"
+                        Opacity="0" />
+                <ContentPresenter x:Name="ContentPresenter"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"
+                                  Content="{TemplateBinding Content}"
+                                  Foreground="{TemplateBinding Foreground}" />
+              </Grid>
+              <TextBlock x:Name="Label"
+                         HorizontalAlignment="Center"
+                         FontFamily="{StaticResource PlexSansMedium}"
+                         FontSize="12"
+                         Foreground="{StaticResource Ink2Brush}"
+                         Text="{TemplateBinding Tag}" />
+            </StackPanel>
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleX" To="0.6" Duration="0:0:0.18" />
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Foreground" Value="{StaticResource PaperHiBrush}" />
+                    <Setter Target="Label.Foreground" Value="{StaticResource InkBrush}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
+                  </VisualState.Setters>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                    <DoubleAnimation Storyboard.TargetName="PillScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.42"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.3" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOverSelected">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Foreground" Value="{StaticResource PaperHiBrush}" />
+                    <Setter Target="Label.Foreground" Value="{StaticResource InkBrush}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
+                    <Setter Target="Pill.Opacity" Value="1" />
+                    <Setter Target="PillScale.ScaleX" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PressedSelected">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Foreground" Value="{StaticResource PaperHiBrush}" />
+                    <Setter Target="Label.Foreground" Value="{StaticResource InkBrush}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
+                    <Setter Target="Pill.Opacity" Value="1" />
+                    <Setter Target="PillScale.ScaleX" Value="0.94" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  ============================================================  Surfaces  -->
+  <Style x:Key="SheetStyle" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource SheetBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource SheetRimBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource SheetRadius}" />
+    <Setter Property="Shadow" Value="{StaticResource AppShadow}" />
+  </Style>
+
+  <Style x:Key="GlassStyle" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource GlassBrush}" />
+    <Setter Property="BorderBrush" Value="#EB060C0B" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource InstrumentRadius}" />
+    <Setter Property="Shadow" Value="{StaticResource AppShadow}" />
+  </Style>
+
+  <Style x:Key="HairlineStyle" TargetType="Border">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{StaticResource LineBrush}" />
+  </Style>
+
+  <Style x:Key="GlassRuleStyle" TargetType="Border">
+    <Setter Property="Width" Value="1" />
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+          <GradientStop Offset="0" Color="#00EAF5F1" />
+          <GradientStop Offset="0.3" Color="#1CEAF5F1" />
+          <GradientStop Offset="0.7" Color="#1CEAF5F1" />
+          <GradientStop Offset="1" Color="#00EAF5F1" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Status tags (QC)  -->
+  <Style x:Key="TagBorderStyle" TargetType="Border">
+    <Setter Property="CornerRadius" Value="{StaticResource ChipRadius}" />
+    <Setter Property="Padding" Value="8,3,8,4" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalAlignment" Value="Right" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+</ResourceDictionary>

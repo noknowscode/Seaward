@@ -1,0 +1,140 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--  Chart & Binnacle tokens. Light-only app: every value is app-scope StaticResource.  -->
+
+  <!--  Paper and ink  -->
+  <Color x:Key="PaperColor">#F2EEEA</Color>
+  <Color x:Key="PaperHiColor">#F8F6F3</Color>
+  <Color x:Key="PaperLoColor">#E9E4DF</Color>
+  <Color x:Key="SidebarColor">#EDE8E3</Color>
+  <Color x:Key="InkColor">#1E2422</Color>
+  <Color x:Key="Ink2Color">#59605E</Color>
+  <Color x:Key="Ink3Color">#8A8F8C</Color>
+  <Color x:Key="LineColor">#1A1E2422</Color>
+  <Color x:Key="LineStrongColor">#331E2422</Color>
+  <Color x:Key="HoverColor">#0D1E2422</Color>
+  <Color x:Key="PressColor">#171E2422</Color>
+
+  <!--  Roles: magenta = planned, mint = live  -->
+  <Color x:Key="MagentaColor">#A63A72</Color>
+  <Color x:Key="MagentaDeepColor">#8C2E5F</Color>
+  <Color x:Key="MagentaWashColor">#14A63A72</Color>
+  <Color x:Key="MagentaLineColor">#4DA63A72</Color>
+  <Color x:Key="MintColor">#7FE3B8</Color>
+  <Color x:Key="SeaInkColor">#255B56</Color>
+  <Color x:Key="SeaWashColor">#1A255B56</Color>
+
+  <!--  Instrument glass  -->
+  <Color x:Key="GlassTopColor">#2A3D38</Color>
+  <Color x:Key="GlassMidColor">#172622</Color>
+  <Color x:Key="GlassBottomColor">#0E1715</Color>
+  <Color x:Key="GlassTapeColor">#111C19</Color>
+  <Color x:Key="GlassTapeClearColor">#00111C19</Color>
+  <Color x:Key="GlassInkColor">#EAF5F1</Color>
+  <Color x:Key="GlassMuteColor">#8EA39D</Color>
+  <Color x:Key="GlassLineColor">#1FEAF5F1</Color>
+  <Color x:Key="GlassEdgeColor">#40EAF5F1</Color>
+  <Color x:Key="GlassPinkColor">#F08CBC</Color>
+  <Color x:Key="MintWashColor">#267FE3B8</Color>
+
+  <!--  QC status  -->
+  <Color x:Key="PassedColor">#2F6B4F</Color>
+  <Color x:Key="PassedWashColor">#E1EFE7</Color>
+  <Color x:Key="SuspectColor">#9B2C2C</Color>
+  <Color x:Key="SuspectWashColor">#F6E4E1</Color>
+  <Color x:Key="SuspectLineColor">#4D9B2C2C</Color>
+
+  <SolidColorBrush x:Key="PaperBrush" Color="{StaticResource PaperColor}" />
+  <SolidColorBrush x:Key="PaperHiBrush" Color="{StaticResource PaperHiColor}" />
+  <SolidColorBrush x:Key="PaperLoBrush" Color="{StaticResource PaperLoColor}" />
+  <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}" />
+  <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
+  <SolidColorBrush x:Key="Ink2Brush" Color="{StaticResource Ink2Color}" />
+  <SolidColorBrush x:Key="Ink3Brush" Color="{StaticResource Ink3Color}" />
+  <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+  <SolidColorBrush x:Key="LineStrongBrush" Color="{StaticResource LineStrongColor}" />
+  <SolidColorBrush x:Key="HoverBrush" Color="{StaticResource HoverColor}" />
+  <SolidColorBrush x:Key="PressBrush" Color="{StaticResource PressColor}" />
+  <SolidColorBrush x:Key="MagentaBrush" Color="{StaticResource MagentaColor}" />
+  <SolidColorBrush x:Key="MagentaDeepBrush" Color="{StaticResource MagentaDeepColor}" />
+  <SolidColorBrush x:Key="MagentaWashBrush" Color="{StaticResource MagentaWashColor}" />
+  <SolidColorBrush x:Key="MagentaLineBrush" Color="{StaticResource MagentaLineColor}" />
+  <SolidColorBrush x:Key="MintBrush" Color="{StaticResource MintColor}" />
+  <SolidColorBrush x:Key="MintWashBrush" Color="{StaticResource MintWashColor}" />
+  <SolidColorBrush x:Key="SeaInkBrush" Color="{StaticResource SeaInkColor}" />
+  <SolidColorBrush x:Key="SeaWashBrush" Color="{StaticResource SeaWashColor}" />
+  <SolidColorBrush x:Key="GlassInkBrush" Color="{StaticResource GlassInkColor}" />
+  <SolidColorBrush x:Key="GlassMuteBrush" Color="{StaticResource GlassMuteColor}" />
+  <SolidColorBrush x:Key="GlassLineBrush" Color="{StaticResource GlassLineColor}" />
+  <SolidColorBrush x:Key="GlassEdgeBrush" Color="{StaticResource GlassEdgeColor}" />
+  <SolidColorBrush x:Key="GlassPinkBrush" Color="{StaticResource GlassPinkColor}" />
+  <SolidColorBrush x:Key="PassedBrush" Color="{StaticResource PassedColor}" />
+  <SolidColorBrush x:Key="PassedWashBrush" Color="{StaticResource PassedWashColor}" />
+  <SolidColorBrush x:Key="SuspectBrush" Color="{StaticResource SuspectColor}" />
+  <SolidColorBrush x:Key="SuspectWashBrush" Color="{StaticResource SuspectWashColor}" />
+  <SolidColorBrush x:Key="SuspectLineBrush" Color="{StaticResource SuspectLineColor}" />
+  <SolidColorBrush x:Key="ClearBrush" Color="Transparent" />
+
+  <!--  Smoked glass: light from the top edge, falling into the hull  -->
+  <LinearGradientBrush x:Key="GlassBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="{StaticResource GlassTopColor}" />
+    <GradientStop Offset="0.55" Color="{StaticResource GlassMidColor}" />
+    <GradientStop Offset="1" Color="{StaticResource GlassBottomColor}" />
+  </LinearGradientBrush>
+  <!--  Top-edge highlight on the glass rim  -->
+  <LinearGradientBrush x:Key="GlassRimBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="#59EAF5F1" />
+    <GradientStop Offset="0.25" Color="#14EAF5F1" />
+    <GradientStop Offset="1" Color="#0AEAF5F1" />
+  </LinearGradientBrush>
+  <!--  Raised paper sheet: a whisper of light along the top  -->
+  <LinearGradientBrush x:Key="SheetBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="#FBFAF8" />
+    <GradientStop Offset="1" Color="{StaticResource PaperHiColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="SheetRimBrush" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Offset="0" Color="#FFFFFFFF" />
+    <GradientStop Offset="0.2" Color="#1F1E2422" />
+    <GradientStop Offset="1" Color="#241E2422" />
+  </LinearGradientBrush>
+  <!--  Tape edge fades (left and right)  -->
+  <LinearGradientBrush x:Key="TapeFadeLeftBrush" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="{StaticResource GlassTapeColor}" />
+    <GradientStop Offset="1" Color="{StaticResource GlassTapeClearColor}" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="TapeFadeRightBrush" StartPoint="0,0" EndPoint="1,0">
+    <GradientStop Offset="0" Color="{StaticResource GlassTapeClearColor}" />
+    <GradientStop Offset="1" Color="{StaticResource GlassTapeColor}" />
+  </LinearGradientBrush>
+
+  <!--  Shape  -->
+  <CornerRadius x:Key="SheetRadius">18</CornerRadius>
+  <CornerRadius x:Key="InstrumentRadius">22</CornerRadius>
+  <CornerRadius x:Key="ControlRadius">12</CornerRadius>
+  <CornerRadius x:Key="ChipRadius">8</CornerRadius>
+  <CornerRadius x:Key="TagRadius">4</CornerRadius>
+  <CornerRadius x:Key="PillRadius">999</CornerRadius>
+
+  <!--  Spacing (4 · 8 · 12 · 16 · 20 · 24 · 32)  -->
+  <x:Double x:Key="Space4">4</x:Double>
+  <x:Double x:Key="Space8">8</x:Double>
+  <x:Double x:Key="Space12">12</x:Double>
+  <x:Double x:Key="Space16">16</x:Double>
+  <x:Double x:Key="Space20">20</x:Double>
+  <x:Double x:Key="Space24">24</x:Double>
+  <x:Double x:Key="Space32">32</x:Double>
+  <Thickness x:Key="SheetPadding">28,24,28,24</Thickness>
+  <Thickness x:Key="SheetPaddingCompact">18,16,18,16</Thickness>
+  <Thickness x:Key="HairlineThickness">1</Thickness>
+
+  <!--  Motion  -->
+  <Duration x:Key="FastDuration">0:0:0.18</Duration>
+  <Duration x:Key="StandardDuration">0:0:0.26</Duration>
+  <Duration x:Key="EmphasisDuration">0:0:0.52</Duration>
+  <Duration x:Key="RiseDuration">0:0:0.76</Duration>
+  <Duration x:Key="RevealDuration">0:0:0.9</Duration>
+  <!--  ease-out (0.16,1 0.3,1) and in-out (0.65,0 0.35,1) as KeySplines  -->
+  <KeySpline x:Key="EaseOutSpline" ControlPoint1="0.16,1" ControlPoint2="0.3,1" />
+  <KeySpline x:Key="EaseInOutSpline" ControlPoint1="0.65,0" ControlPoint2="0.35,1" />
+</ResourceDictionary>
