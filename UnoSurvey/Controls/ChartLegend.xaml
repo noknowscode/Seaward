@@ -1,0 +1,66 @@
+<UserControl x:Class="UnoSurvey.Controls.ChartLegend"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="using:UnoSurvey.Controls"
+             IsTabStop="False">
+  <!--  Key for the windows chart: line styles first, then fills, then the planned tag  -->
+  <c:FlowPanel HorizontalSpacing="18" VerticalSpacing="6">
+    <StackPanel Orientation="Horizontal" Spacing="7">
+      <Rectangle Width="16"
+                 Height="2"
+                 VerticalAlignment="Center"
+                 Fill="{StaticResource InkBrush}" />
+      <TextBlock x:Uid="Legend_Observed"
+                 Style="{StaticResource SmallTextStyle}"
+                 Text="Observed" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="7">
+      <Line VerticalAlignment="Center"
+            Stroke="{StaticResource Ink2Brush}"
+            StrokeDashArray="2.4,2.4"
+            StrokeThickness="1.25"
+            X1="0"
+            X2="16"
+            Y1="1"
+            Y2="1" />
+      <TextBlock x:Uid="Legend_Predicted"
+                 Style="{StaticResource SmallTextStyle}"
+                 Text="Predicted" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="7">
+      <Border Width="12"
+              Height="12"
+              VerticalAlignment="Center"
+              Background="{StaticResource SeaWashBrush}"
+              CornerRadius="2" />
+      <TextBlock x:Uid="Legend_Slack"
+                 Style="{StaticResource SmallTextStyle}"
+                 Text="Slack" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="7">
+      <Grid Width="12"
+            Height="12"
+            VerticalAlignment="Center">
+        <Path Data="M0,12 L12,0 M-4,8 L8,-4 M4,16 L16,4"
+              Stroke="#CBC5C0"
+              StrokeThickness="1" />
+        <Grid.Clip>
+          <RectangleGeometry Rect="0,0,12,12" />
+        </Grid.Clip>
+      </Grid>
+      <TextBlock x:Uid="Legend_Weather"
+                 Style="{StaticResource SmallTextStyle}"
+                 Text="Weather-limited" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="7">
+      <Border Width="14"
+              Height="10"
+              VerticalAlignment="Center"
+              Background="{StaticResource MagentaBrush}"
+              CornerRadius="3" />
+      <TextBlock x:Uid="Legend_Planned"
+                 Style="{StaticResource SmallTextStyle}"
+                 Text="Planned" />
+    </StackPanel>
+  </c:FlowPanel>
+</UserControl>
