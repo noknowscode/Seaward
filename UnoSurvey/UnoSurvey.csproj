@@ -1,0 +1,50 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-browserwasm;net10.0-desktop;net10.0</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <UnoSingleProject>true</UnoSingleProject>
+
+    <!-- Display name -->
+    <ApplicationTitle>Uno Survey</ApplicationTitle>
+    <!-- App Identifier -->
+    <ApplicationId>com.unosurvey.app</ApplicationId>
+    <!-- Versions -->
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <!-- Package Publisher -->
+    <ApplicationPublisher>Uno Survey</ApplicationPublisher>
+    <!-- Package Description -->
+    <Description>Day planner for an oceanographic survey crew: working windows, live heading and the survey line.</Description>
+
+    <!-- Splash on chart paper; the icon is the binnacle glass with the compass mark. -->
+    <UnoSplashScreenBackgroundColor>#F2EEEA</UnoSplashScreenBackgroundColor>
+    <UnoIconForegroundScale>0.72</UnoIconForegroundScale>
+
+    <!-- Uno0001 = API not implemented on this target. Fail the build instead of shipping a silent no-op. -->
+    <WarningsAsErrors>$(WarningsAsErrors);Uno0001</WarningsAsErrors>
+
+    <!--
+      UnoFeatures are used to quickly add and manage features enabled for your app.
+      https://aka.platform.uno/singleproject-features
+    -->
+    <UnoFeatures>
+      SimpleTheme;
+      Hosting;
+      Toolkit;
+      Logging;
+      MVUX;
+      Configuration;
+      Http;
+      Serialization;
+      Localization;
+      Navigation;
+      Skia;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="UnoSurvey.Tests" />
+  </ItemGroup>
+
+</Project>

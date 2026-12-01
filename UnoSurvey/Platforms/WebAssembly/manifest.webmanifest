@@ -1,0 +1,10 @@
+{
+  "background_color": "#F2EEEA",
+  "description": "Day planner for an oceanographic survey crew: working windows, live heading and the survey line.",
+  "display": "standalone",
+  "name": "Uno Survey",
+  "short_name": "Uno Survey",
+  "start_url": "/index.html",
+  "theme_color": "#1E2422",
+  "scope": "/"
+}
