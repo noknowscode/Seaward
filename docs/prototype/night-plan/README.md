@@ -45,4 +45,12 @@ These follow the Impeccable critique of the original export.
 - **Send button:** always states the bridge's version ("Bridge has v4" / "Send v5 · 1 change"), with the last send time and the number of unplaced stations beside it.
 - **Contrast and size fixes:** deck badges, switch track and drag grip contrast; the 10–10.5px labels are now 11px.
 
+- **Queue (second pass):**
+  - Cards are grouped by station, with distance and steaming time.
+  - The duration shows as text, and the progress-like bar is gone.
+  - "First fit" is now "Earliest window".
+  - "Place all at their windows" places the queue in order; one Undo takes back the batch.
+- **Along card:** the profile fills the card and has a depth scale.
+- **Reduce motion:** moved to the side rail.
+
 **Editing:** `vendor/open-from-disk.js` embeds a copy of the page and swaps it in at `file:` addresses. After editing `Seaward-Night-Plan.dc.html`, run `python tools/sync-embed.py` to update that embedded copy, or the double-clicked page shows the old version.

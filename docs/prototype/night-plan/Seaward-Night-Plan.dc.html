@@ -46,6 +46,7 @@ a{color:#8C2E5F}a:hover{color:#6E2249}
 .watch-row.on{color:var(--ink);background:var(--seaw)}
 .watch-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
 .watch-row.on .watch-dot{background:var(--sea);border-color:var(--sea)}
+.side .switch{height:40px;width:100%;padding:0 10px;justify-content:flex-start}
 .me{display:flex;align-items:center;gap:10px;padding:4px 6px}
 .avatar{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--sheet);display:grid;place-items:center;font-size:12px;font-weight:600}
 /* main */
@@ -138,22 +139,24 @@ a{color:#8C2E5F}a:hover{color:#6E2249}
 .slot{position:absolute;top:5px;height:28px;border-radius:7px;border:1.5px dashed var(--mag);background:rgba(166,58,114,.06);transition:left .18s var(--ease),width .18s var(--ease)}
 /* lower row */
 .lower{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px}
-.line-body{padding:12px 22px 18px}
-.section{position:relative;height:118px;margin-top:40px}
+.lower>.sheet{display:flex;flex-direction:column}
+.line-body{flex:1;display:flex;flex-direction:column;padding:12px 22px 18px}
+.section{position:relative;flex:1;min-height:118px;margin:40px 40px 0 0}
+.depth{position:absolute;right:-40px;width:34px;transform:translateY(-50%);font-size:11px;color:var(--ink2);text-align:right;white-space:nowrap}
 .section svg{position:absolute;inset:0;width:100%;height:100%}
-.st{position:absolute;top:-22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
+.st{position:absolute;top:-22px;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
 .st-btn{border:0;background:transparent;padding:2px 5px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:11px;cursor:pointer;color:var(--ink2);white-space:nowrap}
 .st-btn:hover{background:var(--wash2)}
 .st-btn.planned{color:var(--magd);font-weight:600}
 .st-btn.done{color:var(--ink)}
 .st-btn.sel{background:var(--magw);color:var(--magd)}
-.st-rule{width:0;height:96px;border-left:1px dotted var(--rule-dot)}
-.st.row1{top:-40px}.st.row1 .st-rule{height:114px}
+.st-rule{width:0;flex:1;border-left:1px dotted var(--rule-dot)}
+.st.row1{top:-40px}
 .st.planned .st-rule{border-left-color:rgba(166,58,114,.6)}
 .ship{position:absolute;top:-5px;transform:translateX(-50%);transition:left .5s var(--ease);z-index:2}
 .ship.live{transition:none}
 .ship-flag{position:absolute;top:-36px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:6px;background:var(--ink);color:var(--on-ink);font-size:10.5px;font-weight:600;white-space:nowrap}
-.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:6px}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin:6px 40px 0 0}
 .glass{position:relative;border-radius:22px;padding:18px 20px 16px;background:linear-gradient(180deg,#245899 0%,#1F4E8C 55%,#133461 100%);border:1px solid #0F2C52;color:var(--glassink);box-shadow:inset 0 1px 0 rgba(238,244,251,.28),0 18px 36px -24px rgba(19,52,97,.75);overflow:hidden}
 .sw.night .glass{box-shadow:inset 0 1px 0 rgba(238,244,251,.22),0 18px 36px -24px rgba(0,0,0,.8)}
 .glass::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 38%);pointer-events:none}
@@ -184,15 +187,19 @@ a{color:#8C2E5F}a:hover{color:#6E2249}
 .card-top{display:flex;align-items:center;gap:8px}
 .card-title{font-size:14.5px;font-weight:600}
 .card-st{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--magd);font-weight:600}
-.card-dur{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink2)}
-.dur-bar{height:5px;border-radius:3px;background:var(--wash2);overflow:hidden}
-.dur-bar i{display:block;height:100%;border-radius:3px;background:var(--mag)}
+.card-dur{margin-left:auto;margin-right:18px;flex:none;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink2)}
+.q-group{display:flex;flex-direction:column;gap:8px}
+.q-group+.q-group{margin-top:6px}
+.q-ghead{display:flex;align-items:baseline;gap:8px;padding:0 4px}
+.q-ghead .card-st{font-size:12.5px}
 .needs{display:flex;gap:6px;flex-wrap:wrap}
 .need{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border-radius:6px;background:var(--wash);font-size:11.5px;color:var(--ink2)}
 .fit-line{font-size:12px;color:var(--sea);font-weight:500;display:flex;align-items:center;gap:6px}
 .fit-line.none{color:var(--err)}
 .grip{position:absolute;top:13px;right:10px;color:var(--ink2)}
-.q-foot{margin:0 14px 16px;padding:12px 14px;border-radius:12px;background:var(--wash);font-size:12.5px;color:var(--ink2);text-wrap:pretty}
+.q-foot{margin:0 14px 16px;padding:12px 14px;border-radius:12px;background:var(--wash);font-size:12.5px;color:var(--ink2);text-wrap:pretty;display:flex;flex-direction:column;gap:10px}
+.q-foot p{margin:0}
+.q-foot .btn{height:40px;justify-content:center;font-size:13.5px}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 24px 30px}
 .empty h3{margin:4px 0 0;font-size:17px}
 .empty p{margin:0;font-size:13px;color:var(--ink2);text-wrap:pretty;max-width:250px}
@@ -246,7 +253,7 @@ details.more summary svg{transition:transform .2s var(--ease)}
 .sw.rm *,.sw.rm *::before,.sw.rm *::after{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){.sw *,.sw *::before,.sw *::after{transition:none!important;animation:none!important}}
 /* adaptive */
-@media (max-width:1320px){.sw{grid-template-columns:76px minmax(0,1fr)}.side{padding:22px 10px 18px;align-items:center}.brand-text,.nav-item .txt,.nav-item .count,.nav-label,.watch,.me-text{display:none}.nav-item{width:48px;justify-content:center;padding:0}.brand{padding:0}}
+@media (max-width:1320px){.sw{grid-template-columns:76px minmax(0,1fr)}.side{padding:22px 10px 18px;align-items:center}.brand-text,.nav-item .txt,.nav-item .count,.nav-label,.watch,.me-text,.side .switch .txt{display:none}.side .switch{width:48px;justify-content:center;padding:0}.nav-item{width:48px;justify-content:center;padding:0}.brand{padding:0}}
 @media (max-width:1120px){.work{grid-template-columns:minmax(0,1fr)}.panel{min-height:0}.insp{position:fixed;inset:auto 16px 16px auto;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}}
 @media (max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}.title{font-size:30px}}
 @media (max-width:640px){.sw{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:16px}.tl{grid-template-columns:minmax(0,1fr);padding:12px}.tl-labels{display:none}}
@@ -281,6 +288,9 @@ details.more summary svg{transition:transform .2s var(--ease)}
         <div class="watch-row {{w.cls}}"><span class="watch-dot"></span><span>{{w.name}}</span><span class="mono" style="font-size: 11.5px">{{w.hours}}</span></div>
       </sc-for>
     </div>
+    <button class="switch" role="switch" aria-checked="{{reduceStr}}" aria-label="Reduce motion" onClick="{{toggleReduce}}">
+      <span class="track" aria-hidden="true"></span><span class="txt">Reduce motion</span>
+    </button>
     <div class="me">
       <div class="avatar" aria-hidden="true">MM</div>
       <div class="me-text">
@@ -298,9 +308,6 @@ details.more summary svg{transition:transform .2s var(--ease)}
         <p class="subtitle">{{subtitle}}</p>
       </div>
       <div class="top-actions">
-        <button class="switch" role="switch" aria-checked="{{reduceStr}}" onClick="{{toggleReduce}}">
-          <span class="track" aria-hidden="true"></span>Reduce motion
-        </button>
         <div class="bridge-meta" id="bridge-meta">
           <span class="mono">{{bridgeLine}}</span>
           <sc-if value="{{hasPartial}}" hint-placeholder-val="{{ false }}"><span class="partial">{{partialLine}}</span></sc-if>
@@ -442,6 +449,10 @@ details.more summary svg{transition:transform .2s var(--ease)}
                     <div class="st-rule"></div>
                   </div>
                 </sc-for>
+                <span class="depth mono" style="top: 6.8%" aria-hidden="true">0 m</span>
+                <span class="depth mono" style="top: 33.2%" aria-hidden="true">50</span>
+                <span class="depth mono" style="top: 59.6%" aria-hidden="true">100</span>
+                <span class="depth mono" style="top: 86%" aria-hidden="true">150 m</span>
                 <div class="ship {{shipCls}}" style="left: {{shipPct}}%" aria-hidden="true">
                   <svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 1h12L7 11z" style="fill: var(--ink)"></path></svg>
                 </div>
@@ -483,14 +494,15 @@ details.more summary svg{transition:transform .2s var(--ease)}
           <sc-if value="{{hasQueue}}" hint-placeholder-val="{{ true }}">
             <p class="meta" style="margin: 0; padding: 0 18px">Drag a station onto the water, or open it to pick a window.</p>
             <div class="q-list">
-              <sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+              <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+              <div class="q-group" role="group" aria-label="{{g.aria}}">
+                <div class="q-ghead"><span class="card-st">{{g.station}}</span><span class="meta mono">{{g.meta}}</span></div>
+              <sc-for list="{{g.cards}}" as="q" hint-placeholder-count="1">
                 <button class="card {{q.cls}}" ref="{{q.ref}}" onPointerDown="{{q.down}}" onPointerMove="{{q.move}}" onPointerUp="{{q.up}}" onPointerCancel="{{q.cancel}}" onClick="{{q.open}}" aria-label="{{q.aria}}">
                   <span class="grip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span>
-                  <span class="card-top"><span class="card-st">{{q.station}}</span><span class="card-title">{{q.title}}</span></span>
-                  <span class="dur-bar" aria-hidden="true"><i style="width: {{q.durPct}}%"></i></span>
+                  <span class="card-top"><span class="card-title">{{q.title}}</span><span class="card-dur">{{q.durText}}</span></span>
                   <span class="needs">
                     <sc-for list="{{q.needs}}" as="n" hint-placeholder-count="2"><span class="need">{{n}}</span></sc-for>
-                    <span class="need mono" style="margin-left: auto">{{q.durText}}</span>
                   </span>
                   <span class="fit-line {{q.fitCls}}">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.fitIcon}}"></path></svg>
@@ -498,8 +510,15 @@ details.more summary svg{transition:transform .2s var(--ease)}
                   </span>
                 </button>
               </sc-for>
+              </div>
+              </sc-for>
             </div>
-            <p class="q-foot">{{queueFoot}}</p>
+            <div class="q-foot">
+              <p>{{queueFoot}}</p>
+              <sc-if value="{{canPlaceAll}}" hint-placeholder-val="{{ true }}">
+                <button class="btn" onClick="{{placeAll}}">{{placeAllLabel}}</button>
+              </sc-if>
+            </div>
           </sc-if>
           <sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}">
             <div class="empty">
@@ -587,7 +606,7 @@ details.more summary svg{transition:transform .2s var(--ease)}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
-var SPAN = 1080, NOW = 220, SUNRISE = 808, PERIOD = 745, THW = 130, MEAN = 2.3, AMP = 1.65;
+var SPAN = 1080, NOW = 220, SUNRISE = 808, FRONT = 570, PERIOD = 745, THW = 130, MEAN = 2.3, AMP = 1.65;
 
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function clock(t) { var m = ((18 * 60 + Math.round(t)) % 1440 + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
@@ -784,16 +803,40 @@ class Component extends DCLogic {
     var seg = segAt(start);
     var plan = this.state.plan.concat([{ id: id, title: job.title, short: job.short, tiny: job.tiny, station: job.station, lane: 'deck', start: start, dur: job.dur, status: 'planned', fresh: true }]);
     this.setState({ plan: plan, queue: this.state.queue.filter((q) => q !== id), sel: null, choice: null, dirty: true, send: 'idle',
-      picked: id, history: this.state.history.concat([id]), cursor: start, live: false });
+      picked: [id], history: this.state.history.concat([[id]]), cursor: start, live: false });
     this.showToast(job.station + ' ' + job.title.toLowerCase() + ' placed in ' + seg.label.split(' · ')[0] + ', ' + clock(start) + '–' + clock(start + job.dur), true);
+  }
+
+  // Place every waiting job in queue order, each against the plan as it grows (travel and deck time included).
+  proposal(plan, queue) {
+    var placed = [], skipped = [];
+    queue.forEach((id) => {
+      var o = this.optionsFor(id, plan).filter((x) => x.fit)[0];
+      if (!o) { skipped.push(id); return; }
+      var job = JOBS[id];
+      placed.push({ id: id, start: o.start });
+      plan = plan.concat([{ id: id, title: job.title, short: job.short, tiny: job.tiny, station: job.station, lane: 'deck', start: o.start, dur: job.dur, status: 'planned', fresh: true }]);
+    });
+    return { plan: plan, placed: placed, skipped: skipped };
+  }
+
+  placeAll() {
+    var p = this.proposal(this.state.plan, this.state.queue);
+    if (!p.placed.length) return;
+    var ids = p.placed.map((x) => x.id);
+    var before = p.placed.filter((x) => x.start < FRONT).length;
+    this.setState({ plan: p.plan, queue: this.state.queue.filter((q) => ids.indexOf(q) < 0), sel: null, choice: null, dirty: true, send: 'idle',
+      picked: ids, history: this.state.history.concat([ids]), cursor: p.placed[0].start, live: false });
+    this.showToast('Placed ' + ids.length + ' station' + (ids.length > 1 ? 's' : '') + ': ' + before + ' before the front, ' + (ids.length - before) + ' after it' +
+      (p.skipped.length ? '. ' + p.skipped.map((id) => JOBS[id].station).join(', ') + ' has no window tonight' : ''), true);
   }
 
   undo() {
     var last = this.state.history[this.state.history.length - 1];
     if (!last) return;
-    this.setState({ plan: this.state.plan.filter((p) => p.id !== last), queue: ORDER.filter((id) => id === last || this.state.queue.indexOf(id) >= 0),
+    this.setState({ plan: this.state.plan.filter((p) => last.indexOf(p.id) < 0), queue: ORDER.filter((id) => last.indexOf(id) >= 0 || this.state.queue.indexOf(id) >= 0),
       history: this.state.history.slice(0, -1), dirty: this.state.history.length > 1, toast: null, picked: null });
-    this.showToast(JOBS[last].station + ' is back in the queue', false);
+    this.showToast(last.length > 1 ? last.length + ' stations are back in the queue' : JOBS[last[0]].station + ' is back in the queue', false);
   }
 
   hitTest(id, x, y) {
@@ -868,9 +911,11 @@ class Component extends DCLogic {
     if (el) setTimeout(() => { try { el.focus(); } catch (e) {} }, 40);
   }
 
-  options(id) {
+  options(id) { return this.optionsFor(id, this.state.plan); }
+
+  optionsFor(id, plan) {
     var job = JOBS[id];
-    return SEGS.filter((s) => s.b > NOW + 10).map((s) => { var ev = evalFit(job, s, this.state.plan); return { segId: s.id, seg: s, fit: ev.fit, start: ev.start, reason: ev.reason, warn: ev.warn }; });
+    return SEGS.filter((s) => s.b > NOW + 10).map((s) => { var ev = evalFit(job, s, plan); return { segId: s.id, seg: s, fit: ev.fit, start: ev.start, reason: ev.reason, warn: ev.warn }; });
   }
 
   bestFit(id) {
@@ -923,7 +968,7 @@ class Component extends DCLogic {
     var chip = (p) => {
       var full = (p.station ? p.station + ' · ' : '') + p.title + ' · ' + clock(p.start) + '–' + clock(p.start + p.dur);
       return { left: pct(p.start), width: pct(p.start + p.dur) - pct(p.start), label: p.short || p.title,
-        full: full, cls: p.status + (p.fresh && s.picked === p.id ? ' fresh' : ''),
+        full: full, cls: p.status + (p.fresh && (s.picked || []).indexOf(p.id) >= 0 ? ' fresh' : ''),
         isNow: p.status === 'now', isDone: p.status === 'done' };
     };
     // Label each chip inside if it fits, else in the free water after it, else with its short tag.
@@ -943,10 +988,10 @@ class Component extends DCLogic {
         var short = p.short || p.title, tiny = p.tiny || '';
         var long = p.status === 'now' ? short + ' · on station ' + clock(p.start + p.dur) : short;
         c.label = ''; c.out = ''; c.outSide = 'right';
-        if (textW(short) + 12 + icon <= w) c.label = short;
+        if (textW(short) + 18 + icon <= w) c.label = short;
         else if (textW(long) <= room) c.out = long;
         else if (textW(short) <= room) c.out = short;
-        else if (tiny && textW(tiny) + 12 + icon <= w) c.label = tiny;
+        else if (tiny && textW(tiny) + 18 + icon <= w) c.label = tiny;
         // Still unlabelled: the first chip of a station's run takes the station name on its left ("P-11 ✓ ✓").
         if (!c.label && !c.out && p.station && !(prev && prev.station === p.station)) {
           var leftRoom = (p.start - (prev ? prev.start + prev.dur : 0)) * pxPerMin - 10;
@@ -1011,16 +1056,40 @@ class Component extends DCLogic {
       if (j.needs.slack) needs.push('Slack water');
       needs.push('Wind < ' + j.needs.wind + ' kn');
       if (j.needs.daylight) needs.push('Daylight');
-      return { station: j.station, title: j.title, durText: j.dur + ' min', durPct: Math.min(100, j.dur / 120 * 100), needs: needs,
+      return { id: id, station: j.station, title: j.title, durText: j.dur + ' min', needs: needs,
         fitCls: best ? '' : 'none', fitIcon: best ? ICONS.check : ICONS.cross,
-        fitText: best ? 'First fit: ' + segAt(best.start).label.split(' · ')[0] + ', ' + clock(best.start) : 'No window tonight',
+        fitText: best ? 'Earliest window: ' + segAt(best.start).label.split(' · ')[0] + ', ' + clock(best.start) : 'No window tonight',
         cls: (s.drag && s.drag.id === id ? 'lifted' : '') + (s.sel === id ? ' selected' : ''),
-        aria: j.station + ' ' + j.title + ', ' + j.dur + ' minutes. ' + (best ? 'First fit at ' + clock(best.start) + '.' : 'No window tonight.') + ' Press Enter to choose a window.',
+        aria: j.station + ' ' + j.title + ', ' + j.dur + ' minutes. ' + (best ? 'Earliest window at ' + clock(best.start) + '.' : 'No window tonight.') + ' Press Enter to choose a window.',
         ref: (el) => { this.cardEls[id] = el; },
         down: (e) => this.down(id, e), move: (e) => this.move(e), up: (e) => this.up(e), cancel: () => this.cancel(), open: () => this.open(id) };
     });
-    var fitsBeforeFront = s.queue.filter((id) => { var b = this.bestFit(id); return b && b.start < 570; }).length;
-    var queueFoot = s.queue.length === 0 ? '' : fitsBeforeFront + ' of ' + s.queue.length + ' fit before the NW front arrives at 03:30. The rest wait for the HW slack after sunrise.';
+    // Jobs at one station share a header (station, distance, steaming from the last one).
+    var groups = [];
+    queue.forEach((q) => {
+      var g = groups[groups.length - 1];
+      if (!g || g.station !== q.station) {
+        var j = JOBS[q.id], meta = j.at.toFixed(1) + ' nm';
+        if (j.travelFrom) meta += ' · ' + j.travel + ' min from ' + j.travelFrom;
+        g = { station: q.station, meta: meta, cards: [] };
+        groups.push(g);
+      }
+      g.cards.push(q);
+    });
+    groups.forEach((g) => {
+      if (g.cards.length > 1) g.meta += ' · ' + g.cards.length + ' jobs';
+      g.aria = 'Station ' + g.station + ', ' + g.meta;
+    });
+    // The footer reports what "Place all" would do, in queue order, so it never double-books a slack.
+    var prop = this.proposal(plan, s.queue);
+    var before = prop.placed.filter((x) => x.start < FRONT).length;
+    var after = prop.placed.length - before;
+    var queueFoot = s.queue.length === 0 ? ''
+      : prop.placed.length === 0 ? 'No waiting station has a window tonight.'
+      : 'In queue order, ' + before + ' of ' + s.queue.length + ' fit before the NW front arrives at 03:30' +
+        (after ? ', ' + after + ' after it' : '') + '.' +
+        (prop.skipped.length ? ' ' + prop.skipped.map((id) => JOBS[id].station).join(', ') + ' has no window tonight.' : '');
+    var placeAllLabel = prop.placed.length === s.queue.length ? 'Place all at their windows' : 'Place ' + prop.placed.length + ' at their windows';
 
     // inspector
     var sel = { title: '', station: '', depth: '', durText: '', reqs: [], opts: [], hasWarn: false, warn: '', placeDisabled: true, placeLabel: 'Place', gear: '', crew: '', note: '' };
@@ -1068,7 +1137,7 @@ class Component extends DCLogic {
     ];
 
     // The button always says what the bridge holds, or what a send would change.
-    var changes = s.history.length;
+    var changes = s.history.reduce((n, h) => n + h.length, 0);
     var clean = !s.dirty && s.send !== 'sending';
     var sendLabel = s.send === 'sending' ? 'Sending v' + (s.version + 1) + '…'
       : clean ? 'Bridge has v' + s.version
@@ -1118,7 +1187,8 @@ class Component extends DCLogic {
       deckCls: deckOpen ? 'open' : 'closed', deckText: deckOpen ? 'open' : 'closed',
       jumps: jumps,
       bedPath: this.bed.fill, bedLine: this.bed.line, stations: stations, shipPct: shipNm / 60 * 100, shipCls: s.live ? 'live' : '', shipText: shipText,
-      queue: queue, hasQueue: s.queue.length > 0, queueEmpty: s.queue.length === 0, queueCount: queueCount, queueFoot: queueFoot,
+      groups: groups, canPlaceAll: prop.placed.length > 0, placeAllLabel: placeAllLabel, placeAll: () => this.placeAll(),
+      hasQueue: s.queue.length > 0, queueEmpty: s.queue.length === 0, queueCount: queueCount, queueFoot: queueFoot,
       queueCls: s.sel ? 'dim' : '',
       hasSel: !!s.sel, sel: sel, inspCls: s.sel ? 'open' : '', inspHidden: s.sel ? 'false' : 'true',
       closeInsp: () => this.close(),
