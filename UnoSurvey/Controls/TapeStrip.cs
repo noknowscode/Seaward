@@ -1,8 +1,8 @@
 using System.Globalization;
 using Microsoft.UI.Xaml.Shapes;
-using Path = Microsoft.UI.Xaml.Shapes.Path;
 using Windows.Foundation;
 using Windows.UI;
+using Path = Microsoft.UI.Xaml.Shapes.Path;
 
 namespace UnoSurvey.Controls;
 
@@ -98,7 +98,7 @@ public sealed partial class TapeStrip : Canvas
             var caret = new Path
             {
                 Data = Triangle(x, baseY + 1.5),
-                Stroke = (Brush)Application.Current.Resources["GlassPinkBrush"],
+                Stroke = (Brush)Application.Current.Resources["GlassPinkOnDarkBrush"],
                 StrokeThickness = 1.25,
                 StrokeLineJoin = PenLineJoin.Round,
                 IsHitTestVisible = false,

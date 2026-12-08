@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              IsTabStop="False">
   <UserControl.Resources>
-    <Style x:Key="Swatch" TargetType="Border">
+    <Style x:Key="Swatch" TargetType="Rectangle">
       <Setter Property="Width" Value="9" />
       <Setter Property="Height" Value="9" />
     </Style>
@@ -14,47 +14,43 @@
       <ColumnDefinition Width="*" />
     </Grid.ColumnDefinitions>
     <StackPanel Orientation="Horizontal" Spacing="7">
-      <TextBlock x:Name="Low"
-                 VerticalAlignment="Center"
+      <TextBlock VerticalAlignment="Center"
                  Style="{StaticResource TimeSubTextStyle}"
-                 Text="−0.5" />
+                 Text="{x:Bind LowLabel(Mode), Mode=OneWay}" />
       <StackPanel VerticalAlignment="Center" Orientation="Horizontal" Spacing="1">
-        <Border Background="#E3EBE8" Style="{StaticResource Swatch}" />
-        <Border Background="#C9DBD6" Style="{StaticResource Swatch}" />
-        <Border Background="#AECBC4" Style="{StaticResource Swatch}" />
-        <Border Background="#91B8B0" Style="{StaticResource Swatch}" />
-        <Border Background="#73A39B" Style="{StaticResource Swatch}" />
-        <Border Background="#558C85" Style="{StaticResource Swatch}" />
-        <Border Background="#3B746E" Style="{StaticResource Swatch}" />
-        <Border Background="#255B56" Style="{StaticResource Swatch}" />
-        <Border Background="#143F3B" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp0FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp1FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp2FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp3FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp4FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp5FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp6FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp7FixedBrush}" Style="{StaticResource Swatch}" />
+        <Rectangle Fill="{StaticResource MarineRamp8FixedBrush}" Style="{StaticResource Swatch}" />
       </StackPanel>
-      <TextBlock x:Name="High"
-                 VerticalAlignment="Center"
+      <TextBlock VerticalAlignment="Center"
                  Style="{StaticResource TimeSubTextStyle}"
-                 Text="6.3 °C" />
+                 Text="{x:Bind HighLabel(Mode), Mode=OneWay}" />
     </StackPanel>
-    <StackPanel x:Name="Between"
-                Grid.Column="1"
+    <StackPanel Grid.Column="1"
                 HorizontalAlignment="Right"
                 Orientation="Horizontal"
-                Spacing="5">
+                Spacing="5"
+                Visibility="{x:Bind ShipKeyVisibility(Mode), Mode=OneWay}">
       <TextBlock x:Uid="Legend_Between"
                  Style="{StaticResource SmallTextStyle}"
                  Text="Between casts ·" />
-      <Path Width="8"
-            Height="7"
-            VerticalAlignment="Center"
-            Data="M0,0 L8,0 L4,7 Z"
-            Fill="{StaticResource InkBrush}" />
+      <Viewbox Width="8" Height="8" VerticalAlignment="Center">
+        <PathIcon Data="{StaticResource IconMarkerDown}" Foreground="{ThemeResource OnSurfaceBrush}" />
+      </Viewbox>
       <TextBlock x:Uid="Legend_Ship"
                  Style="{StaticResource SmallTextStyle}"
                  Text="ship" />
     </StackPanel>
-    <TextBlock x:Name="Caption"
-               Grid.Column="1"
+    <TextBlock Grid.Column="1"
                HorizontalAlignment="Right"
                Style="{StaticResource SmallTextStyle}"
-               Visibility="Collapsed" />
+               Text="{x:Bind EchoCaption, Mode=OneWay}"
+               Visibility="{x:Bind CaptionVisibility(Mode), Mode=OneWay}" />
   </Grid>
 </UserControl>

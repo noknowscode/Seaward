@@ -14,27 +14,6 @@ public sealed partial class BoolToVisibilityConverter : IValueConverter
         => value is Visibility v && (v == Visibility.Visible) ^ Invert;
 }
 
-/// <summary>Non-empty string or non-null object → Visible. Set Invert for the opposite.</summary>
-public sealed partial class HasValueToVisibilityConverter : IValueConverter
-{
-    public bool Invert { get; set; }
-
-    public object Convert(object value, Type targetType, object parameter, string language)
-    {
-        var has = value switch
-        {
-            null => false,
-            string s => s.Length > 0,
-            int i => i != 0,
-            _ => true,
-        };
-        return has ^ Invert ? Visibility.Visible : Visibility.Collapsed;
-    }
-
-    public object ConvertBack(object value, Type targetType, object parameter, string language)
-        => throw new NotSupportedException();
-}
-
 /// <summary>Picks one of two values (brushes, styles, doubles) from a bool.</summary>
 public sealed partial class BoolToObjectConverter : IValueConverter
 {

@@ -2,8 +2,8 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:c="using:UnoSurvey.Controls"
-      Background="{StaticResource PaperBrush}"
-      Foreground="{StaticResource InkBrush}">
+      Background="{ThemeResource BackgroundBrush}"
+      Foreground="{ThemeResource OnSurfaceBrush}">
   <!--  One page type per route: the Visibility region tells destinations apart by view type.  -->
   <c:ComingSoonView />
 </Page>

@@ -123,16 +123,10 @@
   <data name="Along_PageTitle.Text" xml:space="preserve">
     <value>Le long de SL-04</value>
   </data>
-  <data name="Along_Segmented.FirstLabel" xml:space="preserve">
+  <data name="Track_Temperature.Content" xml:space="preserve">
     <value>Température</value>
   </data>
-  <data name="Along_Segmented.SecondLabel" xml:space="preserve">
-    <value>Échogramme</value>
-  </data>
-  <data name="Along_Segmented2.FirstLabel" xml:space="preserve">
-    <value>Température</value>
-  </data>
-  <data name="Along_Segmented2.SecondLabel" xml:space="preserve">
+  <data name="Track_Echogram.Content" xml:space="preserve">
     <value>Échogramme</value>
   </data>
   <data name="Along_Title.Text" xml:space="preserve">

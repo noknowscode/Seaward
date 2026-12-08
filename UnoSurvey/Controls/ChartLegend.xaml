@@ -9,14 +9,14 @@
       <Rectangle Width="16"
                  Height="2"
                  VerticalAlignment="Center"
-                 Fill="{StaticResource InkBrush}" />
+                 Fill="{ThemeResource OnSurfaceBrush}" />
       <TextBlock x:Uid="Legend_Observed"
                  Style="{StaticResource SmallTextStyle}"
                  Text="Observed" />
     </StackPanel>
     <StackPanel Orientation="Horizontal" Spacing="7">
       <Line VerticalAlignment="Center"
-            Stroke="{StaticResource Ink2Brush}"
+            Stroke="{ThemeResource OnSurfaceVariantBrush}"
             StrokeDashArray="2.4,2.4"
             StrokeThickness="1.25"
             X1="0"
@@ -28,11 +28,11 @@
                  Text="Predicted" />
     </StackPanel>
     <StackPanel Orientation="Horizontal" Spacing="7">
-      <Border Width="12"
+      <Rectangle Width="12"
               Height="12"
               VerticalAlignment="Center"
-              Background="{StaticResource SeaWashBrush}"
-              CornerRadius="2" />
+              Fill="{ThemeResource SlackSwatchBrush}"
+              RadiusX="2" RadiusY="2" />
       <TextBlock x:Uid="Legend_Slack"
                  Style="{StaticResource SmallTextStyle}"
                  Text="Slack" />
@@ -41,8 +41,9 @@
       <Grid Width="12"
             Height="12"
             VerticalAlignment="Center">
+        <!--  xaml-lint: allow icon - illustration: hatch swatch matching the chart's weather band  -->
         <Path Data="M0,12 L12,0 M-4,8 L8,-4 M4,16 L16,4"
-              Stroke="#CBC5C0"
+              Stroke="{ThemeResource HatchBrush}"
               StrokeThickness="1" />
         <Grid.Clip>
           <RectangleGeometry Rect="0,0,12,12" />
@@ -53,11 +54,11 @@
                  Text="Weather-limited" />
     </StackPanel>
     <StackPanel Orientation="Horizontal" Spacing="7">
-      <Border Width="14"
+      <Rectangle Width="14"
               Height="10"
               VerticalAlignment="Center"
-              Background="{StaticResource MagentaBrush}"
-              CornerRadius="3" />
+              Fill="{ThemeResource SecondaryBrush}"
+              RadiusX="3" RadiusY="3" />
       <TextBlock x:Uid="Legend_Planned"
                  Style="{StaticResource SmallTextStyle}"
                  Text="Planned" />

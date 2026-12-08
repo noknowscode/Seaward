@@ -50,7 +50,7 @@
     <Setter Property="FontFamily" Value="{StaticResource PlexCondensed}" />
     <Setter Property="FontSize" Value="30" />
     <Setter Property="LineHeight" Value="34" />
-    <Setter Property="Foreground" Value="{StaticResource GlassInkBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource GlassInkOnDarkBrush}" />
   </Style>
   <Style x:Key="StationCompactTextStyle" BasedOn="{StaticResource StationTextStyle}" TargetType="TextBlock">
     <Setter Property="FontSize" Value="23" />
@@ -76,7 +76,7 @@
   <Style x:Key="MetaTextStyle" BasedOn="{StaticResource BaseTextStyle}" TargetType="TextBlock">
     <Setter Property="FontSize" Value="13" />
     <Setter Property="LineHeight" Value="18" />
-    <Setter Property="Foreground" Value="{StaticResource Ink2Brush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
   </Style>
   <Style x:Key="SmallTextStyle" BasedOn="{StaticResource MetaTextStyle}" TargetType="TextBlock">
     <Setter Property="FontSize" Value="12.5" />
@@ -99,7 +99,7 @@
     <Setter Property="FontFamily" Value="{StaticResource PlexMonoMedium}" />
     <Setter Property="FontSize" Value="11" />
     <Setter Property="LineHeight" Value="14" />
-    <Setter Property="Foreground" Value="{StaticResource Ink2Brush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
   </Style>
   <!--  Ink eyebrow: inherits the surrounding foreground (ink on paper)  -->
   <Style x:Key="EyebrowInkTextStyle" BasedOn="{StaticResource BaseTextStyle}" TargetType="TextBlock">
@@ -108,16 +108,16 @@
     <Setter Property="LineHeight" Value="14" />
   </Style>
   <Style x:Key="GlassEyebrowTextStyle" BasedOn="{StaticResource EyebrowTextStyle}" TargetType="TextBlock">
-    <Setter Property="Foreground" Value="{StaticResource GlassMuteBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource GlassMuteOnDarkBrush}" />
   </Style>
   <Style x:Key="GlassEyebrowInkTextStyle" BasedOn="{StaticResource EyebrowTextStyle}" TargetType="TextBlock">
-    <Setter Property="Foreground" Value="{StaticResource GlassInkBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource GlassInkOnDarkBrush}" />
   </Style>
   <Style x:Key="CountTextStyle" BasedOn="{StaticResource BaseTextStyle}" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{StaticResource PlexMono}" />
     <Setter Property="FontSize" Value="11" />
     <Setter Property="LineHeight" Value="14" />
-    <Setter Property="Foreground" Value="{StaticResource Ink2Brush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
   </Style>
   <Style x:Key="MonoSmallTextStyle" BasedOn="{StaticResource CountTextStyle}" TargetType="TextBlock">
     <Setter Property="FontSize" Value="12" />
@@ -125,7 +125,7 @@
   </Style>
   <Style x:Key="MonoSmallMagentaTextStyle" BasedOn="{StaticResource MonoSmallTextStyle}" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{StaticResource PlexMonoMedium}" />
-    <Setter Property="Foreground" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SecondaryBrush}" />
   </Style>
   <Style x:Key="TimeTextStyle" BasedOn="{StaticResource BaseTextStyle}" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{StaticResource PlexMonoMedium}" />
@@ -136,7 +136,7 @@
   <Style x:Key="TimeSubTextStyle" BasedOn="{StaticResource CountTextStyle}" TargetType="TextBlock">
     <Setter Property="FontSize" Value="10.5" />
     <Setter Property="LineHeight" Value="13" />
-    <Setter Property="Foreground" Value="{StaticResource Ink2Brush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
   </Style>
   <Style x:Key="ClockTextStyle" BasedOn="{StaticResource TimeTextStyle}" TargetType="TextBlock">
     <Setter Property="FontSize" Value="19" />
@@ -149,7 +149,7 @@
     <Setter Property="FontFamily" Value="{StaticResource PlexMonoLight}" />
     <Setter Property="FontSize" Value="64" />
     <Setter Property="LineHeight" Value="68" />
-    <Setter Property="Foreground" Value="#F1FBF7" />
+    <Setter Property="Foreground" Value="{StaticResource ReadoutOnDarkBrush}" />
     <Setter Property="TextTrimming" Value="None" />
   </Style>
   <Style x:Key="ReadoutCompactTextStyle" BasedOn="{StaticResource ReadoutTextStyle}" TargetType="TextBlock">
@@ -160,16 +160,16 @@
     <Setter Property="FontFamily" Value="{StaticResource PlexMonoMedium}" />
     <Setter Property="FontSize" Value="16" />
     <Setter Property="LineHeight" Value="20" />
-    <Setter Property="Foreground" Value="{StaticResource GlassInkBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource GlassInkOnDarkBrush}" />
     <Setter Property="TextTrimming" Value="None" />
   </Style>
   <Style x:Key="GlassUnitTextStyle" BasedOn="{StaticResource BaseTextStyle}" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{StaticResource PlexMono}" />
     <Setter Property="FontSize" Value="12" />
     <Setter Property="LineHeight" Value="16" />
-    <Setter Property="Foreground" Value="{StaticResource GlassMuteBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource GlassMuteOnDarkBrush}" />
   </Style>
   <Style x:Key="GlassMetaTextStyle" BasedOn="{StaticResource MetaTextStyle}" TargetType="TextBlock">
-    <Setter Property="Foreground" Value="{StaticResource GlassMuteBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource GlassMuteOnDarkBrush}" />
   </Style>
 </ResourceDictionary>

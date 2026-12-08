@@ -12,6 +12,13 @@ public partial class App : Application
     public App()
     {
         this.InitializeComponent();
+#if DEBUG
+        // The app follows the OS theme. Screen captures pin one with UNOSURVEY_THEME=Light|Dark.
+        if (Enum.TryParse<ApplicationTheme>(Environment.GetEnvironmentVariable("UNOSURVEY_THEME"), ignoreCase: true, out var theme))
+        {
+            RequestedTheme = theme;
+        }
+#endif
     }
 
     protected Window? MainWindow { get; private set; }

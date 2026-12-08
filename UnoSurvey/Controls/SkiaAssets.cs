@@ -5,15 +5,11 @@ namespace UnoSurvey.Controls;
 
 /// <summary>
 /// Typefaces and images the Skia canvases draw with, loaded once from the app package.
-/// Canvases subscribe to Loaded and redraw when the assets arrive.
+/// Canvases await <see cref="EnsureLoadedAsync"/> and redraw when the assets arrive.
 /// </summary>
 public static class SkiaAssets
 {
     private static Task? _load;
-
-    public static event EventHandler? Loaded;
-
-    public static bool IsLoaded { get; private set; }
 
     public static SKTypeface Mono { get; private set; } = SKTypeface.Default;
     public static SKTypeface MonoMedium { get; private set; } = SKTypeface.Default;
@@ -36,8 +32,6 @@ public static class SkiaAssets
         {
             Echogram = SKBitmap.Decode(png);
         }
-        IsLoaded = true;
-        Loaded?.Invoke(null, EventArgs.Empty);
     }
 
     private static async Task<SKTypeface?> Typeface(string file)
@@ -63,25 +57,43 @@ public static class SkiaAssets
     }
 }
 
-/// <summary>Palette shared by the canvases (mirrors Themes/Tokens.xaml).</summary>
+/// <summary>
+/// Chart colours per theme. Mirrors the roles in Themes/ColorPaletteOverride.xaml: Surface is the label halo,
+/// Ink1/Ink2 are OnSurface/OnSurfaceVariant, Magenta is Secondary (planned). Marine is the charts' own blue (water level,
+/// slack bands); it appears nowhere else in the app.
+/// </summary>
+public sealed record ChartInk(
+    SKColor Surface,
+    SKColor Ink1,
+    SKColor Ink2,
+    SKColor Magenta,
+    SKColor OnMagenta,
+    SKColor Marine,
+    SKColor WeatherHatch,
+    SKColor SeabedHatch)
+{
+    public static readonly ChartInk Light = new(
+        SKColor.Parse("#F8F6F3"), SKColor.Parse("#1E2422"), SKColor.Parse("#59605E"),
+        SKColor.Parse("#A63A72"), SKColors.White, SKColor.Parse("#1F4E8C"),
+        SKColor.Parse("#CBC5C0"), SKColor.Parse("#CFC9C4"));
+
+    public static readonly ChartInk Dark = new(
+        SKColor.Parse("#191E1C"), SKColor.Parse("#E4E9E6"), SKColor.Parse("#A1AAA6"),
+        SKColor.Parse("#E487B6"), SKColor.Parse("#2B0E1D"), SKColor.Parse("#6FA3DD"),
+        SKColor.Parse("#3B4440"), SKColor.Parse("#3B4440"));
+
+    public static ChartInk For(ElementTheme theme) => theme == ElementTheme.Dark ? Dark : Light;
+}
+
+/// <summary>Drawing helpers and the theme-invariant data ramp shared by the canvases.</summary>
 public static class Ink
 {
-    public static readonly SKColor Paper = SKColor.Parse("#F2EEEA");
-    public static readonly SKColor PaperHi = SKColor.Parse("#F8F6F3");
-    public static readonly SKColor Ink1 = SKColor.Parse("#1E2422");
-    public static readonly SKColor Ink2 = SKColor.Parse("#59605E");
-    public static readonly SKColor Ink3 = SKColor.Parse("#8A8F8C");
-    public static readonly SKColor Magenta = SKColor.Parse("#A63A72");
-    public static readonly SKColor Sea = SKColor.Parse("#255B56");
-    public static readonly SKColor Hatch = SKColor.Parse("#CBC5C0");
-    public static readonly SKColor GlassInk = SKColor.Parse("#EAF5F1");
-    public static readonly SKColor GlassPink = SKColor.Parse("#F08CBC");
-
-    public static readonly SKColor[] SeaRamp =
+    /// <summary>Marine blue ramp for the section field, pale surface water to deep water.</summary>
+    public static readonly SKColor[] MarineRamp =
     [
-        SKColor.Parse("#E3EBE8"), SKColor.Parse("#C9DBD6"), SKColor.Parse("#AECBC4"),
-        SKColor.Parse("#91B8B0"), SKColor.Parse("#73A39B"), SKColor.Parse("#558C85"),
-        SKColor.Parse("#3B746E"), SKColor.Parse("#255B56"), SKColor.Parse("#143F3B"),
+        SKColor.Parse("#E5EDF6"), SKColor.Parse("#C9DAEC"), SKColor.Parse("#A9C3E0"),
+        SKColor.Parse("#86A9D2"), SKColor.Parse("#6390C3"), SKColor.Parse("#4576B0"),
+        SKColor.Parse("#2E5E98"), SKColor.Parse("#1F4A7F"), SKColor.Parse("#133461"),
     ];
 
     public static SKColor A(this SKColor c, double alpha) => c.WithAlpha((byte)Math.Clamp(alpha * 255, 0, 255));

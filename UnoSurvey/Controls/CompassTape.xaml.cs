@@ -25,18 +25,27 @@ public sealed partial class CompassTape : UserControl
     {
         InitializeComponent();
         SizeChanged += (_, e) => Layout(e.NewSize);
+        // Motion is app-wide (static): subscribe only while in the tree, so the static event never pins this tape.
+        Loaded += (_, _) =>
+        {
+            Motion.Changed -= OnMotionChanged;
+            Motion.Changed += OnMotionChanged;
+        };
         Unloaded += (_, _) =>
         {
+            Motion.Changed -= OnMotionChanged;
             _running?.Stop();
             _settleTimer?.Stop();
         };
-        Motion.Changed += (_, _) =>
+    }
+
+    // xaml-lint: allow codebehind - custom control internals: the tape follows the app-wide motion preference
+    private void OnMotionChanged(object? sender, EventArgs e)
+    {
+        if (Motion.Reduced && HasReading)
         {
-            if (Motion.Reduced && HasReading)
-            {
-                JumpTo(Heading);
-            }
-        };
+            JumpTo(Heading);
+        }
     }
 
     public static readonly DependencyProperty HeadingProperty =

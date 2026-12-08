@@ -7,11 +7,10 @@
 
   <c:BoolToVisibilityConverter x:Key="TrueToVisible" />
   <c:BoolToVisibilityConverter x:Key="TrueToCollapsed" Invert="True" />
-  <c:HasValueToVisibilityConverter x:Key="HasValueToVisible" />
-  <c:HasValueToVisibilityConverter x:Key="HasValueToCollapsed" Invert="True" />
   <c:VisibilityInverseConverter x:Key="VisibilityInverse" />
 
   <!--  ============================================================  Line icon  -->
+  <!--  Why a template: the icon set (Tabler) is stroke-drawn and PathIcon only fills; this strokes keyed path data in a 24-unit Viewbox.  -->
   <Style TargetType="c:LineIcon">
     <Setter Property="Width" Value="18" />
     <Setter Property="Height" Value="18" />
@@ -35,28 +34,21 @@
   </Style>
 
   <!--  ============================================================  Buttons  -->
-  <LinearGradientBrush x:Key="PrimaryFaceBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#2D3633" />
-    <GradientStop Offset="1" Color="#1A201E" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="PrimaryRimBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#40FFFFFF" />
-    <GradientStop Offset="0.3" Color="#0DFFFFFF" />
-    <GradientStop Offset="1" Color="#66000000" />
-  </LinearGradientBrush>
+
 
   <Style x:Key="FocusRingBase" TargetType="Control">
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
     <Setter Property="FocusVisualPrimaryThickness" Value="2" />
-    <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource PaperHiBrush}" />
+    <Setter Property="FocusVisualSecondaryBrush" Value="{ThemeResource SurfaceBrush}" />
     <Setter Property="FocusVisualSecondaryThickness" Value="1" />
     <Setter Property="FocusVisualMargin" Value="-3" />
   </Style>
 
-  <!--  Primary: the one dark, raised action on a screen  -->
+  <!--  Primary: the one dark, raised action on a screen.
+       Why a template: gradient face, separate rim layer and a 1 px press lift; Button lightweight keys recolour a flat face only.  -->
   <Style x:Key="PrimaryButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
-    <Setter Property="Foreground" Value="#F3F8F6" />
+    <Setter Property="Foreground" Value="{ThemeResource PrimaryInkBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
     <Setter Property="FontSize" Value="14.5" />
     <Setter Property="Padding" Value="16,0,18,0" />
@@ -73,16 +65,16 @@
             <Grid.RenderTransform>
               <TranslateTransform x:Name="Lift" />
             </Grid.RenderTransform>
-            <Border Background="{StaticResource PrimaryFaceBrush}"
-                    BorderBrush="{StaticResource PrimaryRimBrush}"
+            <Border Background="{ThemeResource PrimaryFaceBrush}"
+                    BorderBrush="{ThemeResource PrimaryRimBrush}"
                     BorderThickness="1"
                     CornerRadius="{TemplateBinding CornerRadius}" />
             <Border x:Name="HoverLayer"
-                    Background="#14FFFFFF"
+                    Background="{ThemeResource PrimaryHoverBrush}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0" />
             <Border x:Name="PressLayer"
-                    Background="#40000000"
+                    Background="{ThemeResource PrimaryPressBrush}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0" />
             <ContentPresenter x:Name="ContentPresenter"
@@ -129,9 +121,10 @@
     </Setter>
   </Style>
 
-  <!--  Quiet: text action on paper, wash on hover  -->
+  <!--  Quiet: text action on paper, wash on hover.
+       Why a template: the wash fades on its own layer over the paper; Button lightweight keys swap the face brush with no fade.  -->
   <Style x:Key="QuietButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="Padding" Value="10,0,10,0" />
@@ -150,11 +143,11 @@
             </Grid.RenderTransform>
             <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
             <Border x:Name="HoverLayer"
-                    Background="{StaticResource HoverBrush}"
+                    Background="{ThemeResource HoverOverlayBrush}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0" />
             <Border x:Name="PressLayer"
-                    Background="{StaticResource PressBrush}"
+                    Background="{ThemeResource PressOverlayBrush}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0" />
             <ContentPresenter x:Name="ContentPresenter"
@@ -221,23 +214,24 @@
             <TextBlock FontFamily="{StaticResource PlexSansMedium}"
                        FontSize="13"
                        Text="{Binding}" />
-            <Border Height="1" Background="{StaticResource LineStrongBrush}" />
+            <Border Height="1" Background="{ThemeResource LineStrongBrush}" />
           </StackPanel>
         </DataTemplate>
       </Setter.Value>
     </Setter>
   </Style>
 
-  <!--  Window chip: magenta = planned; links to Working windows  -->
+  <!--  Window chip: magenta = planned; links to Working windows.
+       Why a template: it is a link, so Button semantics; utu:Chip is a ToggleButton with selection state this must not carry.  -->
   <Style x:Key="WindowChipStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
-    <Setter Property="Foreground" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SecondaryBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
     <Setter Property="FontSize" Value="12.5" />
     <Setter Property="Padding" Value="8,0,10,0" />
     <Setter Property="Height" Value="26" />
     <Setter Property="CornerRadius" Value="{StaticResource ChipRadius}" />
-    <Setter Property="Background" Value="{StaticResource MagentaWashBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource MagentaLineBrush}" />
+    <Setter Property="Background" Value="{ThemeResource SecondaryContainerBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SecondaryLineBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Template">
       <Setter.Value>
@@ -251,7 +245,7 @@
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding CornerRadius}" />
             <Border x:Name="HoverLayer"
-                    Background="{StaticResource MagentaWashBrush}"
+                    Background="{ThemeResource SecondaryContainerBrush}"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0" />
             <ContentPresenter Padding="{TemplateBinding Padding}"
@@ -289,13 +283,14 @@
     </Setter>
   </Style>
 
-  <!--  Dot toggle: the plan's done/undone control (44 hit area, 18 dot)  -->
+  <!--  Dot toggle: the plan's done/undone control (44 hit area, 18 dot).
+       Why a template: a round dot that fills when done; CheckBox lightweight keys keep the square glyph box.  -->
   <Style x:Key="DotToggleStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="ToggleButton">
     <Setter Property="Width" Value="44" />
     <Setter Property="Height" Value="44" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="{StaticResource Ink3Brush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource OutlineBrush}" />
     <Setter Property="CornerRadius" Value="22" />
     <Setter Property="Template">
       <Setter.Value>
@@ -311,18 +306,18 @@
                 <ScaleTransform x:Name="DotScale" />
               </Grid.RenderTransform>
               <Ellipse x:Name="Ring"
-                       Fill="{StaticResource PaperHiBrush}"
+                       Fill="{ThemeResource SurfaceBrush}"
                        Stroke="{TemplateBinding BorderBrush}"
                        StrokeThickness="1.5" />
               <Ellipse x:Name="Fill"
-                       Fill="{StaticResource InkBrush}"
+                       Fill="{ThemeResource OnSurfaceBrush}"
                        Opacity="0" />
               <Path x:Name="Check"
                     Width="18"
                     Height="18"
                     Data="M5.2 9.3l2.6 2.6l5 -5.2"
                     Opacity="0"
-                    Stroke="{StaticResource PaperHiBrush}"
+                    Stroke="{ThemeResource SurfaceBrush}"
                     StrokeEndLineCap="Round"
                     StrokeLineJoin="Round"
                     StrokeStartLineCap="Round"
@@ -387,15 +382,16 @@
   </Style>
 
   <!--  ============================================================  Text inputs  -->
-  <!--  Search and Add-an-event share one shell: icon, field, trailing hint. Focus = magenta halo.  -->
+  <!--  Search and Add-an-event share one shell: icon, field, trailing hint. Focus = magenta halo.
+       Why a template: TextBox lightweight keys recolour the field but cannot add the icon slot or the halo outside the border.  -->
   <Style x:Key="FieldBoxStyle" TargetType="TextBox">
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PlexSans}" />
     <Setter Property="FontSize" Value="14" />
     <Setter Property="MinHeight" Value="44" />
     <Setter Property="Padding" Value="0" />
-    <Setter Property="Background" Value="{StaticResource PaperHiBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+    <Setter Property="Background" Value="{ThemeResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource OutlineVariantBrush}" />
     <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
     <Setter Property="UseSystemFocusVisuals" Value="False" />
     <Setter Property="IsSpellCheckEnabled" Value="False" />
@@ -405,7 +401,7 @@
           <Grid x:Name="Root">
             <Border x:Name="Halo"
                     Margin="-4"
-                    BorderBrush="#24A63A72"
+                    BorderBrush="{ThemeResource FocusHaloBrush}"
                     BorderThickness="4"
                     CornerRadius="16"
                     Opacity="0" />
@@ -415,8 +411,8 @@
                     BorderThickness="1"
                     CornerRadius="{TemplateBinding CornerRadius}" />
             <Border x:Name="FocusFace"
-                    Background="#FFFFFF"
-                    BorderBrush="#2E1E2422"
+                    Background="{ThemeResource FieldFocusBrush}"
+                    BorderBrush="{ThemeResource FieldFocusRimBrush}"
                     BorderThickness="1"
                     CornerRadius="{TemplateBinding CornerRadius}"
                     Opacity="0" />
@@ -429,7 +425,7 @@
               <ContentPresenter x:Name="HeaderContentPresenter"
                                 VerticalAlignment="Center"
                                 Content="{TemplateBinding Header}"
-                                Foreground="{StaticResource Ink2Brush}"
+                                Foreground="{ThemeResource OnSurfaceVariantBrush}"
                                 IsHitTestVisible="False" />
               <ContentPresenter x:Name="PlaceholderTextContentPresenter"
                                 Grid.Column="1"
@@ -437,7 +433,7 @@
                                 Content="{TemplateBinding PlaceholderText}"
                                 FontFamily="{TemplateBinding FontFamily}"
                                 FontSize="{TemplateBinding FontSize}"
-                                Foreground="{StaticResource Ink2Brush}"
+                                Foreground="{ThemeResource OnSurfaceVariantBrush}"
                                 IsHitTestVisible="False" />
               <ScrollViewer x:Name="ContentElement"
                             Grid.Column="1"
@@ -488,15 +484,17 @@
 
   <!--  Add-an-event row: inset tray on paper  -->
   <Style x:Key="AddRowBoxStyle" BasedOn="{StaticResource FieldBoxStyle}" TargetType="TextBox">
-    <Setter Property="Background" Value="#091E2422" />
-    <Setter Property="BorderBrush" Value="#141E2422" />
+    <Setter Property="Background" Value="{ThemeResource TrayBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource TrayRimBrush}" />
     <Setter Property="MinHeight" Value="48" />
   </Style>
 
   <!--  ============================================================  Navigation  -->
-  <!--  Sidebar TabBar: vertical list, no chrome  -->
-  <Style x:Key="SidebarTabBarStyle" TargetType="utu:TabBar">
+  <!--  Sidebar TabBar: the Toolkit TabBar as a bare vertical list  -->
+  <Style x:Key="SidebarTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
+    <Setter Property="Orientation" Value="Vertical" />
     <Setter Property="Background" Value="Transparent" />
+    <Setter Property="MinHeight" Value="0" />
     <Setter Property="ItemsPanel">
       <Setter.Value>
         <ItemsPanelTemplate>
@@ -504,18 +502,12 @@
         </ItemsPanelTemplate>
       </Setter.Value>
     </Setter>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="utu:TabBar">
-          <ItemsPresenter />
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
 
-  <!--  Sidebar item: a sheet lifts under the current destination  -->
+  <!--  Sidebar item: a sheet lifts under the current destination.
+       Why a template: a raised paper face with shadow fades in under the selection; TabBarItem lightweight keys recolour a flat plate only.  -->
   <Style x:Key="SideTabItemStyle" TargetType="utu:TabBarItem">
-    <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
     <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
     <Setter Property="FontSize" Value="14.5" />
     <Setter Property="Height" Value="42" />
@@ -523,7 +515,7 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
     <Setter Property="FocusVisualMargin" Value="-2" />
     <Setter Property="Template">
       <Setter.Value>
@@ -533,12 +525,12 @@
               <TranslateTransform x:Name="Lift" />
             </Grid.RenderTransform>
             <Border x:Name="HoverLayer"
-                    Background="#0D1E2422"
+                    Background="{ThemeResource HoverOverlayBrush}"
                     CornerRadius="10"
                     Opacity="0" />
             <Border x:Name="SelectedFace"
-                    Background="{StaticResource SheetBrush}"
-                    BorderBrush="{StaticResource SheetRimBrush}"
+                    Background="{ThemeResource SurfaceBrush}"
+                    BorderBrush="{ThemeResource SheetRimBrush}"
                     BorderThickness="1"
                     CornerRadius="10"
                     Opacity="0"
@@ -604,9 +596,13 @@
     </Setter>
   </Style>
 
-  <!--  Bottom TabBar: paper bar with a hairline top edge  -->
-  <Style x:Key="BottomTabBarStyle" TargetType="utu:TabBar">
-    <Setter Property="Background" Value="{StaticResource PaperBrush}" />
+  <!--  Bottom TabBar: the Toolkit TabBar on paper, its border drawn as a hairline top edge  -->
+  <Style x:Key="BottomTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
+    <Setter Property="Background" Value="{ThemeResource BackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource OutlineVariantBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="12,6,12,4" />
     <Setter Property="ItemsPanel">
       <Setter.Value>
         <ItemsPanelTemplate>
@@ -614,28 +610,17 @@
         </ItemsPanelTemplate>
       </Setter.Value>
     </Setter>
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="utu:TabBar">
-          <Grid Background="{TemplateBinding Background}">
-            <Border Height="1"
-                    VerticalAlignment="Top"
-                    Background="{StaticResource LineBrush}" />
-            <ItemsPresenter Padding="12,6,12,4" />
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
 
-  <!--  Bottom tab item: Content = icon, Tag = label; an ink pill rises under the current icon  -->
+  <!--  Bottom tab item: Content = icon, Tag = label; an ink pill rises under the current icon.
+       Why a template: the pill scales in behind the icon only; TabBarItem lightweight keys recolour the whole item plate.  -->
   <Style x:Key="BottomTabItemStyle" TargetType="utu:TabBarItem">
-    <Setter Property="Foreground" Value="{StaticResource Ink2Brush}" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="MinHeight" Value="60" />
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource MagentaBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="utu:TabBarItem">
@@ -645,7 +630,7 @@
                         Spacing="5">
               <Grid Width="54" Height="32">
                 <Border x:Name="Pill"
-                        Background="{StaticResource InkBrush}"
+                        Background="{ThemeResource OnSurfaceBrush}"
                         CornerRadius="16"
                         Opacity="0"
                         RenderTransformOrigin="0.5,0.5">
@@ -654,7 +639,7 @@
                   </Border.RenderTransform>
                 </Border>
                 <Border x:Name="HoverLayer"
-                        Background="#0F1E2422"
+                        Background="{ThemeResource SegmentTrayBrush}"
                         CornerRadius="16"
                         Opacity="0" />
                 <ContentPresenter x:Name="ContentPresenter"
@@ -667,7 +652,7 @@
                          HorizontalAlignment="Center"
                          FontFamily="{StaticResource PlexSansMedium}"
                          FontSize="12"
-                         Foreground="{StaticResource Ink2Brush}"
+                         Foreground="{ThemeResource OnSurfaceVariantBrush}"
                          Text="{TemplateBinding Tag}" />
             </StackPanel>
             <VisualStateManager.VisualStateGroups>
@@ -691,8 +676,8 @@
                 </VisualState>
                 <VisualState x:Name="Selected">
                   <VisualState.Setters>
-                    <Setter Target="ContentPresenter.Foreground" Value="{StaticResource PaperHiBrush}" />
-                    <Setter Target="Label.Foreground" Value="{StaticResource InkBrush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SurfaceBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
                     <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
                   </VisualState.Setters>
                   <Storyboard>
@@ -702,8 +687,8 @@
                 </VisualState>
                 <VisualState x:Name="PointerOverSelected">
                   <VisualState.Setters>
-                    <Setter Target="ContentPresenter.Foreground" Value="{StaticResource PaperHiBrush}" />
-                    <Setter Target="Label.Foreground" Value="{StaticResource InkBrush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SurfaceBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
                     <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
                     <Setter Target="Pill.Opacity" Value="1" />
                     <Setter Target="PillScale.ScaleX" Value="1" />
@@ -711,8 +696,8 @@
                 </VisualState>
                 <VisualState x:Name="PressedSelected">
                   <VisualState.Setters>
-                    <Setter Target="ContentPresenter.Foreground" Value="{StaticResource PaperHiBrush}" />
-                    <Setter Target="Label.Foreground" Value="{StaticResource InkBrush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SurfaceBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
                     <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
                     <Setter Target="Pill.Opacity" Value="1" />
                     <Setter Target="PillScale.ScaleX" Value="0.94" />
@@ -727,40 +712,285 @@
     </Setter>
   </Style>
 
-  <!--  ============================================================  Surfaces  -->
-  <Style x:Key="SheetStyle" TargetType="Border">
-    <Setter Property="Background" Value="{StaticResource SheetBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource SheetRimBrush}" />
+  <!--  ============================================================  Segmented switch  -->
+  <!--
+    Why a template: the Toolkit indicator slides linearly; the paper thumb lands with a small overshoot (BackEase),
+    which lightweight keys cannot express. Copied from Toolkit 11 DefaultTabBarSelectionIndicatorPresenterStyle,
+    only the easing and duration differ.
+  -->
+  <Style x:Key="SegmentIndicatorPresenterStyle" TargetType="utu:TabBarSelectionIndicatorPresenter">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBarSelectionIndicatorPresenter">
+          <Grid x:Name="Root">
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="IndicatorTransitionStates">
+                <VisualState x:Name="Horizontal">
+                  <Storyboard x:Name="IndicatorTransitionHorizontalStoryboard">
+                    <DoubleAnimation Storyboard.TargetName="IndicatorTransform"
+                                     Storyboard.TargetProperty="TranslateX"
+                                     From="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IndicatorTransitionFrom.X}"
+                                     To="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IndicatorTransitionTo.X}"
+                                     Duration="0:0:0.36">
+                      <DoubleAnimation.EasingFunction>
+                        <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Vertical">
+                  <Storyboard x:Name="IndicatorTransitionVerticalStoryboard">
+                    <DoubleAnimation Storyboard.TargetName="IndicatorTransform"
+                                     Storyboard.TargetProperty="TranslateY"
+                                     From="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IndicatorTransitionFrom.Y}"
+                                     To="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IndicatorTransitionTo.Y}"
+                                     Duration="0:0:0.36">
+                      <DoubleAnimation.EasingFunction>
+                        <BackEase Amplitude="0.3" EasingMode="EaseOut" />
+                      </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+            <ContentPresenter x:Name="IndicatorPresenter"
+                              Width="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IndicatorMaxSize.Width}"
+                              Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=TemplateSettings.IndicatorMaxSize.Height}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              RenderTransformOrigin=".5,.5">
+              <ContentPresenter.RenderTransform>
+                <CompositeTransform x:Name="IndicatorTransform" />
+              </ContentPresenter.RenderTransform>
+            </ContentPresenter>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Why a template: the label only changes ink and gains a hover wash; the Toolkit item template carries an icon box and plate this switch has no use for.  -->
+  <Style x:Key="SegmentTabItemStyle" TargetType="utu:TabBarItem">
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
+    <Setter Property="FocusVisualMargin" Value="1" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBarItem">
+          <Grid x:Name="LayoutRoot" Background="Transparent">
+            <Border x:Name="Hover"
+                    Margin="3"
+                    Background="{ThemeResource HoverOverlayBrush}"
+                    CornerRadius="9"
+                    Opacity="0" />
+            <ContentPresenter x:Name="Label"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="PointerOver">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.16" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Hover" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
+                  </Storyboard>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
+                    <Setter Target="Hover.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PointerOverSelected">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
+                    <Setter Target="Hover.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PressedSelected">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
+                    <Setter Target="Hover.Opacity" Value="0" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.Opacity" Value="0.4" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Two-way switch: the Toolkit TabBar on a tray, the paper thumb is its selection indicator, sliding below the labels  -->
+  <Style x:Key="SegmentedTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
+    <Setter Property="Height" Value="44" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="Background" Value="{ThemeResource SegmentTrayBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource HoverOverlayBrush}" />
     <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="SelectionIndicatorPlacement" Value="Below" />
+    <Setter Property="SelectionIndicatorTransitionMode" Value="Slide" />
+    <Setter Property="SelectionIndicatorPresenterStyle" Value="{StaticResource SegmentIndicatorPresenterStyle}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource SegmentTabItemStyle}" />
+    <Setter Property="SelectionIndicatorContentTemplate">
+      <Setter.Value>
+        <DataTemplate>
+          <Rectangle Margin="3"
+                     Fill="{ThemeResource SurfaceBrush}"
+                     RadiusX="9"
+                     RadiusY="9"
+                     Shadow="{StaticResource AppShadow}"
+                     Stroke="{ThemeResource SheetRimBrush}"
+                     StrokeThickness="1"
+                     Translation="0,0,8" />
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  ============================================================  Line progress  -->
+  <!--
+    Why a template: the survey line reads as the run so far in solid ink, the planned rest dashed in magenta, and a tick
+    at the ship. ProgressBar lightweight keys only recolour a solid track. DeterminateProgressBarIndicator (a Rectangle,
+    inside a Grid named LayoutRoot) is the part ProgressBar sizes from Value.
+  -->
+  <Style x:Key="LineProgressBarStyle" TargetType="ProgressBar">
+    <Setter Property="Height" Value="16" />
+    <Setter Property="MinHeight" Value="16" />
+    <Setter Property="Minimum" Value="0" />
+    <Setter Property="Maximum" Value="1" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
+    <Setter Property="IsTabStop" Value="False" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ProgressBar">
+          <Grid x:Name="LayoutRoot">
+            <Line VerticalAlignment="Center"
+                  Stretch="Fill"
+                  Stroke="{ThemeResource SecondaryLineBrush}"
+                  StrokeDashArray="1.2,0.8"
+                  StrokeThickness="4"
+                  X1="0"
+                  X2="1" />
+            <!--  ProgressBar sizes the Rectangle part; the ship tick rides on its end  -->
+            <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+              <Rectangle x:Name="DeterminateProgressBarIndicator"
+                         Height="4"
+                         VerticalAlignment="Center"
+                         Fill="{TemplateBinding Foreground}"
+                         RadiusX="2"
+                         RadiusY="2" />
+              <Rectangle Width="2"
+                         Height="14"
+                         Margin="-1,0,0,0"
+                         VerticalAlignment="Center"
+                         Fill="{TemplateBinding Foreground}" />
+            </StackPanel>
+            <Rectangle x:Name="IndeterminateProgressBarIndicator" Opacity="0" />
+            <Rectangle x:Name="IndeterminateProgressBarIndicator2" Opacity="0" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  ============================================================  Surfaces  -->
+  <!--  Paper sheet: Toolkit Outlined card with the raised-paper rim. Sheets are static containers, so hover keeps the surface.  -->
+  <Style x:Key="SheetCardStyle" BasedOn="{StaticResource OutlinedCardContentControlStyle}" TargetType="utu:CardContentControl">
+    <Setter Property="utu:ResourceExtensions.Resources">
+      <Setter.Value>
+        <ResourceDictionary>
+          <!--  Lightweight-styling overrides scoped to this style, aliased per theme like WinUI's own theme resources  -->
+          <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Light">
+              <StaticResource x:Key="OutlinedCardContentBackground" ResourceKey="SheetFaceBrush" />
+              <StaticResource x:Key="CardContentBackgroundPointerOver" ResourceKey="SheetFaceBrush" />
+              <StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="SheetRimBrush" />
+            </ResourceDictionary>
+            <ResourceDictionary x:Key="Dark">
+              <StaticResource x:Key="OutlinedCardContentBackground" ResourceKey="SheetFaceBrush" />
+              <StaticResource x:Key="CardContentBackgroundPointerOver" ResourceKey="SheetFaceBrush" />
+              <StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="SheetRimBrush" />
+            </ResourceDictionary>
+          </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="{ThemeResource SheetFaceBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SheetRimBrush}" />
     <Setter Property="CornerRadius" Value="{StaticResource SheetRadius}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="IsTabStop" Value="False" />
     <Setter Property="Shadow" Value="{StaticResource AppShadow}" />
   </Style>
 
-  <Style x:Key="GlassStyle" TargetType="Border">
-    <Setter Property="Background" Value="{StaticResource GlassBrush}" />
-    <Setter Property="BorderBrush" Value="#EB060C0B" />
-    <Setter Property="BorderThickness" Value="1" />
+  <!--  Instrument glass: the same card on the dark fixed ground  -->
+  <Style x:Key="GlassCardStyle" BasedOn="{StaticResource OutlinedCardContentControlStyle}" TargetType="utu:CardContentControl">
+    <Setter Property="utu:ResourceExtensions.Resources">
+      <Setter.Value>
+        <ResourceDictionary>
+          <!--  Lightweight-styling overrides scoped to this style; the glass is the same in both themes  -->
+          <ResourceDictionary.ThemeDictionaries>
+            <ResourceDictionary x:Key="Default">
+              <StaticResource x:Key="OutlinedCardContentBackground" ResourceKey="GlassFixedBrush" />
+              <StaticResource x:Key="CardContentBackgroundPointerOver" ResourceKey="GlassFixedBrush" />
+              <StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="GlassBorderFixedBrush" />
+            </ResourceDictionary>
+          </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Background" Value="{StaticResource GlassFixedBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource GlassBorderFixedBrush}" />
     <Setter Property="CornerRadius" Value="{StaticResource InstrumentRadius}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="IsTabStop" Value="False" />
     <Setter Property="Shadow" Value="{StaticResource AppShadow}" />
   </Style>
 
   <Style x:Key="HairlineStyle" TargetType="Border">
     <Setter Property="Height" Value="1" />
-    <Setter Property="Background" Value="{StaticResource LineBrush}" />
+    <Setter Property="Background" Value="{ThemeResource OutlineVariantBrush}" />
   </Style>
 
   <Style x:Key="GlassRuleStyle" TargetType="Border">
     <Setter Property="Width" Value="1" />
-    <Setter Property="Background">
-      <Setter.Value>
-        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-          <GradientStop Offset="0" Color="#00EAF5F1" />
-          <GradientStop Offset="0.3" Color="#1CEAF5F1" />
-          <GradientStop Offset="0.7" Color="#1CEAF5F1" />
-          <GradientStop Offset="1" Color="#00EAF5F1" />
-        </LinearGradientBrush>
-      </Setter.Value>
-    </Setter>
+    <Setter Property="Background" Value="{StaticResource GlassRuleOnDarkBrush}" />
   </Style>
 
   <!--  Status tags (QC)  -->

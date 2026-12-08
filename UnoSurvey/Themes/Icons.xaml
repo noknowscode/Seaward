@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    One icon set: Tabler Icons (MIT, tabler.io/icons), 24-unit outline paths drawn as strokes by c:LineIcon.
+    The two filled glyphs at the end are chart-key marks in the same 24-unit frame.
+  -->
+  <x:String x:Key="IconToday">M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5l2.5 -2.5M4 12l1.5 1.5l2.5 -2.5M4 18l1.5 1.5l2.5 -2.5</x:String>
+  <x:String x:Key="IconMapPin">M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M17.66 16.66l-4.25 4.24a2 2 0 0 1 -2.82 0l-4.25 -4.24a8 8 0 1 1 11.32 0z</x:String>
+  <x:String x:Key="IconWaveSine">M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6</x:String>
+  <x:String x:Key="IconRoute">M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 19h4.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h3.5</x:String>
+  <x:String x:Key="IconChartLine">M3 3v18h18M7 15l4 -4l3 3l5 -6</x:String>
+  <x:String x:Key="IconUsers">M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0 -3 -3.85</x:String>
+  <x:String x:Key="IconSearch">M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6</x:String>
+  <x:String x:Key="IconPlus">M12 5v14M5 12h14</x:String>
+  <x:String x:Key="IconX">M6 6l12 12M18 6l-12 12</x:String>
+  <x:String x:Key="IconAdjustments">M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6h8M16 6h4M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12h2M10 12h10M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18h11M19 18h1</x:String>
+  <x:String x:Key="IconChevronDown">M6 9l6 6l6 -6</x:String>
+  <x:String x:Key="IconChevronRight">M9 6l6 6l-6 6</x:String>
+  <x:String x:Key="IconWind">M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24</x:String>
+  <x:String x:Key="IconTriangle">M12 4l8.5 15h-17z</x:String>
+  <x:String x:Key="IconMarkerDown">M5 6h14l-7 12z</x:String>
+</ResourceDictionary>

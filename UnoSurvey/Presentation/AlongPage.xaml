@@ -1,11 +1,12 @@
 <Page x:Class="UnoSurvey.Presentation.AlongPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:utu="using:Uno.Toolkit.UI"
       xmlns:c="using:UnoSurvey.Controls"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       x:Name="PageRoot"
-      Background="{StaticResource PaperBrush}"
-      Foreground="{StaticResource InkBrush}">
+      Background="{ThemeResource BackgroundBrush}"
+      Foreground="{ThemeResource OnSurfaceBrush}">
 
   <Page.Resources>
     <Storyboard x:Name="Entrance">
@@ -40,7 +41,7 @@
     </Storyboard>
   </Page.Resources>
 
-  <Grid>
+  <Grid c:Choreography.Entrance="{StaticResource Entrance}">
     <VisualStateManager.VisualStateGroups>
       <VisualStateGroup x:Name="Layout">
         <VisualState x:Name="Narrow">
@@ -107,9 +108,10 @@
                      AutomationProperties.HeadingLevel="Level1"
                      Style="{StaticResource DisplayTextStyle}"
                      Text="Along SL-04" />
-          <c:LineProgress Margin="0,8,0,0"
-                          AutomationProperties.Name="{Binding Board.ProgressText}"
-                          Progress="{Binding Board.Progress}" />
+          <ProgressBar Margin="0,8,0,0"
+                       AutomationProperties.Name="{Binding Board.ProgressText}"
+                       Style="{StaticResource LineProgressBarStyle}"
+                       Value="{Binding Board.Progress}" />
           <Grid>
             <TextBlock Style="{StaticResource TimeSubTextStyle}" Text="P-07" />
             <TextBlock HorizontalAlignment="Center"
@@ -119,18 +121,19 @@
             <TextBlock HorizontalAlignment="Right"
                        FontFamily="{StaticResource PlexMonoMedium}"
                        FontSize="11"
-                       Foreground="{StaticResource MagentaBrush}"
+                       Foreground="{ThemeResource SecondaryBrush}"
                        Text="P-13" />
           </Grid>
         </StackPanel>
 
-        <c:Segmented Grid.Row="1"
-                     MaxWidth="560"
-                     HorizontalAlignment="Stretch"
-                     x:Uid="Along_Segmented2"
-                     FirstLabel="Temperature"
-                     SecondLabel="Echogram"
-                     SelectedIndex="{Binding TrackIndex, Mode=TwoWay}" />
+        <utu:TabBar Grid.Row="1"
+                    MaxWidth="560"
+                    HorizontalAlignment="Stretch"
+                    SelectedIndex="{Binding TrackIndex, Mode=TwoWay}"
+                    Style="{StaticResource SegmentedTabBarStyle}">
+          <utu:TabBarItem x:Uid="Track_Temperature" Content="Temperature" />
+          <utu:TabBarItem x:Uid="Track_Echogram" Content="Echogram" />
+        </utu:TabBar>
 
         <Grid x:Name="Sheets"
               Grid.Row="2"
@@ -146,14 +149,14 @@
           </Grid.ColumnDefinitions>
 
           <!--  Section  -->
-          <Border x:Name="SectionSheet"
+          <utu:CardContentControl x:Name="SectionSheet"
                   VerticalAlignment="Top"
                   Opacity="0"
-                  Style="{StaticResource SheetStyle}"
+                  Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
-            <Border.RenderTransform>
+            <utu:CardContentControl.RenderTransform>
               <TranslateTransform x:Name="SectionRise" />
-            </Border.RenderTransform>
+            </utu:CardContentControl.RenderTransform>
             <Grid x:Name="SectionPad" Padding="22,22,22,18">
               <mvux:FeedView x:Name="SectionFeed" Source="{Binding Board}">
                 <mvux:FeedView.ValueTemplate>
@@ -171,27 +174,27 @@
                 </mvux:FeedView.ValueTemplate>
                 <mvux:FeedView.ProgressTemplate>
                   <DataTemplate>
-                    <Border Height="260"
+                    <Rectangle Height="260"
                             Margin="30,24,6,22"
-                            Background="{StaticResource PaperLoBrush}"
-                            CornerRadius="6"
+                            Fill="{ThemeResource SurfaceVariantBrush}"
+                            RadiusX="6" RadiusY="6"
                             Opacity="0.6" />
                   </DataTemplate>
                 </mvux:FeedView.ProgressTemplate>
               </mvux:FeedView>
             </Grid>
-          </Border>
+          </utu:CardContentControl>
 
           <!--  Casts on this line  -->
-          <Border x:Name="CastsSheet"
+          <utu:CardContentControl x:Name="CastsSheet"
                   Grid.Column="1"
                   VerticalAlignment="Top"
                   Opacity="0"
-                  Style="{StaticResource SheetStyle}"
+                  Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
-            <Border.RenderTransform>
+            <utu:CardContentControl.RenderTransform>
               <TranslateTransform x:Name="CastsRise" />
-            </Border.RenderTransform>
+            </utu:CardContentControl.RenderTransform>
             <Grid Padding="18,18,18,10" RowSpacing="8">
               <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -223,8 +226,8 @@
                   <TextBlock Text="{Binding Board.FilterLabel}" />
                   <c:LineIcon Width="12"
                               Height="12"
-                              Data="M6 6l12 12M18 6l-12 12"
-                              Foreground="{StaticResource MagentaBrush}"
+                              Glyph="{StaticResource IconX}"
+                              Foreground="{ThemeResource SecondaryBrush}"
                               StrokeThickness="2.2" />
                 </StackPanel>
               </Button>
@@ -247,33 +250,33 @@
                               </StackPanel>
                               <!--  QC: word + colour + border, never colour alone  -->
                               <Border Grid.Column="1"
-                                      Background="{StaticResource PassedWashBrush}"
-                                      BorderBrush="{StaticResource PassedWashBrush}"
+                                      Background="{ThemeResource TertiaryContainerBrush}"
+                                      BorderBrush="{ThemeResource TertiaryContainerBrush}"
                                       Style="{StaticResource TagBorderStyle}"
                                       Visibility="{Binding IsPassed, Converter={StaticResource TrueToVisible}}">
                                 <TextBlock FontFamily="{StaticResource PlexSansMedium}"
                                            FontSize="12.5"
-                                           Foreground="{StaticResource PassedBrush}"
+                                           Foreground="{ThemeResource TertiaryBrush}"
                                            Text="{Binding StatusText}" />
                               </Border>
                               <Border Grid.Column="1"
-                                      Background="{StaticResource SuspectWashBrush}"
-                                      BorderBrush="{StaticResource SuspectLineBrush}"
+                                      Background="{ThemeResource ErrorContainerBrush}"
+                                      BorderBrush="{ThemeResource ErrorLineBrush}"
                                       Style="{StaticResource TagBorderStyle}"
                                       Visibility="{Binding IsSuspect, Converter={StaticResource TrueToVisible}}">
                                 <TextBlock FontFamily="{StaticResource PlexSansSemiBold}"
                                            FontSize="12.5"
-                                           Foreground="{StaticResource SuspectBrush}"
+                                           Foreground="{ThemeResource ErrorBrush}"
                                            Text="{Binding StatusText}" />
                               </Border>
                               <Border Grid.Column="1"
                                       Background="Transparent"
-                                      BorderBrush="{StaticResource LineStrongBrush}"
+                                      BorderBrush="{ThemeResource LineStrongBrush}"
                                       Style="{StaticResource TagBorderStyle}"
                                       Visibility="{Binding IsAwaiting, Converter={StaticResource TrueToVisible}}">
                                 <TextBlock FontFamily="{StaticResource PlexSansMedium}"
                                            FontSize="12.5"
-                                           Foreground="{StaticResource Ink2Brush}"
+                                           Foreground="{ThemeResource OnSurfaceVariantBrush}"
                                            Text="{Binding StatusText}" />
                               </Border>
                             </Grid>
@@ -286,15 +289,15 @@
                 <mvux:FeedView.ProgressTemplate>
                   <DataTemplate>
                     <StackPanel Padding="4,8,0,8" Spacing="18">
-                      <Border Width="160" Height="12" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
-                      <Border Width="140" Height="12" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
-                      <Border Width="150" Height="12" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
+                      <Rectangle Width="160" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                      <Rectangle Width="140" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                      <Rectangle Width="150" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
                     </StackPanel>
                   </DataTemplate>
                 </mvux:FeedView.ProgressTemplate>
               </mvux:FeedView>
             </Grid>
-          </Border>
+          </utu:CardContentControl>
         </Grid>
       </Grid>
     </ScrollViewer>

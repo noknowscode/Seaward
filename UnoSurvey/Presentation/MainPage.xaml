@@ -4,20 +4,20 @@
       xmlns:c="using:UnoSurvey.Controls"
       xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
-      Background="{StaticResource PaperBrush}"
-      Foreground="{StaticResource InkBrush}"
+      Background="{ThemeResource BackgroundBrush}"
+      Foreground="{ThemeResource OnSurfaceBrush}"
       NavigationCacheMode="Required">
 
   <Page.Resources>
     <c:BoolToObjectConverter x:Key="ActiveDotFill"
-                             FalseValue="{StaticResource ClearBrush}"
-                             TrueValue="{StaticResource SeaInkBrush}" />
+                             FalseValue="Transparent"
+                             TrueValue="{ThemeResource TertiaryBrush}" />
     <c:BoolToObjectConverter x:Key="ActiveViewFont"
                              FalseValue="{StaticResource PlexSans}"
                              TrueValue="{StaticResource PlexSansSemiBold}" />
     <Style x:Key="SheetFlyoutPresenterStyle" TargetType="FlyoutPresenter">
-      <Setter Property="Background" Value="{StaticResource PaperHiBrush}" />
-      <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+      <Setter Property="Background" Value="{ThemeResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource OutlineVariantBrush}" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="14" />
       <Setter Property="Padding" Value="18,16,18,14" />
@@ -68,10 +68,10 @@
     <!--  ============================================================ Sidebar (≥ 840)  -->
     <Grid x:Name="Sidebar"
           Grid.RowSpan="3"
-          Background="{StaticResource SidebarBrush}">
+          Background="{ThemeResource SidebarBrush}">
       <Border Width="1"
               HorizontalAlignment="Right"
-              Background="{StaticResource LineBrush}" />
+              Background="{ThemeResource OutlineVariantBrush}" />
       <Grid Padding="14,26,14,18" RowSpacing="0">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
@@ -117,7 +117,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <c:LineIcon Data="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5l2.5 -2.5M4 12l1.5 1.5l2.5 -2.5M4 18l1.5 1.5l2.5 -2.5" />
+                  <c:LineIcon Glyph="{StaticResource IconToday}" />
                   <TextBlock x:Uid="Nav_Today"
                              Grid.Column="1"
                              Style="{StaticResource NavTextStyle}"
@@ -137,7 +137,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <c:LineIcon Data="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M17.66 16.66l-4.25 4.24a2 2 0 0 1 -2.82 0l-4.25 -4.24a8 8 0 1 1 11.32 0z" />
+                  <c:LineIcon Glyph="{StaticResource IconMapPin}" />
                   <TextBlock x:Uid="Nav_Plan"
                              Grid.Column="1"
                              Style="{StaticResource NavTextStyle}"
@@ -156,7 +156,7 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                   </Grid.ColumnDefinitions>
-                  <c:LineIcon Data="M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6" />
+                  <c:LineIcon Glyph="{StaticResource IconWaveSine}" />
                   <TextBlock x:Uid="Nav_Windows"
                              Grid.Column="1"
                              Style="{StaticResource NavTextStyle}"
@@ -172,7 +172,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <c:LineIcon Data="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 19h4.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h3.5" />
+                  <c:LineIcon Glyph="{StaticResource IconRoute}" />
                   <TextBlock x:Uid="Nav_Lines"
                              Grid.Column="1"
                              Style="{StaticResource NavTextStyle}"
@@ -192,7 +192,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <c:LineIcon Data="M3 3v18h18M7 15l4 -4l3 3l5 -6" />
+                  <c:LineIcon Glyph="{StaticResource IconChartLine}" />
                   <TextBlock x:Uid="Nav_Casts"
                              Grid.Column="1"
                              Style="{StaticResource NavTextStyle}"
@@ -212,7 +212,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                   </Grid.ColumnDefinitions>
-                  <c:LineIcon Data="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                  <c:LineIcon Glyph="{StaticResource IconUsers}" />
                   <TextBlock x:Uid="Nav_Crew"
                              Grid.Column="1"
                              Style="{StaticResource NavTextStyle}"
@@ -309,12 +309,11 @@
         </ScrollViewer>
 
         <!--  On watch  -->
-        <Border Grid.Row="2"
-                Margin="0,0,0,16"
-                Padding="14,12,14,10"
-                Style="{StaticResource SheetStyle}"
-                Translation="0,0,8">
-          <StackPanel Spacing="8">
+        <utu:CardContentControl Grid.Row="2"
+                                Margin="0,0,0,16"
+                                Style="{StaticResource SheetCardStyle}"
+                                Translation="0,0,8">
+          <StackPanel Padding="14,12,14,10" Spacing="8">
             <TextBlock x:Uid="Watch_Title"
                        Style="{StaticResource EyebrowTextStyle}"
                        Text="ON WATCH" />
@@ -334,7 +333,7 @@
                              Height="6"
                              VerticalAlignment="Center"
                              Fill="{Binding IsActive, Converter={StaticResource ActiveDotFill}}"
-                             Stroke="{StaticResource SeaInkBrush}"
+                             Stroke="{ThemeResource TertiaryBrush}"
                              StrokeThickness="1" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
@@ -349,7 +348,7 @@
               </ItemsRepeater.ItemTemplate>
             </ItemsRepeater>
           </StackPanel>
-        </Border>
+        </utu:CardContentControl>
 
         <!--  Who is signed in + motion preference  -->
         <Grid Grid.Row="3"
@@ -360,16 +359,13 @@
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <Border Width="34"
-                  Height="34"
-                  Background="{StaticResource InkBrush}"
-                  CornerRadius="17">
-            <TextBlock HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       Foreground="{StaticResource PaperHiBrush}"
-                       Style="{StaticResource CastIdTextStyle}"
-                       Text="MM" />
-          </Border>
+          <PersonPicture Width="34"
+                         Height="34"
+                         Background="{ThemeResource OnSurfaceBrush}"
+                         FontFamily="{StaticResource PlexMonoSemiBold}"
+                         Foreground="{ThemeResource SurfaceBrush}"
+                         Initials="MM"
+                         IsTabStop="False" />
           <StackPanel Grid.Column="1"
                       VerticalAlignment="Center"
                       Spacing="1">
@@ -381,17 +377,16 @@
           <Button Grid.Column="2"
                   AutomationProperties.Name="Settings"
                   Style="{StaticResource QuietButtonStyle}">
-            <c:LineIcon Data="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6h8M16 6h4M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12h2M10 12h10M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18h11M19 18h1" Foreground="{StaticResource Ink2Brush}" />
+            <c:LineIcon Glyph="{StaticResource IconAdjustments}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
             <Button.Flyout>
               <Flyout FlyoutPresenterStyle="{StaticResource SheetFlyoutPresenterStyle}" Placement="TopEdgeAlignedRight">
                 <StackPanel Spacing="6">
                   <TextBlock x:Uid="Settings_Title"
                              Style="{StaticResource EyebrowTextStyle}"
                              Text="DISPLAY" />
-                  <ToggleSwitch x:Name="ReduceMotionWide"
-                                x:Uid="Settings_ReduceMotion"
+                  <ToggleSwitch x:Uid="Settings_ReduceMotion"
                                 Header="Reduce motion"
-                                Toggled="OnReduceMotionToggled" />
+                                IsOn="{Binding ReduceMotion, Mode=TwoWay}" />
                   <TextBlock x:Uid="Settings_ReduceMotionHint"
                              MaxWidth="240"
                              Style="{StaticResource SmallTextStyle}"
@@ -424,16 +419,13 @@
               AutomationProperties.Name="Settings"
               Padding="0"
               Style="{StaticResource QuietButtonStyle}">
-        <Border Width="34"
-                Height="34"
-                Background="{StaticResource InkBrush}"
-                CornerRadius="17">
-          <TextBlock HorizontalAlignment="Center"
-                     VerticalAlignment="Center"
-                     Foreground="{StaticResource PaperHiBrush}"
-                     Style="{StaticResource CastIdTextStyle}"
-                     Text="MM" />
-        </Border>
+        <PersonPicture Width="34"
+                       Height="34"
+                       Background="{ThemeResource OnSurfaceBrush}"
+                       FontFamily="{StaticResource PlexMonoSemiBold}"
+                       Foreground="{ThemeResource SurfaceBrush}"
+                       Initials="MM"
+                       IsTabStop="False" />
         <Button.Flyout>
           <Flyout FlyoutPresenterStyle="{StaticResource SheetFlyoutPresenterStyle}" Placement="BottomEdgeAlignedRight">
             <StackPanel Spacing="6">
@@ -442,10 +434,9 @@
                          Margin="0,0,0,8"
                          Style="{StaticResource SmallTextStyle}"
                          Text="Chief scientist · RV Laurentide" />
-              <ToggleSwitch x:Name="ReduceMotionNarrow"
-                            x:Uid="Settings_ReduceMotion2"
+              <ToggleSwitch x:Uid="Settings_ReduceMotion2"
                             Header="Reduce motion"
-                            Toggled="OnReduceMotionToggled" />
+                            IsOn="{Binding ReduceMotion, Mode=TwoWay}" />
             </StackPanel>
           </Flyout>
         </Button.Flyout>
@@ -472,21 +463,21 @@
                       AutomationProperties.Name="Today"
                       Style="{StaticResource BottomTabItemStyle}"
                       Tag="Today">
-        <c:LineIcon Data="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5l2.5 -2.5M4 12l1.5 1.5l2.5 -2.5M4 18l1.5 1.5l2.5 -2.5" />
+        <c:LineIcon Glyph="{StaticResource IconToday}" />
       </utu:TabBarItem>
       <utu:TabBarItem x:Uid="Tab_Windows"
                       uen:Region.Name="Windows"
                       AutomationProperties.Name="Working windows"
                       Style="{StaticResource BottomTabItemStyle}"
                       Tag="Windows">
-        <c:LineIcon Data="M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6" />
+        <c:LineIcon Glyph="{StaticResource IconWaveSine}" />
       </utu:TabBarItem>
       <utu:TabBarItem x:Uid="Tab_Line"
                       uen:Region.Name="Along"
                       AutomationProperties.Name="Along the line"
                       Style="{StaticResource BottomTabItemStyle}"
                       Tag="Line">
-        <c:LineIcon Data="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 19h4.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h3.5" />
+        <c:LineIcon Glyph="{StaticResource IconRoute}" />
       </utu:TabBarItem>
       <!--
         Sidebar-only destinations. Both TabBars must know every route, or the region treats a

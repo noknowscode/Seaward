@@ -19,9 +19,26 @@ public sealed partial class SectionChart : SKCanvasElement
 
     public SectionChart()
     {
-        SkiaAssets.Loaded += (_, _) => Invalidate();
-        _ = SkiaAssets.EnsureLoadedAsync();
         SizeChanged += (_, _) => Invalidate();
+        Loaded += (_, _) => SyncTheme();
+        ActualThemeChanged += (_, _) => SyncTheme();
+        _ = RedrawWhenAssetsLoadAsync();
+    }
+
+    private ChartInk _ink = ChartInk.Light;
+
+    // RenderOverride reads a cached palette; the theme is picked up on load and whenever it changes.
+    private void SyncTheme()
+    {
+        _ink = ChartInk.For(ActualTheme);
+        Invalidate();
+    }
+
+    // A one-shot await holds this canvas only until the shared load finishes; a static event would hold it for the app's life.
+    private async Task RedrawWhenAssetsLoadAsync()
+    {
+        await SkiaAssets.EnsureLoadedAsync();
+        Invalidate();
     }
 
     public static readonly DependencyProperty LineProperty =
@@ -45,10 +62,6 @@ public sealed partial class SectionChart : SKCanvasElement
         set => SetValue(ModeProperty, value);
     }
 
-    public static double PlotLeft => Ml;
-    public static double PlotTop => Mt;
-    public static double PlotBottom => Mb;
-
     protected override void RenderOverride(SKCanvas canvas, Size area)
     {
         var line = Line;
@@ -62,9 +75,9 @@ public sealed partial class SectionChart : SKCanvasElement
         using var ax = new SKFont(SkiaAssets.Mono, 10);
         using var axBold = new SKFont(SkiaAssets.MonoSemiBold, 10);
         using var axMag = new SKFont(SkiaAssets.MonoMedium, 10);
-        using var axPaint = Ink.Fill(Ink.Ink2);
-        using var inkPaint = Ink.Fill(Ink.Ink1);
-        using var magPaint = Ink.Fill(Ink.Magenta);
+        using var axPaint = Ink.Fill(_ink.Ink2);
+        using var inkPaint = Ink.Fill(_ink.Ink1);
+        using var magPaint = Ink.Fill(_ink.Magenta);
 
         var pw = w - Ml - Mr;
         var ph = h - Mt - Mb;
@@ -74,7 +87,7 @@ public sealed partial class SectionChart : SKCanvasElement
         float Sz(double z) => Mt + (float)(z / zmax) * ph;
 
         // Depth grid + labels
-        using (var grid = Ink.Stroke(Ink.Ink1.A(0.07), 1))
+        using (var grid = Ink.Stroke(_ink.Ink1.A(0.07), 1))
         {
             foreach (var z in new[] { 100, 200, 300 })
             {
@@ -110,7 +123,7 @@ public sealed partial class SectionChart : SKCanvasElement
         {
             canvas.Save();
             canvas.ClipPath(below, SKClipOperation.Intersect, true);
-            Ink.Hatch45(canvas, new SKRect(Ml, Mt, Ml + pw, Mt + ph), 4, SKColor.Parse("#CFC9C4"));
+            Ink.Hatch45(canvas, new SKRect(Ml, Mt, Ml + pw, Mt + ph), 4, _ink.SeabedHatch);
             canvas.Restore();
         }
 
@@ -135,7 +148,7 @@ public sealed partial class SectionChart : SKCanvasElement
         }
 
         // Casts: dashed paper rules, labels above
-        using (var castRule = Ink.Stroke(Ink.PaperHi.A(0.75), 1, 2, 3))
+        using (var castRule = Ink.Stroke(_ink.Surface.A(0.75), 1, 2, 3))
         {
             var latest = line.Latest;
             foreach (var c in line.Casts)
@@ -149,7 +162,7 @@ public sealed partial class SectionChart : SKCanvasElement
                 canvas.DrawText(c.Id, x, Mt - 10, SKTextAlign.Center, isLatest ? axBold : ax, isLatest ? inkPaint : axPaint);
             }
         }
-        using (var planned = Ink.Stroke(Ink.Magenta, 1, 1, 3))
+        using (var planned = Ink.Stroke(_ink.Magenta, 1, 1, 3))
         {
             foreach (var p in line.Planned)
             {
@@ -160,13 +173,13 @@ public sealed partial class SectionChart : SKCanvasElement
         }
 
         // Seabed line
-        using (var bedLine = Ink.Stroke(Ink.Ink1, 1.25f))
+        using (var bedLine = Ink.Stroke(_ink.Ink1, 1.25f))
         {
             canvas.DrawPath(bed, bedLine);
         }
 
         // Ship: rule to the bottom and a downward marker on the surface
-        using (var shipRule = Ink.Stroke(Ink.Ink1, 1))
+        using (var shipRule = Ink.Stroke(_ink.Ink1, 1))
         {
             canvas.DrawLine(shipX, Mt, shipX, Sz(SectionField.Bathymetry(line.ShipNm)), shipRule);
         }
@@ -177,8 +190,8 @@ public sealed partial class SectionChart : SKCanvasElement
             markerBuilder.LineTo(shipX + 5, Mt - 8);
             markerBuilder.Close();
             using var marker = markerBuilder.Detach();
-            using var fill = Ink.Fill(Ink.Ink1);
-            using var ring = Ink.Stroke(Ink.PaperHi, 1.25f);
+            using var fill = Ink.Fill(_ink.Ink1);
+            using var ring = Ink.Stroke(_ink.Surface, 1.25f);
             canvas.DrawPath(marker, ring);
             canvas.DrawPath(marker, fill);
         }
@@ -203,7 +216,7 @@ public sealed partial class SectionChart : SKCanvasElement
         }
 
         var pixels = new int[width * height];
-        var colors = Ink.SeaRamp.Select(c => (c.Alpha << 24) | (c.Blue << 16) | (c.Green << 8) | c.Red).ToArray();
+        var colors = Ink.MarineRamp.Select(c => (c.Alpha << 24) | (c.Blue << 16) | (c.Green << 8) | c.Red).ToArray();
         var casts = line.Casts;
         var len = SectionField.LineLengthNm;
         var zmax = SectionField.MaxDepth;

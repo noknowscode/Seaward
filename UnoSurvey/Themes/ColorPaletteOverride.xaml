@@ -1,0 +1,63 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    Rung 1: the Chart & Binnacle palette mapped onto the shared Uno.Themes roles, so screens bind role brushes
+    (BackgroundBrush, SurfaceBrush, OnSurfaceBrush, SecondaryBrush...) and stock controls match.
+      Primary   ink (the one dark action)
+      Secondary magenta = planned (jobs, planned casts, course to steer, focus)
+      Tertiary  sea ink = data and positive state (gauge, watches, QC passed)
+      Error     QC suspect
+    Light is the paper chart; Dark is the same chart table at night. The app follows the OS theme.
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="PrimaryColor">#1E2422</Color>
+      <Color x:Key="OnPrimaryColor">#F8F6F3</Color>
+      <Color x:Key="SecondaryColor">#A63A72</Color>
+      <Color x:Key="OnSecondaryColor">#FFFFFF</Color>
+      <Color x:Key="SecondaryContainerColor">#F2E7E9</Color>
+      <Color x:Key="OnSecondaryContainerColor">#8C2E5F</Color>
+      <Color x:Key="TertiaryColor">#255B56</Color>
+      <Color x:Key="OnTertiaryColor">#FFFFFF</Color>
+      <Color x:Key="TertiaryContainerColor">#E1EFE7</Color>
+      <Color x:Key="OnTertiaryContainerColor">#143F3B</Color>
+      <Color x:Key="ErrorColor">#9B2C2C</Color>
+      <Color x:Key="OnErrorColor">#FFFFFF</Color>
+      <Color x:Key="ErrorContainerColor">#F6E4E1</Color>
+      <Color x:Key="OnErrorContainerColor">#9B2C2C</Color>
+      <Color x:Key="BackgroundColor">#F2EEEA</Color>
+      <Color x:Key="OnBackgroundColor">#1E2422</Color>
+      <Color x:Key="SurfaceColor">#F8F6F3</Color>
+      <Color x:Key="OnSurfaceColor">#1E2422</Color>
+      <Color x:Key="SurfaceVariantColor">#E9E4DF</Color>
+      <Color x:Key="OnSurfaceVariantColor">#59605E</Color>
+      <Color x:Key="OutlineColor">#8A8F8C</Color>
+      <Color x:Key="OutlineVariantColor">#DCD8D4</Color>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="PrimaryColor">#E4E9E6</Color>
+      <Color x:Key="OnPrimaryColor">#111514</Color>
+      <Color x:Key="SecondaryColor">#E487B6</Color>
+      <Color x:Key="OnSecondaryColor">#2B0E1D</Color>
+      <Color x:Key="SecondaryContainerColor">#3A2130</Color>
+      <Color x:Key="OnSecondaryContainerColor">#F4BCD6</Color>
+      <Color x:Key="TertiaryColor">#7FC8BD</Color>
+      <Color x:Key="OnTertiaryColor">#0A2421</Color>
+      <Color x:Key="TertiaryContainerColor">#1B3430</Color>
+      <Color x:Key="OnTertiaryContainerColor">#BCE4DC</Color>
+      <Color x:Key="ErrorColor">#F08C82</Color>
+      <Color x:Key="OnErrorColor">#3B0C08</Color>
+      <Color x:Key="ErrorContainerColor">#3E1F1C</Color>
+      <Color x:Key="OnErrorContainerColor">#F7C3BC</Color>
+      <Color x:Key="BackgroundColor">#111514</Color>
+      <Color x:Key="OnBackgroundColor">#E4E9E6</Color>
+      <Color x:Key="SurfaceColor">#191E1C</Color>
+      <Color x:Key="OnSurfaceColor">#E4E9E6</Color>
+      <Color x:Key="SurfaceVariantColor">#232A27</Color>
+      <Color x:Key="OnSurfaceVariantColor">#A1AAA6</Color>
+      <Color x:Key="OutlineColor">#6F7874</Color>
+      <Color x:Key="OutlineVariantColor">#2B3330</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

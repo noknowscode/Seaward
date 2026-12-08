@@ -1,5 +1,5 @@
-using Windows.Foundation;
 using Microsoft.UI.Xaml.Media.Animation;
+using Windows.Foundation;
 
 namespace UnoSurvey.Controls;
 
@@ -23,13 +23,18 @@ public abstract partial class RevealHost : Grid
         Children.Add(chart);
         _curtain = new Border
         {
-            Background = (Brush)Application.Current.Resources["PaperHiBrush"],
             IsHitTestVisible = false,
             RenderTransformOrigin = vertical ? new Point(0.5, 1) : new Point(1, 0.5),
             RenderTransform = _scale,
         };
+        PaintCurtain();
         Children.Add(_curtain);
+        ActualThemeChanged += (_, _) => PaintCurtain();
     }
+
+    // The curtain matches the sheet under it. A brush assigned from code does not follow {ThemeResource}, so it is
+    // looked up again when the theme changes.
+    private void PaintCurtain() => _curtain.Background = (Brush)Application.Current.Resources["SurfaceBrush"];
 
     private bool Vertical { get; }
 

@@ -24,6 +24,15 @@ public partial record MainModel(IClock Clock, IPlanStore Store, ISurveyService S
                 view);
         });
 
+    /// <summary>App-wide motion preference. Both switches bind it; each change is written through to <see cref="Motion"/>.</summary>
+    public IState<bool> ReduceMotion => State.Value(this, () => Motion.Reduced).ForEach(ApplyMotion);
+
+    private static ValueTask ApplyMotion(bool reduced, CancellationToken ct)
+    {
+        Motion.Reduced = reduced;
+        return ValueTask.CompletedTask;
+    }
+
     /// <summary>Saved views are filters: toggle one and go to the page it filters.</summary>
     public async ValueTask ShowView(string key, CancellationToken ct)
     {

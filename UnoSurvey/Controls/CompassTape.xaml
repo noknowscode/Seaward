@@ -13,11 +13,11 @@
     </Canvas>
     <Rectangle Width="96"
                HorizontalAlignment="Left"
-               Fill="{StaticResource TapeFadeLeftBrush}"
+               Fill="{StaticResource TapeFadeLeftFixedBrush}"
                IsHitTestVisible="False" />
     <Rectangle Width="96"
                HorizontalAlignment="Right"
-               Fill="{StaticResource TapeFadeRightBrush}"
+               Fill="{StaticResource TapeFadeRightFixedBrush}"
                IsHitTestVisible="False" />
     <!--  Keeps the card's numerals clear of the lubber head  -->
     <Rectangle x:Name="CenterGap"
@@ -43,13 +43,14 @@
       <Rectangle x:Name="LubberLine"
                  Width="1.5"
                  VerticalAlignment="Bottom"
-                 Fill="{StaticResource MintBrush}" />
+                 Fill="{StaticResource MintOnDarkBrush}" />
+      <!--  xaml-lint: allow icon - illustration: lubber-line head, part of the instrument drawing  -->
       <Path x:Name="LubberHead"
             Width="12"
             Height="8"
             VerticalAlignment="Bottom"
             Data="M1,0 L11,0 L6,7 Z"
-            Fill="{StaticResource MintBrush}" />
+            Fill="{StaticResource MintOnDarkBrush}" />
     </Grid>
   </Grid>
 </UserControl>

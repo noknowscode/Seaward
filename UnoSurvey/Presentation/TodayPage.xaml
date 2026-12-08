@@ -5,19 +5,19 @@
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
       x:Name="PageRoot"
-      Background="{StaticResource PaperBrush}"
-      Foreground="{StaticResource InkBrush}">
+      Background="{ThemeResource BackgroundBrush}"
+      Foreground="{ThemeResource OnSurfaceBrush}">
 
   <Page.Resources>
     <c:BoolToObjectConverter x:Key="CourseDot"
-                             FalseValue="{StaticResource GlassPinkBrush}"
-                             TrueValue="{StaticResource MintBrush}" />
+                             FalseValue="{StaticResource GlassPinkOnDarkBrush}"
+                             TrueValue="{StaticResource MintOnDarkBrush}" />
     <c:BoolToObjectConverter x:Key="DoneInk"
-                             FalseValue="{StaticResource InkBrush}"
-                             TrueValue="{StaticResource Ink2Brush}" />
+                             FalseValue="{ThemeResource OnSurfaceBrush}"
+                             TrueValue="{ThemeResource OnSurfaceVariantBrush}" />
     <c:BoolToObjectConverter x:Key="NextDotStroke"
-                             FalseValue="{StaticResource Ink3Brush}"
-                             TrueValue="{StaticResource MagentaBrush}" />
+                             FalseValue="{ThemeResource OutlineBrush}"
+                             TrueValue="{ThemeResource SecondaryBrush}" />
     <c:BoolToObjectConverter x:Key="NextTimeFont"
                              FalseValue="{StaticResource PlexMonoMedium}"
                              TrueValue="{StaticResource PlexMonoSemiBold}" />
@@ -76,7 +76,7 @@
     </Storyboard>
   </Page.Resources>
 
-  <Grid x:Name="Root">
+  <Grid x:Name="Root" c:Choreography.Entrance="{StaticResource Entrance}">
     <VisualStateManager.VisualStateGroups>
       <VisualStateGroup x:Name="Layout">
         <!--  Phone: compact instrument, title row actions, search behind the magnifier  -->
@@ -194,7 +194,7 @@
                         Style="{StaticResource QuietButtonStyle}"
                         MinWidth="44"
                         MinHeight="44">
-                  <c:LineIcon Data="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6" />
+                  <c:LineIcon Glyph="{StaticResource IconSearch}" />
                 </Button>
                 <Button AutomationProperties.Name="Log event: record position and heading now"
                         Command="{Binding LogEvent}"
@@ -202,7 +202,7 @@
                   <StackPanel Orientation="Horizontal" Spacing="8">
                     <c:LineIcon Width="16"
                                 Height="16"
-                                Data="M12 5v14M5 12h14"
+                                Glyph="{StaticResource IconPlus}"
                                 StrokeThickness="2" />
                     <TextBlock x:Uid="Today_LogEvent"
                                Style="{StaticResource ButtonTextStyle}"
@@ -239,12 +239,13 @@
               <TextBox.Header>
                 <c:LineIcon Width="16"
                             Height="16"
-                            Data="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6"
-                            Foreground="{StaticResource Ink2Brush}" />
+                            Glyph="{StaticResource IconSearch}"
+                            Foreground="{ThemeResource OnSurfaceVariantBrush}" />
               </TextBox.Header>
               <TextBox.Description>
+                <!--  xaml-lint: allow card - keyboard shortcut keycap  -->
                 <Border Padding="6,2,6,3"
-                        BorderBrush="{StaticResource LineStrongBrush}"
+                        BorderBrush="{ThemeResource LineStrongBrush}"
                         BorderThickness="1"
                         CornerRadius="5">
                   <TextBlock Style="{StaticResource TimeSubTextStyle}" Text="Ctrl K" />
@@ -257,7 +258,7 @@
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <c:LineIcon Width="16"
                             Height="16"
-                            Data="M12 5v14M5 12h14"
+                            Glyph="{StaticResource IconPlus}"
                             StrokeThickness="2" />
                 <TextBlock x:Uid="Today_LogEvent2"
                            Style="{StaticResource ButtonTextStyle}"
@@ -278,8 +279,8 @@
             <TextBox.Header>
               <c:LineIcon Width="16"
                           Height="16"
-                          Data="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6"
-                          Foreground="{StaticResource Ink2Brush}" />
+                          Glyph="{StaticResource IconSearch}"
+                          Foreground="{ThemeResource OnSurfaceVariantBrush}" />
             </TextBox.Header>
           </TextBox>
         </Grid>
@@ -293,22 +294,15 @@
           </Grid.RenderTransform>
 
           <!--  Wide binnacle  -->
-          <Border x:Name="BinnacleWide"
+          <utu:CardContentControl x:Name="BinnacleWide"
                   Height="194"
-                  Style="{StaticResource GlassStyle}"
+                  Style="{StaticResource GlassCardStyle}"
                   Translation="0,0,32">
             <Grid>
-              <Border CornerRadius="21" IsHitTestVisible="False">
-                <Border.Background>
-                  <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Offset="0" Color="#13FFFFFF" />
-                    <GradientStop Offset="0.38" Color="#00FFFFFF" />
-                  </LinearGradientBrush>
-                </Border.Background>
-              </Border>
-              <Border BorderBrush="{StaticResource GlassRimBrush}"
-                      BorderThickness="1"
-                      CornerRadius="21"
+              <Rectangle Fill="{StaticResource GlassSheenFixedBrush}" RadiusX="21" RadiusY="21" IsHitTestVisible="False" />
+              <Rectangle Stroke="{StaticResource GlassRimFixedBrush}"
+                      StrokeThickness="1"
+                      RadiusX="21" RadiusY="21"
                       IsHitTestVisible="False" />
               <Grid Padding="28,20,28,0">
                 <Grid.RowDefinitions>
@@ -330,7 +324,7 @@
                       <Grid Width="10"
                             Height="10"
                             VerticalAlignment="Center">
-                        <Ellipse Fill="{StaticResource MintWashBrush}" />
+                        <Ellipse Fill="{StaticResource MintWashOnDarkBrush}" />
                         <Ellipse Width="6"
                                  Height="6"
                                  Fill="{Binding Nav.OnCourse, Converter={StaticResource CourseDot}}" />
@@ -344,16 +338,17 @@
                                Text="NEXT STATION" />
                     <StackPanel Orientation="Horizontal" Spacing="12">
                       <TextBlock Style="{StaticResource StationTextStyle}" Text="{Binding Next.Station}" />
+                      <!--  xaml-lint: allow card - read-only status badge on the glass  -->
                       <Border Padding="8,3,8,4"
                               VerticalAlignment="Center"
-                              Background="{StaticResource MintWashBrush}"
-                              BorderBrush="#4D7FE3B8"
+                              Background="{StaticResource MintWashOnDarkBrush}"
+                              BorderBrush="{StaticResource MintLineOnDarkBrush}"
                               BorderThickness="1"
                               CornerRadius="7"
                               Visibility="{Binding Next.HasStop, Converter={StaticResource TrueToVisible}}">
                         <TextBlock FontFamily="{StaticResource PlexMono}"
                                    FontSize="11.5"
-                                   Foreground="{StaticResource MintBrush}"
+                                   Foreground="{StaticResource MintOnDarkBrush}"
                                    Text="{Binding Next.Countdown}" />
                       </Border>
                     </StackPanel>
@@ -382,44 +377,38 @@
                       <Ellipse Width="200"
                                Height="90"
                                Margin="-40,-10,-40,-10"
-                               IsHitTestVisible="False">
-                        <Ellipse.Fill>
-                          <RadialGradientBrush>
-                            <GradientStop Offset="0" Color="#1A7FE3B8" />
-                            <GradientStop Offset="1" Color="#007FE3B8" />
-                          </RadialGradientBrush>
-                        </Ellipse.Fill>
-                      </Ellipse>
+                               Fill="{StaticResource ReadoutGlowOnDarkBrush}"
+                               IsHitTestVisible="False" />
                       <StackPanel Orientation="Horizontal">
                         <TextBlock Style="{StaticResource ReadoutTextStyle}" Text="{Binding Nav.HeadingText}" />
                         <TextBlock Margin="2,6,0,0"
                                    VerticalAlignment="Top"
                                    FontFamily="{StaticResource PlexMonoLight}"
                                    FontSize="26"
-                                   Foreground="{StaticResource GlassMuteBrush}"
+                                   Foreground="{StaticResource GlassMuteOnDarkBrush}"
                                    Text="°" />
                       </StackPanel>
                     </Grid>
                     <StackPanel HorizontalAlignment="Center"
                                 Orientation="Horizontal"
                                 Spacing="6">
-                      <Path Width="9"
-                            Height="8"
-                            VerticalAlignment="Center"
-                            Data="M4.5,0.8 L8.4,7.4 L0.6,7.4 Z"
-                            Stroke="{StaticResource GlassPinkBrush}"
-                            StrokeThickness="1.2" />
+                      <c:LineIcon Width="9"
+                                  Height="9"
+                                  VerticalAlignment="Center"
+                                  Foreground="{StaticResource GlassPinkOnDarkBrush}"
+                                  Glyph="{StaticResource IconTriangle}"
+                                  StrokeThickness="3" />
                       <TextBlock FontFamily="{StaticResource PlexMono}"
                                  FontSize="11.5"
-                                 Foreground="{StaticResource GlassMuteBrush}"
+                                 Foreground="{StaticResource GlassMuteOnDarkBrush}"
                                  Text="{Binding Nav.CourseText}" />
                       <TextBlock FontFamily="{StaticResource PlexMono}"
                                  FontSize="11.5"
-                                 Foreground="{StaticResource GlassMuteBrush}"
+                                 Foreground="{StaticResource GlassMuteOnDarkBrush}"
                                  Text="to" />
                       <TextBlock FontFamily="{StaticResource PlexMono}"
                                  FontSize="11.5"
-                                 Foreground="{StaticResource GlassMuteBrush}"
+                                 Foreground="{StaticResource GlassMuteOnDarkBrush}"
                                  Text="{Binding Next.Station}" />
                     </StackPanel>
                   </StackPanel>
@@ -494,25 +483,18 @@
                                PixelsPerDegree="8" />
               </Grid>
             </Grid>
-          </Border>
+          </utu:CardContentControl>
 
           <!--  Compact binnacle (phone, tablet)  -->
-          <Border x:Name="BinnacleCompact"
-                  Style="{StaticResource GlassStyle}"
+          <utu:CardContentControl x:Name="BinnacleCompact"
+                  Style="{StaticResource GlassCardStyle}"
                   Translation="0,0,32"
                   Visibility="Collapsed">
             <Grid>
-              <Border CornerRadius="21" IsHitTestVisible="False">
-                <Border.Background>
-                  <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                    <GradientStop Offset="0" Color="#13FFFFFF" />
-                    <GradientStop Offset="0.38" Color="#00FFFFFF" />
-                  </LinearGradientBrush>
-                </Border.Background>
-              </Border>
-              <Border BorderBrush="{StaticResource GlassRimBrush}"
-                      BorderThickness="1"
-                      CornerRadius="21"
+              <Rectangle Fill="{StaticResource GlassSheenFixedBrush}" RadiusX="21" RadiusY="21" IsHitTestVisible="False" />
+              <Rectangle Stroke="{StaticResource GlassRimFixedBrush}"
+                      StrokeThickness="1"
+                      RadiusX="21" RadiusY="21"
                       IsHitTestVisible="False" />
               <Grid>
                 <Grid.RowDefinitions>
@@ -527,7 +509,7 @@
                     <Grid Width="10"
                           Height="10"
                           VerticalAlignment="Center">
-                      <Ellipse Fill="{StaticResource MintWashBrush}" />
+                      <Ellipse Fill="{StaticResource MintWashOnDarkBrush}" />
                       <Ellipse Width="6"
                                Height="6"
                                Fill="{Binding Nav.OnCourse, Converter={StaticResource CourseDot}}" />
@@ -543,7 +525,7 @@
                                Text="DEPTH" />
                     <TextBlock FontFamily="{StaticResource PlexMonoMedium}"
                                FontSize="13"
-                               Foreground="{StaticResource GlassInkBrush}"
+                               Foreground="{StaticResource GlassInkOnDarkBrush}"
                                Text="{Binding Nav.DepthText}" />
                     <TextBlock VerticalAlignment="Bottom"
                                Style="{StaticResource GlassUnitTextStyle}"
@@ -564,21 +546,15 @@
                     <Ellipse Width="180"
                              Height="80"
                              Margin="-40,-8,-40,-8"
-                             IsHitTestVisible="False">
-                      <Ellipse.Fill>
-                        <RadialGradientBrush>
-                          <GradientStop Offset="0" Color="#1A7FE3B8" />
-                          <GradientStop Offset="1" Color="#007FE3B8" />
-                        </RadialGradientBrush>
-                      </Ellipse.Fill>
-                    </Ellipse>
+                             Fill="{StaticResource ReadoutGlowOnDarkBrush}"
+                               IsHitTestVisible="False" />
                     <StackPanel Orientation="Horizontal">
                       <TextBlock Style="{StaticResource ReadoutCompactTextStyle}" Text="{Binding Nav.HeadingText}" />
                       <TextBlock Margin="2,6,0,0"
                                  VerticalAlignment="Top"
                                  FontFamily="{StaticResource PlexMonoLight}"
                                  FontSize="22"
-                                 Foreground="{StaticResource GlassMuteBrush}"
+                                 Foreground="{StaticResource GlassMuteOnDarkBrush}"
                                  Text="°" />
                     </StackPanel>
                   </Grid>
@@ -591,7 +567,7 @@
                                PixelsPerDegree="5.5" />
                 <Border Grid.Row="3"
                         Height="1"
-                        Background="{StaticResource GlassLineBrush}" />
+                        Background="{StaticResource GlassLineOnDarkBrush}" />
                 <Grid Grid.Row="4" Padding="18,12,18,14">
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -611,7 +587,7 @@
                   </StackPanel>
                   <Border Grid.Column="1"
                           Margin="0,-12,14,-14"
-                          Background="{StaticResource GlassLineBrush}"
+                          Background="{StaticResource GlassLineOnDarkBrush}"
                           Width="1" />
                   <StackPanel Grid.Column="2" Spacing="5">
                     <StackPanel Orientation="Horizontal" Spacing="6">
@@ -622,7 +598,7 @@
                   </StackPanel>
                   <Border Grid.Column="3"
                           Margin="0,-12,14,-14"
-                          Background="{StaticResource GlassLineBrush}"
+                          Background="{StaticResource GlassLineOnDarkBrush}"
                           Width="1" />
                   <StackPanel Grid.Column="4" Spacing="5">
                     <TextBlock Style="{StaticResource GlassEyebrowTextStyle}" Text="WIND" />
@@ -636,7 +612,7 @@
                 </Grid>
               </Grid>
             </Grid>
-          </Border>
+          </utu:CardContentControl>
         </Grid>
 
         <!--  ======================================================= Plan + side column  -->
@@ -647,14 +623,14 @@
           </Grid.ColumnDefinitions>
 
           <!--  Plan of the day  -->
-          <Border x:Name="PlanSheet"
+          <utu:CardContentControl x:Name="PlanSheet"
                   VerticalAlignment="Stretch"
                   Opacity="0"
-                  Style="{StaticResource SheetStyle}"
+                  Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
-            <Border.RenderTransform>
+            <utu:CardContentControl.RenderTransform>
               <TranslateTransform x:Name="PlanRise" />
-            </Border.RenderTransform>
+            </utu:CardContentControl.RenderTransform>
             <Grid x:Name="PlanSheetBody"
                   Padding="28,22,28,22"
                   RowSpacing="8">
@@ -706,8 +682,8 @@
                           <TextBlock Text="{Binding Data.FilterLabel}" />
                           <c:LineIcon Width="12"
                                       Height="12"
-                                      Data="M6 6l12 12M18 6l-12 12"
-                                      Foreground="{StaticResource MagentaBrush}"
+                                      Glyph="{StaticResource IconX}"
+                                      Foreground="{ThemeResource SecondaryBrush}"
                                       StrokeThickness="2.2" />
                         </StackPanel>
                       </Button>
@@ -754,13 +730,13 @@
                                     <Grid Grid.Column="2">
                                       <c:LineIcon Width="16"
                                                   Height="16"
-                                                  Data="M6 9l6 6l6 -6"
-                                                  Foreground="{StaticResource Ink2Brush}"
+                                                  Glyph="{StaticResource IconChevronDown}"
+                                                  Foreground="{ThemeResource OnSurfaceVariantBrush}"
                                                   Visibility="{Binding IsCollapsed, Converter={StaticResource TrueToCollapsed}}" />
                                       <c:LineIcon Width="16"
                                                   Height="16"
-                                                  Data="M9 6l6 6l-6 6"
-                                                  Foreground="{StaticResource Ink2Brush}"
+                                                  Glyph="{StaticResource IconChevronRight}"
+                                                  Foreground="{ThemeResource OnSurfaceVariantBrush}"
                                                   Visibility="{Binding IsCollapsed, Converter={StaticResource TrueToVisible}}" />
                                     </Grid>
                                   </Grid>
@@ -771,10 +747,10 @@
                                     <DataTemplate>
                                       <Grid MinHeight="54" Margin="-10,0,-10,0">
                                         <!--  The next job is raised off the sheet  -->
-                                        <Border Background="#FFFDFB"
-                                                BorderBrush="#29A63A72"
-                                                BorderThickness="1"
-                                                CornerRadius="14"
+                                        <Rectangle Fill="{ThemeResource RaisedBrush}"
+                                                Stroke="{ThemeResource NextRimBrush}"
+                                                StrokeThickness="1"
+                                                RadiusX="14" RadiusY="14"
                                                 Shadow="{StaticResource AppShadow}"
                                                 Translation="0,0,14"
                                                 Visibility="{Binding IsNext, Converter={StaticResource TrueToVisible}}" />
@@ -802,12 +778,12 @@
                                             </Grid.RowDefinitions>
                                             <Rectangle Width="1"
                                                        HorizontalAlignment="Center"
-                                                       Fill="#291E2422"
+                                                       Fill="{ThemeResource SpineBrush}"
                                                        Visibility="{Binding IsFirst, Converter={StaticResource TrueToCollapsed}}" />
                                             <Rectangle Grid.Row="1"
                                                        Width="1"
                                                        HorizontalAlignment="Center"
-                                                       Fill="#291E2422"
+                                                       Fill="{ThemeResource SpineBrush}"
                                                        Visibility="{Binding IsLast, Converter={StaticResource TrueToCollapsed}}" />
                                             <ToggleButton Grid.RowSpan="2"
                                                           HorizontalAlignment="Center"
@@ -830,7 +806,7 @@
                                               <Rectangle Height="1.5"
                                                          Margin="-2,2,-2,0"
                                                          VerticalAlignment="Center"
-                                                         Fill="{StaticResource Ink2Brush}"
+                                                         Fill="{ThemeResource OnSurfaceVariantBrush}"
                                                          Visibility="{Binding IsDone, Converter={StaticResource TrueToVisible}}" />
                                             </Grid>
                                             <!--  Wide: detail line; chip in its own column  -->
@@ -843,17 +819,17 @@
                                                         Visibility="{Binding Visibility, ElementName=WideFlag, Converter={StaticResource VisibilityInverse}}">
                                               <c:LineIcon Width="13"
                                                           Height="13"
-                                                          Data="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24"
-                                                          Foreground="{StaticResource MagentaBrush}"
+                                                          Glyph="{StaticResource IconWind}"
+                                                          Foreground="{ThemeResource SecondaryBrush}"
                                                           Visibility="{Binding IsFront, Converter={StaticResource TrueToVisible}}" />
                                               <c:LineIcon Width="13"
                                                           Height="13"
-                                                          Data="M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6"
-                                                          Foreground="{StaticResource MagentaBrush}"
+                                                          Glyph="{StaticResource IconWaveSine}"
+                                                          Foreground="{ThemeResource SecondaryBrush}"
                                                           Visibility="{Binding IsSlack, Converter={StaticResource TrueToVisible}}" />
                                               <TextBlock FontFamily="{StaticResource PlexSansMedium}"
                                                          FontSize="12.5"
-                                                         Foreground="{StaticResource MagentaBrush}"
+                                                         Foreground="{ThemeResource SecondaryBrush}"
                                                          Text="{Binding WindowLabel}"
                                                          Visibility="{Binding IsLogged, Converter={StaticResource TrueToCollapsed}}" />
                                               <TextBlock Style="{StaticResource SmallTextStyle}" Text="·" Visibility="{Binding IsLogged, Converter={StaticResource TrueToCollapsed}}" />
@@ -872,11 +848,11 @@
                                               <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <c:LineIcon Width="14"
                                                             Height="14"
-                                                            Data="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24"
+                                                            Glyph="{StaticResource IconWind}"
                                                             Visibility="{Binding IsFront, Converter={StaticResource TrueToVisible}}" />
                                                 <c:LineIcon Width="14"
                                                             Height="14"
-                                                            Data="M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6"
+                                                            Glyph="{StaticResource IconWaveSine}"
                                                             Visibility="{Binding IsSlack, Converter={StaticResource TrueToVisible}}" />
                                                 <TextBlock Text="{Binding WindowLabel}" />
                                               </StackPanel>
@@ -914,18 +890,18 @@
                                    Text="Fitting the day to the tide…" />
                       </StackPanel>
                       <Border Style="{StaticResource HairlineStyle}" />
-                      <Border Width="140" Height="10" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="5" />
+                      <Rectangle Width="140" Height="10" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="5" RadiusY="5" />
                       <Grid Height="46" ColumnSpacing="16">
                         <Grid.ColumnDefinitions>
                           <ColumnDefinition Width="56" />
                           <ColumnDefinition Width="18" />
                           <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Border Height="12" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
-                        <Ellipse Grid.Column="1" Width="18" Height="18" Stroke="{StaticResource PaperLoBrush}" StrokeThickness="1.5" />
+                        <Rectangle Height="12" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                        <Ellipse Grid.Column="1" Width="18" Height="18" Stroke="{ThemeResource SurfaceVariantBrush}" StrokeThickness="1.5" />
                         <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="7">
-                          <Border Width="180" Height="12" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
-                          <Border Width="120" Height="9" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="5" />
+                          <Rectangle Width="180" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                          <Rectangle Width="120" Height="9" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="5" RadiusY="5" />
                         </StackPanel>
                       </Grid>
                       <Grid Height="46" ColumnSpacing="16">
@@ -934,11 +910,11 @@
                           <ColumnDefinition Width="18" />
                           <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Border Height="12" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
-                        <Ellipse Grid.Column="1" Width="18" Height="18" Stroke="{StaticResource PaperLoBrush}" StrokeThickness="1.5" />
+                        <Rectangle Height="12" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                        <Ellipse Grid.Column="1" Width="18" Height="18" Stroke="{ThemeResource SurfaceVariantBrush}" StrokeThickness="1.5" />
                         <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="7">
-                          <Border Width="150" Height="12" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="6" />
-                          <Border Width="100" Height="9" HorizontalAlignment="Left" Background="{StaticResource PaperLoBrush}" CornerRadius="5" />
+                          <Rectangle Width="150" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                          <Rectangle Width="100" Height="9" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="5" RadiusY="5" />
                         </StackPanel>
                       </Grid>
                     </StackPanel>
@@ -977,8 +953,8 @@
                 <TextBox.Header>
                   <c:LineIcon Width="16"
                               Height="16"
-                              Data="M12 5v14M5 12h14"
-                              Foreground="{StaticResource Ink2Brush}" />
+                              Glyph="{StaticResource IconPlus}"
+                              Foreground="{ThemeResource OnSurfaceVariantBrush}" />
                 </TextBox.Header>
                 <TextBox.Description>
                   <TextBlock x:Uid="Plan_AddHint"
@@ -987,7 +963,7 @@
                 </TextBox.Description>
               </TextBox>
             </Grid>
-          </Border>
+          </utu:CardContentControl>
 
           <!--  Side column: working windows and the line  -->
           <StackPanel x:Name="SideColumn"
@@ -998,7 +974,7 @@
               <TranslateTransform x:Name="SideRise" />
             </StackPanel.RenderTransform>
 
-            <Border Style="{StaticResource SheetStyle}"
+            <utu:CardContentControl Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
               <Grid Padding="20,18,20,16" RowSpacing="10">
                 <Grid.RowDefinitions>
@@ -1017,7 +993,7 @@
                     <Ellipse Width="6"
                              Height="6"
                              VerticalAlignment="Center"
-                             Fill="{StaticResource SeaInkBrush}" />
+                             Fill="{ThemeResource TertiaryBrush}" />
                     <TextBlock Style="{StaticResource MonoSmallTextStyle}" Text="{Binding Chart.Gauge}" />
                   </StackPanel>
                 </Grid>
@@ -1039,7 +1015,7 @@
                   <mvux:FeedView.ProgressTemplate>
                     <DataTemplate>
                       <Grid Height="250">
-                        <Border Margin="26,22,6,60" Background="{StaticResource PaperLoBrush}" CornerRadius="6" Opacity="0.6" />
+                        <Rectangle Margin="26,22,6,60" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" Opacity="0.6" />
                         <TextBlock HorizontalAlignment="Center"
                                    VerticalAlignment="Center"
                                    x:Uid="Tide_Loading"
@@ -1065,9 +1041,9 @@
                   </mvux:FeedView.ErrorTemplate>
                 </mvux:FeedView>
               </Grid>
-            </Border>
+            </utu:CardContentControl>
 
-            <Border Style="{StaticResource SheetStyle}"
+            <utu:CardContentControl Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
               <Grid Padding="20,18,20,16" RowSpacing="12">
                 <Grid.RowDefinitions>
@@ -1084,11 +1060,12 @@
                              AutomationProperties.HeadingLevel="Level2"
                              Style="{StaticResource SheetTitleSmallTextStyle}"
                              Text="Along SL-04" />
-                  <c:Segmented Grid.Column="1"
-                               x:Uid="Along_Segmented"
-                               FirstLabel="Temperature"
-                               SecondLabel="Echogram"
-                               SelectedIndex="{Binding TrackIndex, Mode=TwoWay}" />
+                  <utu:TabBar Grid.Column="1"
+                              SelectedIndex="{Binding TrackIndex, Mode=TwoWay}"
+                              Style="{StaticResource SegmentedTabBarStyle}">
+                    <utu:TabBarItem x:Uid="Track_Temperature" Content="Temperature" />
+                    <utu:TabBarItem x:Uid="Track_Echogram" Content="Echogram" />
+                  </utu:TabBar>
                 </Grid>
                 <mvux:FeedView Grid.Row="1" Source="{Binding Along}">
                   <mvux:FeedView.ValueTemplate>
@@ -1106,7 +1083,7 @@
                   </mvux:FeedView.ValueTemplate>
                 </mvux:FeedView>
               </Grid>
-            </Border>
+            </utu:CardContentControl>
           </StackPanel>
         </Grid>
       </Grid>
