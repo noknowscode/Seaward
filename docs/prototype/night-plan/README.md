@@ -36,7 +36,7 @@ this folder, open http://localhost:8000 and click `Seaward-Night-Plan.dc.html`.
 
 These follow the Impeccable critique of the original export.
 
-- **Night theme:** follows the OS colour scheme. Add `?theme=night` or `?theme=day` to the URL (served over http) to pin one. The conditions glass stays marine in both themes.
+- **Night theme:** follows the OS colour scheme. Add `?theme=night` or `?theme=day` to the URL (served over http) to pin one. The instrument glass is blue-black in both themes, the same as in the app.
 - **Button styles:** the reset is now `:where(.sw) button`, so each button's own style applies. Before, the cursor handle, Send, station labels and jump buttons lost their colour and size.
 - **Labels:**
   - Band labels show in full.
@@ -52,5 +52,9 @@ These follow the Impeccable critique of the original export.
   - "Place all at their windows" places the queue in order; one Undo takes back the batch.
 - **Along card:** the profile fills the card and has a depth scale.
 - **Reduce motion:** moved to the side rail.
+- **Third pass:**
+  - The jump buttons stay on one row.
+  - The sidebar count hides when the queue is empty.
+  - "Place all" asks first, in the footer, when it would push a station past the front.
 
 **Editing:** `vendor/open-from-disk.js` embeds a copy of the page and swaps it in at `file:` addresses. After editing `Seaward-Night-Plan.dc.html`, run `python tools/sync-embed.py` to update that embedded copy, or the double-clicked page shows the old version.

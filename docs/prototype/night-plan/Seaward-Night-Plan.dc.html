@@ -18,8 +18,8 @@
 body{margin:0;background:#F2EEEA}
 body:has(.sw.night){background:#111514}
 a{color:#8C2E5F}a:hover{color:#6E2249}
-/* Day is the paper chart; night is the same chart table after dark (SPEC amendment 2026-12-03). The conditions glass stays marine in both. */
-.sw{--paper:#F2EEEA;--side:#EDE8E3;--sheet:#FBFAF8;--sheet2:#F6F3EF;--sheet-a:#FCFBF9;--sheet-b:#F8F6F3;--sheet-edge:rgba(30,36,34,.09);--card:#FFFDFB;--hover-face:#fff;--hi:rgba(255,255,255,.8);--ink:#1E2422;--ink2:#59605E;--on-ink:#F3F8F6;--line:rgba(30,36,34,.10);--line2:rgba(30,36,34,.18);--line3:rgba(30,36,34,.28);--wash:rgba(30,36,34,.05);--wash2:rgba(30,36,34,.07);--grid:rgba(30,36,34,.06);--rule-dot:rgba(30,36,34,.35);--mag:#A63A72;--magd:#8C2E5F;--magw:#F4E6EC;--mag-edge:rgba(166,58,114,.35);--sea:#255B56;--seaw:#E1EFE7;--sea-edge:#BFD9CC;--on-sea:#fff;--err:#9B2C2C;--errw:#F6E4E1;--on-err:#fff;--warn:#7A4A00;--warnw:#FBEFD9;--marine:#1F4E8C;--marine-ink:#1F4E8C;--marine-line:#1F4E8C;--slack-bg:rgba(31,78,140,.075);--hatch:rgba(30,36,34,.13);--hatch-bg:rgba(30,36,34,.035);--fit-bg:rgba(37,91,86,.13);--fit-bg-hot:rgba(37,91,86,.22);--fit-edge:rgba(37,91,86,.45);--block-bg:rgba(155,44,44,.06);--block-hatch:rgba(155,44,44,.16);--block-edge:rgba(155,44,44,.6);--night-bar:#2B3431;--pri-a:#2D3633;--pri-b:#1A201E;--pri-a-h:#36413D;--pri-b-h:#1E2523;--pri-edge:#11161A;--on-pri:#F3F8F6;--dis-bg:#DCD8D4;--dis-ink:#4A514F;--track-off:#7A817E;--knob:#fff;--water-a:#C9DAEC;--water-b:#6390C3;--water-c:#133461;--bed:#F3EFEA;--bed-hatch:rgba(30,36,34,.22);--mint:#7FE3B8;--glassink:#EEF4FB;--glassmute:#D3E0F1;color-scheme:light;--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,.6,1);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);-webkit-font-smoothing:antialiased}
+/* Day is the paper chart; night is the same chart table after dark (SPEC amendment 2026-12-03). The instrument glass is blue-black in both, as in the app. */
+.sw{--paper:#F2EEEA;--side:#EDE8E3;--sheet:#FBFAF8;--sheet2:#F6F3EF;--sheet-a:#FCFBF9;--sheet-b:#F8F6F3;--sheet-edge:rgba(30,36,34,.09);--card:#FFFDFB;--hover-face:#fff;--hi:rgba(255,255,255,.8);--ink:#1E2422;--ink2:#59605E;--on-ink:#F3F8F6;--line:rgba(30,36,34,.10);--line2:rgba(30,36,34,.18);--line3:rgba(30,36,34,.28);--wash:rgba(30,36,34,.05);--wash2:rgba(30,36,34,.07);--grid:rgba(30,36,34,.06);--rule-dot:rgba(30,36,34,.35);--mag:#A63A72;--magd:#8C2E5F;--magw:#F4E6EC;--mag-edge:rgba(166,58,114,.35);--sea:#255B56;--seaw:#E1EFE7;--sea-edge:#BFD9CC;--on-sea:#fff;--err:#9B2C2C;--errw:#F6E4E1;--on-err:#fff;--warn:#7A4A00;--warnw:#FBEFD9;--marine:#1F4E8C;--marine-ink:#1F4E8C;--marine-line:#1F4E8C;--slack-bg:rgba(31,78,140,.075);--hatch:rgba(30,36,34,.13);--hatch-bg:rgba(30,36,34,.035);--fit-bg:rgba(37,91,86,.13);--fit-bg-hot:rgba(37,91,86,.22);--fit-edge:rgba(37,91,86,.45);--block-bg:rgba(155,44,44,.06);--block-hatch:rgba(155,44,44,.16);--block-edge:rgba(155,44,44,.6);--night-bar:#2B3431;--pri-a:#2D3633;--pri-b:#1A201E;--pri-a-h:#36413D;--pri-b-h:#1E2523;--pri-edge:#11161A;--on-pri:#F3F8F6;--dis-bg:#DCD8D4;--dis-ink:#4A514F;--track-off:#7A817E;--knob:#fff;--water-a:#C9DAEC;--water-b:#6390C3;--water-c:#133461;--bed:#F3EFEA;--bed-hatch:rgba(30,36,34,.22);--mint:#7FE3B8;--glassink:#EAF1FB;--glassmute:#A9B8CC;color-scheme:light;--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,.6,1);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);-webkit-font-smoothing:antialiased}
 .sw.night{--paper:#111514;--side:#151A18;--sheet:#191E1C;--sheet2:#1D2321;--sheet-a:#1B201E;--sheet-b:#181D1B;--sheet-edge:rgba(228,233,230,.08);--card:#1F2523;--hover-face:#232A27;--hi:rgba(255,255,255,.04);--ink:#E4E9E6;--ink2:#A1AAA6;--on-ink:#111514;--line:rgba(228,233,230,.10);--line2:rgba(228,233,230,.18);--line3:rgba(228,233,230,.30);--wash:rgba(228,233,230,.05);--wash2:rgba(228,233,230,.08);--grid:rgba(228,233,230,.06);--rule-dot:rgba(228,233,230,.35);--mag:#E487B6;--magd:#E487B6;--magw:#3A2130;--mag-edge:rgba(228,135,182,.40);--sea:#7FC8BD;--seaw:#1B3430;--sea-edge:#2E5650;--on-sea:#0E1715;--err:#F08C82;--errw:#3E1F1C;--on-err:#0E1715;--warn:#F0C27A;--warnw:#3A2C14;--marine-ink:#8FB6E8;--marine-line:#6E9AD6;--slack-bg:rgba(110,150,210,.12);--hatch:rgba(228,233,230,.14);--hatch-bg:rgba(228,233,230,.03);--fit-bg:rgba(127,200,189,.14);--fit-bg-hot:rgba(127,200,189,.24);--fit-edge:rgba(127,200,189,.5);--block-bg:rgba(240,140,130,.07);--block-hatch:rgba(240,140,130,.18);--block-edge:rgba(240,140,130,.6);--night-bar:#3A4542;--pri-a:#F0F3F1;--pri-b:#D5DCD8;--pri-a-h:#FFFFFF;--pri-b-h:#E2E8E5;--pri-edge:#C4CCC8;--on-pri:#111514;--dis-bg:#232A27;--dis-ink:#A1AAA6;--track-off:#6F7874;--knob:#111514;--water-a:#2C4A6E;--water-b:#1E3A5E;--water-c:#0C1E36;--bed:#232A27;--bed-hatch:rgba(228,233,230,.16);color-scheme:dark}
 .sw.night .light-bar{opacity:.7}
 .sw *{box-sizing:border-box}
@@ -29,7 +29,7 @@ a{color:#8C2E5F}a:hover{color:#6E2249}
 /* side rail */
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;padding:22px 14px 18px;position:sticky;top:0;height:100vh}
 .brand{display:flex;align-items:center;gap:11px;padding:2px 8px}
-.brand-mark{width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(180deg,#2A3D38,#0E1715);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(234,245,241,.25)}
+.brand-mark{width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(180deg,#283A52,#0B1424);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(234,241,251,.25)}
 .brand-name{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .brand-sub{font-size:12px;color:var(--ink2);line-height:1.3}
 .nav-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:0 10px;margin:0 0 6px}
@@ -157,21 +157,21 @@ a{color:#8C2E5F}a:hover{color:#6E2249}
 .ship.live{transition:none}
 .ship-flag{position:absolute;top:-36px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:6px;background:var(--ink);color:var(--on-ink);font-size:10.5px;font-weight:600;white-space:nowrap}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin:6px 40px 0 0}
-.glass{position:relative;border-radius:22px;padding:18px 20px 16px;background:linear-gradient(180deg,#245899 0%,#1F4E8C 55%,#133461 100%);border:1px solid #0F2C52;color:var(--glassink);box-shadow:inset 0 1px 0 rgba(238,244,251,.28),0 18px 36px -24px rgba(19,52,97,.75);overflow:hidden}
-.sw.night .glass{box-shadow:inset 0 1px 0 rgba(238,244,251,.22),0 18px 36px -24px rgba(0,0,0,.8)}
+.glass{position:relative;border-radius:22px;padding:18px 20px 16px;background:linear-gradient(180deg,#283A52 0%,#15233A 55%,#0B1424 100%);border:1px solid #060A12;color:var(--glassink);box-shadow:inset 0 1px 0 rgba(234,241,251,.22),0 18px 36px -24px rgba(6,10,18,.7);overflow:hidden}
+.sw.night .glass{box-shadow:inset 0 1px 0 rgba(234,241,251,.18),0 18px 36px -24px rgba(0,0,0,.8)}
 .glass::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 38%);pointer-events:none}
 .g-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--glassmute)}
-.g-time{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:400;line-height:1;letter-spacing:-.02em;color:#F5F9FE}
+.g-time{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:400;line-height:1;letter-spacing:-.02em;color:var(--glassink)}
 .g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:14px}
 .g-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--glassmute)}
-.g-v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;margin-top:3px;color:#F5F9FE;white-space:nowrap}
+.g-v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;margin-top:3px;color:var(--glassink);white-space:nowrap}
 .g-v small{font-size:11px;font-weight:400;color:var(--glassmute);margin-left:3px}
 .g-state{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:7px;font-size:11.5px;font-weight:600}
-.g-state.open{background:rgba(8,24,47,.5);color:#8FF0C6;box-shadow:inset 0 0 0 1px rgba(127,227,184,.45)}
-.g-state.closed{background:rgba(8,24,47,.5);color:#FFC4BB;box-shadow:inset 0 0 0 1px rgba(240,140,130,.5)}
-.jumps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(234,245,241,.12)}
-.jump{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(234,245,241,.16);background:rgba(234,245,241,.04);color:var(--glassink);font-size:12px;cursor:pointer;transition:background .15s,border-color .15s}
-.jump:hover{background:rgba(234,245,241,.10);border-color:rgba(234,245,241,.3)}
+.g-state.open{background:rgba(4,8,16,.45);color:#8FF0C6;box-shadow:inset 0 0 0 1px rgba(127,227,184,.45)}
+.g-state.closed{background:rgba(4,8,16,.45);color:#FFC4BB;box-shadow:inset 0 0 0 1px rgba(240,140,130,.5)}
+.jumps{display:flex;gap:4px;flex-wrap:nowrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(234,241,251,.12)}
+.jump{flex:1 1 auto;white-space:nowrap;height:32px;padding:0 8px;border-radius:8px;border:1px solid rgba(234,241,251,.16);background:rgba(234,241,251,.04);color:var(--glassink);font-size:12px;cursor:pointer;transition:background .15s,border-color .15s}
+.jump:hover{background:rgba(234,241,251,.10);border-color:rgba(234,241,251,.3)}
 .jump:focus-visible{outline:2px solid var(--mint)}
 /* right column */
 .panel{position:relative;min-height:640px}
@@ -200,6 +200,9 @@ a{color:#8C2E5F}a:hover{color:#6E2249}
 .q-foot{margin:0 14px 16px;padding:12px 14px;border-radius:12px;background:var(--wash);font-size:12.5px;color:var(--ink2);text-wrap:pretty;display:flex;flex-direction:column;gap:10px}
 .q-foot p{margin:0}
 .q-foot .btn{height:40px;justify-content:center;font-size:13.5px}
+.q-confirm{display:flex;flex-direction:column;gap:10px}
+.q-confirm p{color:var(--warn);font-weight:500}
+.q-confirm-row{display:flex;gap:8px}.q-confirm-row .btn{flex:1}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 24px 30px}
 .empty h3{margin:4px 0 0;font-size:17px}
 .empty p{margin:0;font-size:13px;color:var(--ink2);text-wrap:pretty;max-width:250px}
@@ -263,7 +266,7 @@ details.more summary svg{transition:transform .2s var(--ease)}
   <aside class="side" aria-label="Workspace">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="rgba(234,245,241,.35)" stroke-width="1.2"></circle><path d="M12 3.5v2.6" stroke="#EAF5F1" stroke-width="1.6" stroke-linecap="round"></path><path d="M15.6 8.4 12 12l-1.3-4.7z" fill="#F08CBC"></path><path d="M8.4 15.6 12 12l1.3 4.7z" fill="rgba(234,245,241,.45)"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="rgba(234,241,251,.35)" stroke-width="1.2"></circle><path d="M12 3.5v2.6" stroke="#EAF1FB" stroke-width="1.6" stroke-linecap="round"></path><path d="M15.6 8.4 12 12l-1.3-4.7z" fill="#F08CBC"></path><path d="M8.4 15.6 12 12l1.3 4.7z" fill="rgba(234,241,251,.45)"></path></svg>
       </div>
       <div class="brand-text">
         <div class="brand-name">Seaward</div>
@@ -515,8 +518,17 @@ details.more summary svg{transition:transform .2s var(--ease)}
             </div>
             <div class="q-foot">
               <p>{{queueFoot}}</p>
-              <sc-if value="{{canPlaceAll}}" hint-placeholder-val="{{ true }}">
+              <sc-if value="{{showPlaceAll}}" hint-placeholder-val="{{ true }}">
                 <button class="btn" onClick="{{placeAll}}">{{placeAllLabel}}</button>
+              </sc-if>
+              <sc-if value="{{confirmAll}}" hint-placeholder-val="{{ false }}">
+                <div class="q-confirm" role="status">
+                  <p>{{confirmText}}</p>
+                  <div class="q-confirm-row">
+                    <button class="btn" onClick="{{cancelAll}}">Keep waiting</button>
+                    <button class="btn btn-primary" onClick="{{placeAll}}">Place all anyway</button>
+                  </div>
+                </div>
               </sc-if>
             </div>
           </sc-if>
@@ -741,7 +753,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { loading: true, cursor: NOW, live: false, plan: PLAN0.slice(), queue: ORDER.slice(), sel: null, choice: null,
       drag: null, send: 'idle', version: 4, sentAt: '20:55', toast: null, reduce: false, dirty: false, picked: null, history: [],
-      night: initialNight(), trackW: 676, sectionW: 560 };
+      night: initialNight(), trackW: 676, sectionW: 560, confirmAll: false };
     this.tide = buildTide();
     this.bed = buildBed();
     this.cardEls = {};
@@ -803,7 +815,7 @@ class Component extends DCLogic {
     var seg = segAt(start);
     var plan = this.state.plan.concat([{ id: id, title: job.title, short: job.short, tiny: job.tiny, station: job.station, lane: 'deck', start: start, dur: job.dur, status: 'planned', fresh: true }]);
     this.setState({ plan: plan, queue: this.state.queue.filter((q) => q !== id), sel: null, choice: null, dirty: true, send: 'idle',
-      picked: [id], history: this.state.history.concat([[id]]), cursor: start, live: false });
+      picked: [id], history: this.state.history.concat([[id]]), cursor: start, live: false, confirmAll: false });
     this.showToast(job.station + ' ' + job.title.toLowerCase() + ' placed in ' + seg.label.split(' · ')[0] + ', ' + clock(start) + '–' + clock(start + job.dur), true);
   }
 
@@ -820,13 +832,19 @@ class Component extends DCLogic {
     return { plan: plan, placed: placed, skipped: skipped };
   }
 
+  // Stations whose own earliest window is before the front but that the in-order batch puts after it.
+  pushedPast(p) {
+    return p.placed.filter((x) => { var b = this.bestFit(x.id); return b && b.start < FRONT && x.start >= FRONT; });
+  }
+
   placeAll() {
     var p = this.proposal(this.state.plan, this.state.queue);
     if (!p.placed.length) return;
+    if (this.pushedPast(p).length && !this.state.confirmAll) { this.setState({ confirmAll: true }); return; }
     var ids = p.placed.map((x) => x.id);
     var before = p.placed.filter((x) => x.start < FRONT).length;
     this.setState({ plan: p.plan, queue: this.state.queue.filter((q) => ids.indexOf(q) < 0), sel: null, choice: null, dirty: true, send: 'idle',
-      picked: ids, history: this.state.history.concat([ids]), cursor: p.placed[0].start, live: false });
+      picked: ids, history: this.state.history.concat([ids]), cursor: p.placed[0].start, live: false, confirmAll: false });
     this.showToast('Placed ' + ids.length + ' station' + (ids.length > 1 ? 's' : '') + ': ' + before + ' before the front, ' + (ids.length - before) + ' after it' +
       (p.skipped.length ? '. ' + p.skipped.map((id) => JOBS[id].station).join(', ') + ' has no window tonight' : ''), true);
   }
@@ -835,7 +853,7 @@ class Component extends DCLogic {
     var last = this.state.history[this.state.history.length - 1];
     if (!last) return;
     this.setState({ plan: this.state.plan.filter((p) => last.indexOf(p.id) < 0), queue: ORDER.filter((id) => last.indexOf(id) >= 0 || this.state.queue.indexOf(id) >= 0),
-      history: this.state.history.slice(0, -1), dirty: this.state.history.length > 1, toast: null, picked: null });
+      history: this.state.history.slice(0, -1), dirty: this.state.history.length > 1, toast: null, picked: null, confirmAll: false });
     this.showToast(last.length > 1 ? last.length + ' stations are back in the queue' : JOBS[last[0]].station + ' is back in the queue', false);
   }
 
@@ -1089,6 +1107,11 @@ class Component extends DCLogic {
       : 'In queue order, ' + before + ' of ' + s.queue.length + ' fit before the NW front arrives at 03:30' +
         (after ? ', ' + after + ' after it' : '') + '.' +
         (prop.skipped.length ? ' ' + prop.skipped.map((id) => JOBS[id].station).join(', ') + ' has no window tonight.' : '');
+    var pushed = this.pushedPast(prop);
+    var confirmText = pushed.map((x) => {
+      var j = JOBS[x.id];
+      return j.station + ' ' + j.title + ' moves past the front to ' + segAt(x.start).label.split(' · ')[0] + ', ' + clock(x.start);
+    }).join('. ') + (pushed.length ? ', because the stations before it take the earlier slack.' : '');
     var placeAllLabel = prop.placed.length === s.queue.length ? 'Place all at their windows' : 'Place ' + prop.placed.length + ' at their windows';
 
     // inspector
@@ -1125,7 +1148,7 @@ class Component extends DCLogic {
     // watches at cursor
     var watches = WATCHES.map((w) => ({ name: w.name, hours: w.hours, cls: cursor >= w.from && cursor < w.to ? 'on' : '' }));
 
-    var navDefs = [['Today', 'today', ''], ['Night plan', 'plan', String(s.queue.length)], ['Tide windows', 'windows', ''], ['Survey lines', 'lines', '3'], ['Casts and data', 'casts', '11'], ['Crew', 'crew', '9']];
+    var navDefs = [['Today', 'today', ''], ['Night plan', 'plan', s.queue.length ? String(s.queue.length) : ''], ['Tide windows', 'windows', ''], ['Survey lines', 'lines', '3'], ['Casts and data', 'casts', '11'], ['Crew', 'crew', '9']];
     var nav = navDefs.map((n) => ({ label: n[0], icon: ICONS[n[1]], count: n[2], current: n[1] === 'plan' ? 'page' : 'false',
       go: () => { if (n[1] !== 'plan') this.showToast(n[0] + ' isn’t part of this prototype. The night plan is.', false); } }));
 
@@ -1187,7 +1210,8 @@ class Component extends DCLogic {
       deckCls: deckOpen ? 'open' : 'closed', deckText: deckOpen ? 'open' : 'closed',
       jumps: jumps,
       bedPath: this.bed.fill, bedLine: this.bed.line, stations: stations, shipPct: shipNm / 60 * 100, shipCls: s.live ? 'live' : '', shipText: shipText,
-      groups: groups, canPlaceAll: prop.placed.length > 0, placeAllLabel: placeAllLabel, placeAll: () => this.placeAll(),
+      groups: groups, canPlaceAll: prop.placed.length > 0, showPlaceAll: prop.placed.length > 0 && !s.confirmAll, confirmAll: s.confirmAll, confirmText: confirmText,
+      cancelAll: () => this.setState({ confirmAll: false }), placeAllLabel: placeAllLabel, placeAll: () => this.placeAll(),
       hasQueue: s.queue.length > 0, queueEmpty: s.queue.length === 0, queueCount: queueCount, queueFoot: queueFoot,
       queueCls: s.sel ? 'dim' : '',
       hasSel: !!s.sel, sel: sel, inspCls: s.sel ? 'open' : '', inspHidden: s.sel ? 'false' : 'true',
