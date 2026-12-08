@@ -35,14 +35,14 @@ jobs:
           java-version: 17
       - name: Install workloads
         run: dotnet workload install android wasm-tools
-      - name: Restore
-        run: dotnet restore UnoSurvey.sln
+      # Each Release build restores for itself: a Debug restore pulls in Uno's DevServer
+      # package, which fails an optimized build (UNOB0019).
       - name: Unit tests
-        run: dotnet test UnoSurvey.Tests/UnoSurvey.Tests.csproj --no-restore --logger "console;verbosity=normal"
+        run: dotnet test UnoSurvey.Tests/UnoSurvey.Tests.csproj --logger "console;verbosity=normal"
       - name: Build desktop
-        run: dotnet build $PROJECT -f net10.0-desktop -c Release --no-restore -warnaserror
+        run: dotnet build $PROJECT -f net10.0-desktop -c Release -warnaserror
       - name: Build WebAssembly
-        run: dotnet build $PROJECT -f net10.0-browserwasm -c Release --no-restore -warnaserror
+        run: dotnet build $PROJECT -f net10.0-browserwasm -c Release -warnaserror
 
   android:
     name: Android
@@ -58,7 +58,5 @@ jobs:
           java-version: 17
       - name: Install workloads
         run: dotnet workload install android wasm-tools
-      - name: Restore
-        run: dotnet restore UnoSurvey.sln
       - name: Build Android
-        run: dotnet build $PROJECT -f net10.0-android -c Release --no-restore -warnaserror
+        run: dotnet build $PROJECT -f net10.0-android -c Release -warnaserror
