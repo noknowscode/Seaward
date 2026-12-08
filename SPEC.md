@@ -148,3 +148,72 @@ Status roles: Awaiting QC (outline + word), Suspect (red + word + border), Passe
 - Plan grouping uses watch days: 18:00–06:00 belongs to the evening it started on.
 - The compass card is XAML shapes (not Skia): the strip is wider than the window and slides under a clip.
 - Charts reveal by uncovering (curtain) and stay collapsed until their reveal starts, because Skia canvases ignore `UIElement.Opacity`.
+
+## Amendment: dark theme (2026-12-03)
+
+### Architecture Brief
+
+- The app follows the OS theme; `App.xaml` no longer forces Light. Debug runs can force one with `UNOSURVEY_THEME=Light|Dark` (screen captures).
+- Theme roles: `Themes/ColorPaletteOverride.xaml` gains a `Dark` dictionary, loaded through `ThemeColors.OverrideSource`.
+- Paper-side tokens become theme-varying: they move into `ThemeDictionaries` (Light/Dark) in `Themes/Tokens.xaml`, lose the `OnLight` suffix and are read with `{ThemeResource}`. Glass tokens (`*OnDark`, `*Fixed`) and the data ramp stay invariant.
+- Skia charts read a `ChartInk` palette (Light/Dark) chosen from the canvas's `ActualTheme`, cached on load and on `ActualThemeChanged`.
+- Validation: build gate, semantic lint, contrast check on every text/background pair, captures in both themes.
+
+### Design Brief
+
+- Night chart table: dark green-black paper, ink inverted, the binnacle glass unchanged (it was always the dark instrument).
+- Roles (Dark): Background `#111514`, Surface `#191E1C`, SurfaceVariant `#232A27`, OnSurface `#E4E9E6`, OnSurfaceVariant `#A1AAA6`, Outline `#6F7874`, OutlineVariant `#2B3330`, Primary `#E4E9E6`, Secondary (planned) `#E487B6`, SecondaryContainer `#3A2130`, Tertiary (sea) `#7FC8BD`, TertiaryContainer `#1B3430`, Error `#F08C82`, ErrorContainer `#3E1F1C`.
+- The primary action inverts to a light face with dark ink, so it stays the one raised object on the screen.
+- Contrast (WCAG 2.x): body text 13.8:1, secondary text 7.1:1, magenta on surface 6.8:1, magenta on its container 5.9:1, sea 8.8:1, error on its container 6.2:1, outline 3.7:1.
+
+### Interaction Brief
+
+- No in-app switch: the OS setting decides, and a change while running restyles in place.
+- States, motion and focus rings are unchanged; hover and press washes flip to light-on-dark.
+
+### Implementation Plan
+
+1. Dark role dictionary and theme-varying tokens; references switched to `{ThemeResource}`.
+2. `ChartInk` palette for the tide and section charts; theme-aware curtain.
+3. Debug theme override; captures and recordings in both themes.
+
+### Unresolved Questions
+
+- The Android splash colour stays paper-light in dark mode.
+
+## Amendment: Night plan prototype review (2026-12-08)
+
+Source: `docs/prototype/night-plan/` (revised from the "Seaward · Night plan" desktop prototype after an Impeccable critique, 26/40). This prototype is the design reference for the `Plan` route, which still shows `ComingSoonView`.
+
+### Design Brief
+
+- **Conditions glass on the Night plan is marine blue** (`#245899 → #1F4E8C → #133461`), kept in both themes. This is a deliberate departure from the green-black binnacle glass on Today, Working windows and Along.
+- **Night theme** uses the dark roles from the 2026-12-03 amendment, plus marine for text and lines on paper (`#8FB6E8` text, `#6E9AD6` lines). Every text pair is at least 4.5:1. The deck badges are 9.3:1 (open) and 8.3:1 (closed), and the switch track is 3.45:1 (day) and 4.0:1 (night).
+- **Labels are never truncated:**
+  - Band labels show in full and may run past their band.
+  - A lane chip too narrow for its label carries it outside, in the free water after it. A finished chip never labels across NOW; the first chip of a station's run takes the station name on its left.
+  - Station labels on the section profile stagger onto a second row when they would touch.
+- **The XAML build copies the intended values.** The original export's `.sw button` rule overrode single-class button styles. Intended values:
+  - cursor handle: white 11px mono on marine;
+  - station labels: 11px mono;
+  - jump buttons: 12px;
+  - nav items: 14px/500.
+
+### Interaction Brief
+
+- **Queue:**
+  - Grouped by station; each header shows the distance along the line and the steaming time from the previous station.
+  - Cards show the duration as text, not a bar.
+  - Each card states its "Earliest window" if placed alone.
+- **"Place all at their windows"** places the queue in order against the growing plan, so travel time and deck time count. The footer reports that outcome ("In queue order, 2 of 4 fit before the NW front arrives at 03:30, 2 after it"). One Undo takes back the whole batch.
+- **Along profile:** fills its card, with a depth scale (0–150 m) on the right.
+- **Reduce motion:** a switch in the side rail. When the rail collapses, only the switch shows. The OS setting still applies.
+- **The send button always states the bridge's version:**
+  - with no changes since the last send: "Bridge has v4", plus "Sent 20:55 · up to date";
+  - with changes: "Send v5 · 1 change", plus "Bridge still has v4, sent 20:55" and, while stations wait, "3 stations not placed yet".
+
+### Unresolved Questions
+
+- Should marine replace the green-black glass app-wide, or stay specific to the Night plan?
+- Spec the `Plan` page (Implementation Plan, MVUX state for placements and versions, keyboard path for placing a station) before building it.
+- Should "Place all" ask for confirmation when it would put a station after the front, or is Undo enough?
