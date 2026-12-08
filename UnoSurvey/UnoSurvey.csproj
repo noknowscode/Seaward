@@ -43,7 +43,16 @@
     </UnoFeatures>
   </PropertyGroup>
 
+  <!--
+    The plain net10.0 build exists only for UnoSurvey.Tests (domain code, no UI). Uno's generator would add a
+    module initializer that loads the ICU native library, which this build does not ship, so every test
+    fails with DllNotFoundException 'icuuc77'. Skip it here; the platform heads keep it.
+  -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <SkipIcuDataInitializerGenerator>true</SkipIcuDataInitializerGenerator>
+  </PropertyGroup>
   <ItemGroup>
+    <CompilerVisibleProperty Include="SkipIcuDataInitializerGenerator" />
     <InternalsVisibleTo Include="UnoSurvey.Tests" />
   </ItemGroup>
 
