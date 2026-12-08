@@ -159,31 +159,35 @@
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="Auto" />
           </Grid.ColumnDefinitions>
-          <TextBlock x:Name="DateWide"
-                     Grid.ColumnSpan="2"
-                     Style="{StaticResource EyebrowTextStyle}"
-                     Text="{Binding Header.DateLine}" />
-          <TextBlock x:Name="DateShort"
-                     Grid.ColumnSpan="2"
-                     Style="{StaticResource EyebrowTextStyle}"
-                     Text="{Binding Header.ShortDateLine}"
-                     Visibility="Collapsed" />
-          <TextBlock x:Name="Title"
-                     Grid.Row="1"
-                     VerticalAlignment="Bottom"
-                     x:Uid="Today_Title"
-                     AutomationProperties.HeadingLevel="Level1"
-                     Style="{StaticResource DisplayTextStyle}"
-                     Text="Today" />
+          <!--  Title with the date line inline after it, bottoms aligned  -->
+          <StackPanel VerticalAlignment="Bottom"
+                      Orientation="Horizontal"
+                      Spacing="16">
+            <TextBlock x:Name="Title"
+                       VerticalAlignment="Bottom"
+                       x:Uid="Today_Title"
+                       AutomationProperties.HeadingLevel="Level1"
+                       Style="{StaticResource DisplayTextStyle}"
+                       Text="Today" />
+            <TextBlock x:Name="DateWide"
+                       Margin="0,0,0,9"
+                       VerticalAlignment="Bottom"
+                       Style="{StaticResource EyebrowTextStyle}"
+                       Text="{Binding Header.DateLine}" />
+            <TextBlock x:Name="DateShort"
+                       Margin="0,0,0,6"
+                       VerticalAlignment="Bottom"
+                       Style="{StaticResource EyebrowTextStyle}"
+                       Text="{Binding Header.ShortDateLine}"
+                       Visibility="Collapsed" />
+          </StackPanel>
           <!--  Phone: actions sit on the title row  -->
               <StackPanel x:Name="TitleTools"
-                          Grid.Row="1"
                           Grid.Column="1"
                           VerticalAlignment="Center"
                           Orientation="Horizontal"
@@ -213,7 +217,6 @@
 
           <!--  Desktop/tablet: clock, search, primary action  -->
           <StackPanel x:Name="HeaderTools"
-                      Grid.Row="1"
                       Grid.Column="1"
                       VerticalAlignment="Bottom"
                       Orientation="Horizontal"
@@ -267,7 +270,7 @@
             </Button>
           </StackPanel>
           <!--  Phone search field, behind the magnifier  -->
-          <TextBox Grid.Row="2"
+          <TextBox Grid.Row="1"
                    Grid.ColumnSpan="2"
                    Margin="0,6,0,0"
                    x:Uid="Today_SearchPhone"
@@ -966,20 +969,26 @@
           </utu:CardContentControl>
 
           <!--  Side column: working windows and the line  -->
-          <StackPanel x:Name="SideColumn"
-                      Grid.Column="1"
-                      Opacity="0"
-                      Spacing="20">
-            <StackPanel.RenderTransform>
+          <!--  Two equal rows: the cards share the plan's height evenly  -->
+          <Grid x:Name="SideColumn"
+                Grid.Column="1"
+                Opacity="0"
+                RowSpacing="20">
+            <Grid.RenderTransform>
               <TranslateTransform x:Name="SideRise" />
-            </StackPanel.RenderTransform>
+            </Grid.RenderTransform>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-            <utu:CardContentControl Style="{StaticResource SheetCardStyle}"
+            <utu:CardContentControl VerticalAlignment="Stretch"
+                Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
               <Grid Padding="20,18,20,16" RowSpacing="10">
                 <Grid.RowDefinitions>
                   <RowDefinition Height="Auto" />
-                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <Grid>
                   <TextBlock x:Uid="Windows_Title"
@@ -999,17 +1008,23 @@
                 </Grid>
                 <mvux:FeedView x:Name="SideChartFeed"
                                Grid.Row="1"
+                               VerticalAlignment="Stretch"
+                               VerticalContentAlignment="Stretch"
                                Source="{Binding Chart}">
                   <mvux:FeedView.ValueTemplate>
                     <DataTemplate>
-                      <StackPanel Spacing="10">
-                        <c:TideChartView Height="214"
+                      <Grid RowSpacing="10">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="*" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <c:TideChartView MinHeight="180"
                                          AutomationProperties.Name="Tide curve with working windows and planned jobs"
                                          Data="{Binding Data}"
                                          RevealDelay="0:0:1.25"
                                          RevealDuration="0:0:1.15" />
-                        <c:ChartLegend />
-                      </StackPanel>
+                        <c:ChartLegend Grid.Row="1" />
+                      </Grid>
                     </DataTemplate>
                   </mvux:FeedView.ValueTemplate>
                   <mvux:FeedView.ProgressTemplate>
@@ -1043,12 +1058,14 @@
               </Grid>
             </utu:CardContentControl>
 
-            <utu:CardContentControl Style="{StaticResource SheetCardStyle}"
+            <utu:CardContentControl Grid.Row="1"
+                VerticalAlignment="Stretch"
+                Style="{StaticResource SheetCardStyle}"
                 Translation="0,0,12">
               <Grid Padding="20,18,20,16" RowSpacing="12">
                 <Grid.RowDefinitions>
                   <RowDefinition Height="Auto" />
-                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
                 <Grid ColumnSpacing="12">
                   <Grid.ColumnDefinitions>
@@ -1067,24 +1084,33 @@
                     <utu:TabBarItem x:Uid="Track_Echogram" Content="Echogram" />
                   </utu:TabBar>
                 </Grid>
-                <mvux:FeedView Grid.Row="1" Source="{Binding Along}">
+                <mvux:FeedView Grid.Row="1"
+                               VerticalAlignment="Stretch"
+                               VerticalContentAlignment="Stretch"
+                               Source="{Binding Along}">
                   <mvux:FeedView.ValueTemplate>
                     <DataTemplate>
-                      <StackPanel Spacing="10">
-                        <c:SectionChartView Height="206"
+                      <Grid RowSpacing="10">
+                        <Grid.RowDefinitions>
+                          <RowDefinition Height="*" />
+                          <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <c:SectionChartView MinHeight="170"
                                             AutomationProperties.Name="Temperature section along line SL-04"
                                             Line="{Binding Data.Line}"
                                             Mode="{Binding Parent.TrackIndex}"
                                             RevealDelay="0:0:1.5"
                                             RevealDuration="0:0:1.05" />
-                        <c:SectionLegend Mode="{Binding Parent.TrackIndex}" EchoCaption="{Binding Data.EchoCaption}" />
-                      </StackPanel>
+                        <c:SectionLegend Grid.Row="1"
+                                         Mode="{Binding Parent.TrackIndex}"
+                                         EchoCaption="{Binding Data.EchoCaption}" />
+                      </Grid>
                     </DataTemplate>
                   </mvux:FeedView.ValueTemplate>
                 </mvux:FeedView>
               </Grid>
             </utu:CardContentControl>
-          </StackPanel>
+          </Grid>
         </Grid>
       </Grid>
     </ScrollViewer>
