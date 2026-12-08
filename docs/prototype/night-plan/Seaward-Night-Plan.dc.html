@@ -1,0 +1,1135 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--paper:#f4efee;--fill:#e5e5e5;--row-selected:#e9e3e2;--line:#e9e3e2;--rule:#ded5d4;--line-control:#dfdbdb;--line-muted:#706e6e66;--line-strong:#d7cdcb;--line-focus:#cfc1bf;--focus-halo:#e9e2e1;--ink:#312f2f;--ink-strong:#111111;--ink-muted:#706e6e;--ink-hover:#777777;--ink-subtle:#9b9998;--placeholder:#999999;--on-ink:#f4efee;--on-ink-muted:#999999;--ink-pressed:#514e4e;--focus-ring:#312f2f;--marker:#999999;--track:#cdc8c8;--activity-0:#312f2f0f;--activity-1:#312f2f33;--activity-2:#312f2f66;--activity-3:#312f2f99;--activity-4:#312f2fcc;--activity-5:#312f2f;--success:#22603a;--success-soft:#eaf6ec;--danger:#8f2626;--scrim:#312f2f73;--rail-bg:#312f2f;--rail-icon:#9b9998;--rail-icon-active:#f4efee;--rail-active:#4a4646;--shadow-focus:0 0 0 2px #e9e2e1;--shadow-banner:0 -14px 40px rgba(49,47,47,.12);--space-4:4px;--space-5:5px;--space-6:6px;--space-10:10px;--space-12:12px;--space-14:14px;--space-16:16px;--space-18:18px;--space-20:20px;--space-30:30px;--space-40:40px;--space-50:50px;--space-60:60px;--radius-4:4px;--radius-6:6px;--radius-8:8px;--radius-12:12px;--radius-24:24px;--radius-pill:999px;--radius-round:50%;--opacity-current:.4;--opacity-scrim:.45;--opacity-hover:.5;--opacity-press:.68;--opacity-soft:.8;--layout-container:1140px;--layout-main:860px;--layout-sidebar:280px;--layout-header:64px;--layout-message-bar:45px;--layout-breakpoint:1150px;--layout-rail:64px;--layout-panel:280px;--font-sans:Geist, Arial, "Helvetica Neue", Helvetica, sans-serif;--font-serif:"EB Garamond", Georgia, "Times New Roman", Times, serif;--font-mono:"Geist Mono", ui-monospace, monospace;--text-title:400 36px/1.4 var(--font-serif);--text-section-title:500 36px/1.3 var(--font-serif);--text-title-compact:400 32px/1.4 var(--font-serif);--text-subtitle:400 26px/1.3 var(--font-serif);--text-body:400 15px/1.5 var(--font-sans);--text-heading:600 15px/1.5 var(--font-sans);--text-nav:600 15px/1.5 var(--font-sans);--text-banner-title:700 16px/1.25 var(--font-sans);--text-body-small:400 14px/22px var(--font-sans);--text-ui:500 13px/1.4 var(--font-sans);--text-meta:400 13px/1.4 var(--font-sans);--text-caption:600 12px/1.3 var(--font-sans);--text-fine:400 12px/1.4 var(--font-sans);--text-button:700 12px/1 var(--font-sans);--text-eyebrow:600 12px/1.4 var(--font-mono);}}</style>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seaward · Night plan</title>
+<script src="./vendor/open-from-disk.js" data-key="27dc3b0b-c7d7-4106-bd7f-6adbb5523ec1" data-page="Seaward-Night-Plan.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EEEA}
+body:has(.sw.night){background:#111514}
+a{color:#8C2E5F}a:hover{color:#6E2249}
+/* Day is the paper chart; night is the same chart table after dark (SPEC amendment 2026-12-03). The conditions glass stays marine in both. */
+.sw{--paper:#F2EEEA;--side:#EDE8E3;--sheet:#FBFAF8;--sheet2:#F6F3EF;--sheet-a:#FCFBF9;--sheet-b:#F8F6F3;--sheet-edge:rgba(30,36,34,.09);--card:#FFFDFB;--hover-face:#fff;--hi:rgba(255,255,255,.8);--ink:#1E2422;--ink2:#59605E;--on-ink:#F3F8F6;--line:rgba(30,36,34,.10);--line2:rgba(30,36,34,.18);--line3:rgba(30,36,34,.28);--wash:rgba(30,36,34,.05);--wash2:rgba(30,36,34,.07);--grid:rgba(30,36,34,.06);--rule-dot:rgba(30,36,34,.35);--mag:#A63A72;--magd:#8C2E5F;--magw:#F4E6EC;--mag-edge:rgba(166,58,114,.35);--sea:#255B56;--seaw:#E1EFE7;--sea-edge:#BFD9CC;--on-sea:#fff;--err:#9B2C2C;--errw:#F6E4E1;--on-err:#fff;--warn:#7A4A00;--warnw:#FBEFD9;--marine:#1F4E8C;--marine-ink:#1F4E8C;--marine-line:#1F4E8C;--slack-bg:rgba(31,78,140,.075);--hatch:rgba(30,36,34,.13);--hatch-bg:rgba(30,36,34,.035);--fit-bg:rgba(37,91,86,.13);--fit-bg-hot:rgba(37,91,86,.22);--fit-edge:rgba(37,91,86,.45);--block-bg:rgba(155,44,44,.06);--block-hatch:rgba(155,44,44,.16);--block-edge:rgba(155,44,44,.6);--night-bar:#2B3431;--pri-a:#2D3633;--pri-b:#1A201E;--pri-a-h:#36413D;--pri-b-h:#1E2523;--pri-edge:#11161A;--on-pri:#F3F8F6;--dis-bg:#DCD8D4;--dis-ink:#4A514F;--track-off:#7A817E;--knob:#fff;--water-a:#C9DAEC;--water-b:#6390C3;--water-c:#133461;--bed:#F3EFEA;--bed-hatch:rgba(30,36,34,.22);--mint:#7FE3B8;--glassink:#EEF4FB;--glassmute:#D3E0F1;color-scheme:light;--ease:cubic-bezier(.2,.8,.2,1);--ease-in:cubic-bezier(.4,0,.6,1);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr);-webkit-font-smoothing:antialiased}
+.sw.night{--paper:#111514;--side:#151A18;--sheet:#191E1C;--sheet2:#1D2321;--sheet-a:#1B201E;--sheet-b:#181D1B;--sheet-edge:rgba(228,233,230,.08);--card:#1F2523;--hover-face:#232A27;--hi:rgba(255,255,255,.04);--ink:#E4E9E6;--ink2:#A1AAA6;--on-ink:#111514;--line:rgba(228,233,230,.10);--line2:rgba(228,233,230,.18);--line3:rgba(228,233,230,.30);--wash:rgba(228,233,230,.05);--wash2:rgba(228,233,230,.08);--grid:rgba(228,233,230,.06);--rule-dot:rgba(228,233,230,.35);--mag:#E487B6;--magd:#E487B6;--magw:#3A2130;--mag-edge:rgba(228,135,182,.40);--sea:#7FC8BD;--seaw:#1B3430;--sea-edge:#2E5650;--on-sea:#0E1715;--err:#F08C82;--errw:#3E1F1C;--on-err:#0E1715;--warn:#F0C27A;--warnw:#3A2C14;--marine-ink:#8FB6E8;--marine-line:#6E9AD6;--slack-bg:rgba(110,150,210,.12);--hatch:rgba(228,233,230,.14);--hatch-bg:rgba(228,233,230,.03);--fit-bg:rgba(127,200,189,.14);--fit-bg-hot:rgba(127,200,189,.24);--fit-edge:rgba(127,200,189,.5);--block-bg:rgba(240,140,130,.07);--block-hatch:rgba(240,140,130,.18);--block-edge:rgba(240,140,130,.6);--night-bar:#3A4542;--pri-a:#F0F3F1;--pri-b:#D5DCD8;--pri-a-h:#FFFFFF;--pri-b-h:#E2E8E5;--pri-edge:#C4CCC8;--on-pri:#111514;--dis-bg:#232A27;--dis-ink:#A1AAA6;--track-off:#6F7874;--knob:#111514;--water-a:#2C4A6E;--water-b:#1E3A5E;--water-c:#0C1E36;--bed:#232A27;--bed-hatch:rgba(228,233,230,.16);color-scheme:dark}
+.sw.night .light-bar{opacity:.7}
+.sw *{box-sizing:border-box}
+.mono{font-family:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;font-variant-numeric:tabular-nums}
+:where(.sw) button{font:inherit;color:inherit}
+.sw :focus-visible{outline:2px solid var(--mag);outline-offset:2px;border-radius:8px}
+/* side rail */
+.side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;padding:22px 14px 18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px}
+.brand-mark{width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(180deg,#2A3D38,#0E1715);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(234,245,241,.25)}
+.brand-name{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.brand-sub{font-size:12px;color:var(--ink2);line-height:1.3}
+.nav-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding:0 10px;margin:0 0 6px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:11px;height:40px;padding:0 10px;border:0;background:transparent;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;text-align:left;transition:background .18s var(--ease),transform .12s var(--ease)}
+.nav-item:hover{background:var(--wash)}
+.nav-item:active{transform:translateY(1px)}
+.nav-item[aria-current="page"]{background:var(--sheet);box-shadow:0 1px 0 var(--hi) inset,0 1px 2px rgba(30,36,34,.08),0 0 0 1px var(--line)}
+.nav-item .count{margin-left:auto;font-size:11.5px;color:var(--ink2)}
+.nav-item svg{flex:none;color:var(--ink2)}
+.nav-item[aria-current="page"] svg{color:var(--ink)}
+.watch{margin-top:auto;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px}
+.watch-row{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:8px;height:28px;font-size:13px;color:var(--ink2);border-radius:7px;padding:0 6px;transition:background .25s var(--ease),color .25s var(--ease)}
+.watch-row.on{color:var(--ink);background:var(--seaw)}
+.watch-dot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor}
+.watch-row.on .watch-dot{background:var(--sea);border-color:var(--sea)}
+.me{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--sheet);display:grid;place-items:center;font-size:12px;font-weight:600}
+/* main */
+.main{min-width:0;display:flex;flex-direction:column;padding:22px 28px 28px;gap:18px}
+.top{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px}
+.title{margin:0;font-size:38px;line-height:1.05;font-weight:600;letter-spacing:-.025em}
+.subtitle{margin:6px 0 0;font-size:14px;color:var(--ink2);text-wrap:pretty}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--sheet);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;cursor:pointer;transition:background .16s var(--ease),transform .12s var(--ease),box-shadow .16s var(--ease),border-color .16s}
+.btn:hover{background:var(--hover-face);border-color:var(--line3)}
+.btn[disabled]{cursor:default}.btn[disabled]:active{transform:none}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(180deg,var(--pri-a),var(--pri-b));border-color:var(--pri-edge);color:var(--on-pri);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px -8px rgba(17,22,26,.55)}
+.btn-primary:hover{background:linear-gradient(180deg,var(--pri-a-h),var(--pri-b-h));border-color:var(--pri-edge)}
+.btn-primary[disabled]{cursor:default;opacity:1;background:var(--dis-bg);border-color:var(--dis-bg);color:var(--dis-ink);box-shadow:none}
+.btn-primary.sent{background:var(--seaw);border-color:var(--sea-edge);color:var(--sea);box-shadow:none}
+.bridge-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;line-height:1.35;color:var(--ink2);text-align:right}
+.bridge-meta .partial{color:var(--warn);font-weight:500}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid color-mix(in srgb,var(--on-pri) 35%,transparent);border-top-color:var(--on-pri);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.switch{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 12px 0 10px;border-radius:12px;border:1px solid transparent;background:transparent;cursor:pointer;font-size:13px;color:var(--ink2)}
+.switch:hover{background:var(--wash)}
+.track{width:30px;height:18px;border-radius:9px;background:var(--track-off);position:relative;transition:background .2s var(--ease)}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--knob);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s var(--ease)}
+.switch[aria-checked="true"] .track{background:var(--ink)}
+.switch[aria-checked="true"] .track::after{transform:translateX(12px)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sheet{background:linear-gradient(180deg,var(--sheet-a),var(--sheet-b));border:1px solid var(--sheet-edge);border-radius:18px;box-shadow:inset 0 1px 0 var(--hi),0 1px 2px rgba(30,36,34,.05),0 14px 30px -22px rgba(30,36,34,.35)}
+.sheet-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 22px 0}
+.sheet-title{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.meta{font-size:12.5px;color:var(--ink2)}
+.legend{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw-swatch{width:14px;height:9px;border-radius:2px;display:inline-block}
+/* timeline */
+.tl{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:10px;padding:14px 22px 16px}
+.tl-labels{display:grid;grid-template-rows:22px 196px 22px repeat(3,38px);row-gap:0;font-size:11.5px;color:var(--ink2)}
+.tl-labels>div{display:flex;align-items:center}
+.lane-name{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.track-area{position:relative;display:grid;grid-template-rows:22px 196px 22px repeat(3,38px);min-width:0;touch-action:none}
+.light-bar{position:relative;height:8px;margin-top:7px;border-radius:4px;background:linear-gradient(90deg,var(--night-bar) 0%,var(--night-bar) 72.6%,#B9A37E 74.8%,#E9D9B4 77.6%,#F3E9CF 100%);opacity:.9}
+.light-tag{position:absolute;top:-1px;transform:translateX(-50%);font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.chart{position:relative;overflow:hidden;border-radius:10px;cursor:ew-resize;background:linear-gradient(180deg,rgba(31,78,140,.025),rgba(31,78,140,0))}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wipe{clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease)}
+.wipe.hidden{clip-path:inset(0 100% 0 0)}
+.band{position:absolute;top:0;bottom:0;transition:background .25s var(--ease),box-shadow .25s var(--ease)}
+.band.slack{background:var(--slack-bg)}
+.band.front{background-color:var(--hatch-bg);background-image:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 7px)}
+.band.fit{background:var(--fit-bg);box-shadow:inset 0 0 0 1.5px var(--fit-edge)}
+.band.block{background-color:var(--block-bg);background-image:repeating-linear-gradient(135deg,var(--block-hatch) 0 1px,transparent 1px 6px)}
+.band.hot.fit{background:var(--fit-bg-hot);box-shadow:inset 0 0 0 2px var(--sea)}
+.band.hot.block{box-shadow:inset 0 0 0 2px var(--block-edge)}
+.band-tag{position:absolute;top:8px;left:8px;z-index:2;font-size:11px;font-weight:500;white-space:nowrap;color:var(--ink2)}
+.band.slack .band-tag{color:var(--marine-ink)}
+.drop-tag{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);padding:5px 9px;border-radius:7px;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px -6px rgba(0,0,0,.35);animation:rise .2s var(--ease)}
+.drop-tag.fit{background:var(--sea);color:var(--on-sea)}
+.drop-tag.block{background:var(--err);color:var(--on-err)}
+@keyframes rise{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.grid-line{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.now-line{position:absolute;top:22px;bottom:0;width:1.5px;background:var(--ink);z-index:3;pointer-events:none}
+.now-tag{position:absolute;bottom:-17px;transform:translateX(-50%);font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.now-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--ink);border:2px solid var(--sheet);transform:translate(-50%,-50%);z-index:4;box-shadow:0 0 0 4px rgba(30,36,34,.10)}
+.cursor{position:absolute;top:22px;bottom:0;width:0;z-index:6;transition:left .5s var(--ease)}
+.cursor.live{transition:none}
+.cursor-rule{position:absolute;top:0;bottom:0;left:-.75px;width:1.5px;background:var(--marine-line);opacity:.85}
+.cursor-handle{position:absolute;top:-21px;left:0;transform:translateX(-50%);height:24px;padding:0 9px;border-radius:7px;border:0;background:var(--marine);color:#fff;font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;cursor:ew-resize;box-shadow:0 4px 10px -4px rgba(31,78,140,.7);white-space:nowrap}
+.cursor-handle:focus-visible{outline:2px solid var(--marine);outline-offset:3px}
+.cursor-bead{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--sheet);border:3px solid var(--marine-line);transform:translate(-50%,-50%);transition:top .5s var(--ease)}
+.cursor.live .cursor-bead{transition:none}
+.ticks{position:relative}
+.tick{position:absolute;top:5px;transform:translateX(-50%);font-size:11px;color:var(--ink2);white-space:nowrap}
+.tick.day{font-weight:600;color:var(--ink)}
+.lane{position:relative;border-top:1px dashed var(--line)}
+.chip{position:absolute;top:5px;height:28px;border-radius:7px;display:flex;align-items:center;gap:5px;padding:0 6px;font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;min-width:8px;transition:left .35s var(--ease),width .35s var(--ease)}
+.chip .lbl{overflow:hidden;text-overflow:ellipsis}
+.chip.done{background:var(--wash2);color:var(--ink2)}
+.chip.now{background:var(--ink);color:var(--on-ink)}
+.chip.now .pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(127,227,184,.6)}50%{box-shadow:0 0 0 4px rgba(127,227,184,0)}}
+.chip.planned{background:var(--magw);color:var(--magd);box-shadow:inset 0 0 0 1px var(--mag-edge)}
+/* a chip too narrow for its label carries it outside, in the free water after it */
+.chip-out{position:absolute;top:5px;height:28px;display:flex;align-items:center;font-size:11.5px;font-weight:500;color:var(--ink2);white-space:nowrap;pointer-events:none}
+.chip-out.now{color:var(--ink);font-weight:600}
+.chip-out.planned{color:var(--magd)}
+.chip.fresh{animation:land .7s var(--ease)}
+@keyframes land{0%{box-shadow:inset 0 0 0 1px rgba(166,58,114,.35),0 0 0 0 rgba(166,58,114,.45)}40%{box-shadow:inset 0 0 0 1px rgba(166,58,114,.6),0 0 0 6px rgba(166,58,114,.12)}100%{box-shadow:inset 0 0 0 1px rgba(166,58,114,.35),0 0 0 0 rgba(166,58,114,0)}}
+.slot{position:absolute;top:5px;height:28px;border-radius:7px;border:1.5px dashed var(--mag);background:rgba(166,58,114,.06);transition:left .18s var(--ease),width .18s var(--ease)}
+/* lower row */
+.lower{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px}
+.line-body{padding:12px 22px 18px}
+.section{position:relative;height:118px;margin-top:40px}
+.section svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;top:-22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
+.st-btn{border:0;background:transparent;padding:2px 5px;border-radius:6px;font-family:"IBM Plex Mono",monospace;font-size:11px;cursor:pointer;color:var(--ink2);white-space:nowrap}
+.st-btn:hover{background:var(--wash2)}
+.st-btn.planned{color:var(--magd);font-weight:600}
+.st-btn.done{color:var(--ink)}
+.st-btn.sel{background:var(--magw);color:var(--magd)}
+.st-rule{width:0;height:96px;border-left:1px dotted var(--rule-dot)}
+.st.row1{top:-40px}.st.row1 .st-rule{height:114px}
+.st.planned .st-rule{border-left-color:rgba(166,58,114,.6)}
+.ship{position:absolute;top:-5px;transform:translateX(-50%);transition:left .5s var(--ease);z-index:2}
+.ship.live{transition:none}
+.ship-flag{position:absolute;top:-36px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:6px;background:var(--ink);color:var(--on-ink);font-size:10.5px;font-weight:600;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2);margin-top:6px}
+.glass{position:relative;border-radius:22px;padding:18px 20px 16px;background:linear-gradient(180deg,#245899 0%,#1F4E8C 55%,#133461 100%);border:1px solid #0F2C52;color:var(--glassink);box-shadow:inset 0 1px 0 rgba(238,244,251,.28),0 18px 36px -24px rgba(19,52,97,.75);overflow:hidden}
+.sw.night .glass{box-shadow:inset 0 1px 0 rgba(238,244,251,.22),0 18px 36px -24px rgba(0,0,0,.8)}
+.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 38%);pointer-events:none}
+.g-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--glassmute)}
+.g-time{font-family:"IBM Plex Mono",monospace;font-size:40px;font-weight:400;line-height:1;letter-spacing:-.02em;color:#F5F9FE}
+.g-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:14px}
+.g-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--glassmute)}
+.g-v{font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:600;margin-top:3px;color:#F5F9FE;white-space:nowrap}
+.g-v small{font-size:11px;font-weight:400;color:var(--glassmute);margin-left:3px}
+.g-state{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:7px;font-size:11.5px;font-weight:600}
+.g-state.open{background:rgba(8,24,47,.5);color:#8FF0C6;box-shadow:inset 0 0 0 1px rgba(127,227,184,.45)}
+.g-state.closed{background:rgba(8,24,47,.5);color:#FFC4BB;box-shadow:inset 0 0 0 1px rgba(240,140,130,.5)}
+.jumps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(234,245,241,.12)}
+.jump{height:32px;padding:0 10px;border-radius:8px;border:1px solid rgba(234,245,241,.16);background:rgba(234,245,241,.04);color:var(--glassink);font-size:12px;cursor:pointer;transition:background .15s,border-color .15s}
+.jump:hover{background:rgba(234,245,241,.10);border-color:rgba(234,245,241,.3)}
+.jump:focus-visible{outline:2px solid var(--mint)}
+/* right column */
+.panel{position:relative;min-height:640px}
+.queue{transition:transform .42s var(--ease),opacity .3s var(--ease),filter .3s}
+.queue.dim{transform:translateX(-14px) scale(.985);opacity:.35;filter:saturate(.6);pointer-events:none}
+.q-head{display:flex;align-items:baseline;gap:8px;padding:18px 18px 4px}
+.q-list{display:flex;flex-direction:column;gap:10px;padding:10px 14px 16px}
+.card{position:relative;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px 12px;cursor:grab;display:flex;flex-direction:column;gap:7px;touch-action:none;user-select:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s,opacity .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(30,36,34,.45);border-color:var(--mag-edge)}
+.card:active{cursor:grabbing}
+.card.lifted{opacity:.28;transform:none;box-shadow:none;border-style:dashed;border-color:var(--mag)}
+.card.selected{border-color:var(--mag);box-shadow:0 0 0 3px rgba(166,58,114,.14)}
+.card-top{display:flex;align-items:center;gap:8px}
+.card-title{font-size:14.5px;font-weight:600}
+.card-st{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--magd);font-weight:600}
+.card-dur{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink2)}
+.dur-bar{height:5px;border-radius:3px;background:var(--wash2);overflow:hidden}
+.dur-bar i{display:block;height:100%;border-radius:3px;background:var(--mag)}
+.needs{display:flex;gap:6px;flex-wrap:wrap}
+.need{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border-radius:6px;background:var(--wash);font-size:11.5px;color:var(--ink2)}
+.fit-line{font-size:12px;color:var(--sea);font-weight:500;display:flex;align-items:center;gap:6px}
+.fit-line.none{color:var(--err)}
+.grip{position:absolute;top:13px;right:10px;color:var(--ink2)}
+.q-foot{margin:0 14px 16px;padding:12px 14px;border-radius:12px;background:var(--wash);font-size:12.5px;color:var(--ink2);text-wrap:pretty}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 24px 30px}
+.empty h3{margin:4px 0 0;font-size:17px}
+.empty p{margin:0;font-size:13px;color:var(--ink2);text-wrap:pretty;max-width:250px}
+/* inspector */
+.insp{position:absolute;inset:0 0 auto 0;z-index:8;transform:translateX(calc(100% + 40px));opacity:0;transition:transform .46s var(--ease),opacity .3s var(--ease);pointer-events:none}
+.insp.open{transform:none;opacity:1;pointer-events:auto}
+.insp-in{display:flex;flex-direction:column;gap:14px;padding:18px}
+.insp-x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.insp-x:hover{background:var(--wash2)}
+.req{display:flex;flex-direction:column;gap:6px}
+.req-row{display:flex;align-items:center;gap:8px;font-size:13px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;min-height:46px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--line3)}
+.opt.on{border-color:var(--sea);background:var(--seaw);box-shadow:0 0 0 3px rgba(37,91,86,.10)}
+.opt.no{cursor:not-allowed;background:transparent}
+.opt input{margin:0;accent-color:var(--sea);width:16px;height:16px}
+.opt-name{font-size:13px;font-weight:600}
+.opt-why{font-size:12px;color:var(--ink2)}
+.opt.no .opt-why{color:var(--err)}
+.opt-when{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink2);text-align:right}
+.warn{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:var(--warnw);color:var(--warn);font-size:12.5px}
+details.more{border-top:1px solid var(--line);padding-top:10px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary svg{transform:rotate(90deg)}
+details.more summary svg{transition:transform .2s var(--ease)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12.5px;margin-top:6px}
+.kv dt{color:var(--ink2)}
+.kv dd{margin:0}
+/* ghost + toast */
+.ghost{position:fixed;z-index:60;pointer-events:none;border-radius:14px;background:var(--card);border:1px solid rgba(166,58,114,.55);box-shadow:0 24px 44px -18px rgba(30,36,34,.55),0 2px 6px rgba(30,36,34,.12);padding:12px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;transform:rotate(-1.2deg)}
+.ghost.land,.ghost.back{transition:left .42s var(--ease),top .42s var(--ease),width .42s var(--ease),height .42s var(--ease),border-radius .42s var(--ease),transform .42s var(--ease),padding .42s var(--ease),background .3s}
+.ghost.land{transform:none;border-radius:7px;background:var(--magw);padding:4px 8px;box-shadow:0 6px 14px -8px rgba(166,58,114,.6)}
+.ghost.back{transform:none}
+.ghost-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.ghost-status.fit{color:var(--sea)}
+.ghost-status.block{color:var(--err)}
+.ghost-status.idle{color:var(--ink2);font-weight:500}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:12px;background:var(--ink);color:var(--on-ink);font-size:13.5px;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);animation:toastin .35s var(--ease);max-width:calc(100vw - 48px)}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.toast-btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--on-ink) 25%,transparent);background:transparent;color:var(--on-ink);cursor:pointer;font-weight:600}
+.toast-btn:hover{background:color-mix(in srgb,var(--on-ink) 10%,transparent)}
+.sent-banner{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--seaw);color:var(--sea);font-size:13px;font-weight:500;animation:rise2 .4s var(--ease)}
+@keyframes rise2{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.skel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--ink2)}
+.skel-bar{width:62%;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--wash),var(--line2),var(--wash));background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* reduced motion */
+.sw.rm *,.sw.rm *::before,.sw.rm *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){.sw *,.sw *::before,.sw *::after{transition:none!important;animation:none!important}}
+/* adaptive */
+@media (max-width:1320px){.sw{grid-template-columns:76px minmax(0,1fr)}.side{padding:22px 10px 18px;align-items:center}.brand-text,.nav-item .txt,.nav-item .count,.nav-label,.watch,.me-text{display:none}.nav-item{width:48px;justify-content:center;padding:0}.brand{padding:0}}
+@media (max-width:1120px){.work{grid-template-columns:minmax(0,1fr)}.panel{min-height:0}.insp{position:fixed;inset:auto 16px 16px auto;width:min(380px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}}
+@media (max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}.title{font-size:30px}}
+@media (max-width:640px){.sw{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:16px}.tl{grid-template-columns:minmax(0,1fr);padding:12px}.tl-labels{display:none}}
+</style>
+</helmet>
+<div class="sw {{rootClass}}">
+  <aside class="side" aria-label="Workspace">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="rgba(234,245,241,.35)" stroke-width="1.2"></circle><path d="M12 3.5v2.6" stroke="#EAF5F1" stroke-width="1.6" stroke-linecap="round"></path><path d="M15.6 8.4 12 12l-1.3-4.7z" fill="#F08CBC"></path><path d="M8.4 15.6 12 12l1.3 4.7z" fill="rgba(234,245,241,.45)"></path></svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Seaward</div>
+        <div class="brand-sub">RV Laurentide · Leg 2</div>
+      </div>
+    </div>
+    <nav aria-label="Sections">
+      <p class="nav-label">Workspace</p>
+      <div class="nav">
+        <sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+          <button class="nav-item" aria-current="{{n.current}}" onClick="{{n.go}}" aria-label="{{n.label}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg>
+            <span class="txt">{{n.label}}</span>
+            <span class="count mono">{{n.count}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </nav>
+    <div class="watch" aria-label="Watches at the cursor time">
+      <p class="nav-label" style="padding: 0 6px; margin: 0 0 4px">On watch · {{cursorClock}}</p>
+      <sc-for list="{{watches}}" as="w" hint-placeholder-count="3">
+        <div class="watch-row {{w.cls}}"><span class="watch-dot"></span><span>{{w.name}}</span><span class="mono" style="font-size: 11.5px">{{w.hours}}</span></div>
+      </sc-for>
+    </div>
+    <div class="me">
+      <div class="avatar" aria-hidden="true">MM</div>
+      <div class="me-text">
+        <div style="font-size: 13px; font-weight: 600">Matthew Mattei</div>
+        <div style="font-size: 12px; color: var(--ink2)">Chief scientist</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div style="min-width: 0">
+        <p class="eyebrow">Tue 8 Dec · Line SL-04 · simulated night, {{nowClock}}</p>
+        <h1 class="title">Plan the night around the water</h1>
+        <p class="subtitle">{{subtitle}}</p>
+      </div>
+      <div class="top-actions">
+        <button class="switch" role="switch" aria-checked="{{reduceStr}}" onClick="{{toggleReduce}}">
+          <span class="track" aria-hidden="true"></span>Reduce motion
+        </button>
+        <div class="bridge-meta" id="bridge-meta">
+          <span class="mono">{{bridgeLine}}</span>
+          <sc-if value="{{hasPartial}}" hint-placeholder-val="{{ false }}"><span class="partial">{{partialLine}}</span></sc-if>
+        </div>
+        <button class="btn btn-primary {{sendCls}}" disabled="{{sendDisabled}}" onClick="{{send}}" aria-describedby="bridge-meta">
+          <sc-if value="{{isSending}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span></sc-if>
+          <sc-if value="{{isClean}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+          <sc-if value="{{isDirty}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-7-6 16-3-7z"></path></svg></sc-if>
+          <span>{{sendLabel}}</span>
+        </button>
+      </div>
+    </header>
+
+    <sc-if value="{{isSent}}" hint-placeholder-val="{{ false }}">
+      <div class="sent-banner" role="status">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        <span>Plan v{{version}} is on the bridge display. The officer of the watch confirms each station by radio before the deck crew is called.</span>
+      </div>
+    </sc-if>
+
+    <div class="work">
+      <div class="col">
+        <section class="sheet" aria-labelledby="tide-title">
+          <div class="sheet-head">
+            <h2 class="sheet-title" id="tide-title">Tonight's water</h2>
+            <span class="meta mono">Rimouski gauge · {{gaugeState}}</span>
+            <div class="legend" aria-hidden="true">
+              <span><i class="sw-swatch" style="background: linear-gradient(180deg, var(--marine-line), transparent)"></i>Water level</span>
+              <span><i class="sw-swatch" style="background: var(--slack-bg); box-shadow: inset 0 0 0 1px var(--line2)"></i>Slack</span>
+              <span><i class="sw-swatch" style="background: repeating-linear-gradient(135deg, var(--rule-dot) 0 1px, transparent 1px 4px)"></i>Front</span>
+              <span><i class="sw-swatch" style="background: var(--magw); box-shadow: inset 0 0 0 1px var(--mag-edge)"></i>Planned</span>
+            </div>
+          </div>
+          <div class="tl">
+            <div class="tl-labels" aria-hidden="true">
+              <div class="mono" style="font-size: 10.5px">Light</div>
+              <div style="flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 33px 0 3px" class="mono">
+                <span>4 m</span><span>2 m</span><span>0 m</span>
+              </div>
+              <div></div>
+              <div class="lane-name">Bridge</div>
+              <div class="lane-name">Deck</div>
+              <div class="lane-name">Science</div>
+            </div>
+            <div class="track-area" ref="{{setTrack}}">
+              <div class="light-bar" aria-hidden="true">
+                <span class="light-tag mono" style="left: 74.8%; top: -14px">sunrise 07:28</span>
+              </div>
+              <div class="chart" onPointerDown="{{scrubDown}}" onPointerMove="{{scrubMove}}" onPointerUp="{{scrubUp}}" onPointerCancel="{{scrubUp}}">
+                <sc-for list="{{bands}}" as="b" hint-placeholder-count="9">
+                  <div class="band {{b.cls}}" style="left: {{b.left}}%; width: {{b.width}}%">
+                    <span class="band-tag">{{b.tag}}</span>
+                    <sc-if value="{{b.showDrop}}" hint-placeholder-val="{{ false }}">
+                      <span class="drop-tag {{b.dropCls}}">{{b.dropText}}</span>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                <sc-for list="{{gridLines}}" as="g" hint-placeholder-count="8">
+                  <div class="grid-line" style="left: {{g.left}}%"></div>
+                </sc-for>
+                <svg viewBox="0 0 1080 196" preserveAspectRatio="none" aria-hidden="true" class="wipe {{wipeCls}}">
+                  <defs>
+                    <linearGradient id="sw-marine" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" style="stop-color: var(--marine-line); stop-opacity: .34"></stop>
+                      <stop offset="1" style="stop-color: var(--marine-line); stop-opacity: .03"></stop>
+                    </linearGradient>
+                  </defs>
+                  <path d="{{tideArea}}" fill="url(#sw-marine)"></path>
+                  <path d="{{tideFuture}}" fill="none" style="stroke: var(--marine-line)" stroke-width="1.4" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>
+                  <path d="{{tidePast}}" fill="none" style="stroke: var(--ink)" stroke-width="2.2" vector-effect="non-scaling-stroke"></path>
+                </svg>
+                <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+                  <div class="skel" role="status"><div class="skel-bar"></div><span>Reading the Rimouski gauge…</span></div>
+                </sc-if>
+                <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+                  <div class="now-dot" style="left: {{nowPct}}%; top: {{nowTop}}%"></div>
+                </sc-if>
+              </div>
+              <div class="ticks" aria-hidden="true">
+                <sc-for list="{{ticks}}" as="t" hint-placeholder-count="10">
+                  <span class="tick mono {{t.cls}}" style="left: {{t.left}}%">{{t.label}}</span>
+                </sc-for>
+              </div>
+              <div class="lane">
+                <sc-for list="{{laneBridge}}" as="c" hint-placeholder-count="1">
+                  <div style="display: contents"><div class="chip {{c.cls}}" style="left: {{c.left}}%; width: {{c.width}}%" title="{{c.full}}" role="img" aria-label="{{c.full}}"><sc-if value="{{c.isNow}}" hint-placeholder-val="{{ false }}"><span class="pulse"></span></sc-if><span class="lbl">{{c.label}}</span></div><sc-if value="{{c.hasOut}}" hint-placeholder-val="{{ false }}"><span class="chip-out {{c.outCls}}" style="left: calc({{c.outLeft}}% + {{c.outDx}}px); transform: translateX({{c.outShift}})" aria-hidden="true">{{c.out}}</span></sc-if></div>
+                </sc-for>
+              </div>
+              <div class="lane" ref="{{setDeck}}">
+                <sc-if value="{{slot.show}}" hint-placeholder-val="{{ false }}">
+                  <div class="slot" style="left: {{slot.left}}%; width: {{slot.width}}%"></div>
+                </sc-if>
+                <sc-for list="{{laneDeck}}" as="c" hint-placeholder-count="2">
+                  <div style="display: contents"><div class="chip {{c.cls}}" style="left: {{c.left}}%; width: {{c.width}}%" title="{{c.full}}" role="img" aria-label="{{c.full}}"><sc-if value="{{c.isDone}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if><span class="lbl">{{c.label}}</span></div><sc-if value="{{c.hasOut}}" hint-placeholder-val="{{ false }}"><span class="chip-out {{c.outCls}}" style="left: calc({{c.outLeft}}% + {{c.outDx}}px); transform: translateX({{c.outShift}})" aria-hidden="true">{{c.out}}</span></sc-if></div>
+                </sc-for>
+              </div>
+              <div class="lane">
+                <sc-for list="{{laneScience}}" as="c" hint-placeholder-count="1">
+                  <div style="display: contents"><div class="chip {{c.cls}}" style="left: {{c.left}}%; width: {{c.width}}%" title="{{c.full}}" role="img" aria-label="{{c.full}}"><span class="lbl">{{c.label}}</span></div><sc-if value="{{c.hasOut}}" hint-placeholder-val="{{ false }}"><span class="chip-out {{c.outCls}}" style="left: calc({{c.outLeft}}% + {{c.outDx}}px); transform: translateX({{c.outShift}})" aria-hidden="true">{{c.out}}</span></sc-if></div>
+                </sc-for>
+              </div>
+              <div class="now-line" style="left: {{nowPct}}%"><span class="now-tag">NOW {{nowClock}}</span></div>
+              <div class="cursor {{cursorCls}}" style="left: {{cursorPct}}%">
+                <div class="cursor-rule"></div>
+                <div class="cursor-bead" style="top: {{cursorBeadTop}}px"></div>
+                <button class="cursor-handle" role="slider" aria-label="Time cursor" aria-valuemin="0" aria-valuemax="1080" aria-valuenow="{{cursor}}" aria-valuetext="{{cursorClock}}" onKeyDown="{{cursorKey}}" onPointerDown="{{scrubDown}}" onPointerMove="{{scrubMove}}" onPointerUp="{{scrubUp}}">{{cursorClock}}</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="lower">
+          <section class="sheet" aria-labelledby="line-title">
+            <div class="sheet-head">
+              <h2 class="sheet-title" id="line-title">Along SL-04</h2>
+              <span class="meta mono">{{shipText}}</span>
+            </div>
+            <div class="line-body">
+              <div class="section" ref="{{setSection}}">
+                <svg viewBox="0 0 600 118" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sw-water" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" style="stop-color: var(--water-a)"></stop>
+                      <stop offset=".45" style="stop-color: var(--water-b)"></stop>
+                      <stop offset="1" style="stop-color: var(--water-c)"></stop>
+                    </linearGradient>
+                    <pattern id="sw-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="5" style="stroke: var(--bed-hatch)" stroke-width="1"></line>
+                    </pattern>
+                  </defs>
+                  <rect x="0" y="0" width="600" height="118" fill="url(#sw-water)"></rect>
+                  <path d="{{bedPath}}" style="fill: var(--bed)"></path>
+                  <path d="{{bedPath}}" fill="url(#sw-hatch)"></path>
+                  <path d="{{bedLine}}" fill="none" style="stroke: var(--ink)" stroke-width="1.2" vector-effect="non-scaling-stroke"></path>
+                </svg>
+                <sc-for list="{{stations}}" as="s" hint-placeholder-count="8">
+                  <div class="st {{s.cls}}" style="left: {{s.left}}%">
+                    <button class="st-btn {{s.btnCls}}" onClick="{{s.pick}}" aria-label="{{s.aria}}">{{s.name}}</button>
+                    <div class="st-rule"></div>
+                  </div>
+                </sc-for>
+                <div class="ship {{shipCls}}" style="left: {{shipPct}}%" aria-hidden="true">
+                  <svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 1h12L7 11z" style="fill: var(--ink)"></path></svg>
+                </div>
+              </div>
+              <div class="axis mono" aria-hidden="true"><span>0 nm</span><span>20</span><span>40</span><span>60 nm</span></div>
+            </div>
+          </section>
+
+          <section class="glass" aria-label="Conditions at the time cursor" aria-live="polite">
+            <div style="display: flex; align-items: center; gap: 10px">
+              <span class="g-eyebrow">Conditions at</span>
+              <span class="g-state {{deckCls}}" style="margin-left: auto">Deck {{deckText}}</span>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 8px">
+              <span class="g-time">{{cursorClock}}</span>
+              <span class="g-eyebrow">{{cursorDay}}</span>
+            </div>
+            <div class="g-grid">
+              <div><div class="g-k">Tide</div><div class="g-v">{{tideText}}<small>{{tideTrend}}</small></div></div>
+              <div><div class="g-k">Current</div><div class="g-v">{{currentText}}<small>kn {{currentDir}}</small></div></div>
+              <div><div class="g-k">Wind</div><div class="g-v">{{windText}}<small>kn</small></div></div>
+              <div><div class="g-k">Light</div><div class="g-v">{{lightText}}</div></div>
+            </div>
+            <div class="jumps" role="group" aria-label="Jump the cursor">
+              <sc-for list="{{jumps}}" as="j" hint-placeholder-count="4">
+                <button class="jump" onClick="{{j.go}}">{{j.label}}</button>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="panel">
+        <section class="sheet queue {{queueCls}}" aria-labelledby="queue-title">
+          <div class="q-head">
+            <h2 class="sheet-title" id="queue-title">Stations to place</h2>
+            <span class="meta mono">{{queueCount}}</span>
+          </div>
+          <sc-if value="{{hasQueue}}" hint-placeholder-val="{{ true }}">
+            <p class="meta" style="margin: 0; padding: 0 18px">Drag a station onto the water, or open it to pick a window.</p>
+            <div class="q-list">
+              <sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+                <button class="card {{q.cls}}" ref="{{q.ref}}" onPointerDown="{{q.down}}" onPointerMove="{{q.move}}" onPointerUp="{{q.up}}" onPointerCancel="{{q.cancel}}" onClick="{{q.open}}" aria-label="{{q.aria}}">
+                  <span class="grip" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span>
+                  <span class="card-top"><span class="card-st">{{q.station}}</span><span class="card-title">{{q.title}}</span></span>
+                  <span class="dur-bar" aria-hidden="true"><i style="width: {{q.durPct}}%"></i></span>
+                  <span class="needs">
+                    <sc-for list="{{q.needs}}" as="n" hint-placeholder-count="2"><span class="need">{{n}}</span></sc-for>
+                    <span class="need mono" style="margin-left: auto">{{q.durText}}</span>
+                  </span>
+                  <span class="fit-line {{q.fitCls}}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{q.fitIcon}}"></path></svg>
+                    {{q.fitText}}
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+            <p class="q-foot">{{queueFoot}}</p>
+          </sc-if>
+          <sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}">
+            <div class="empty">
+              <svg width="120" height="84" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+                <path d="M6 62c9-6 18-6 27 0s18 6 27 0 18-6 27 0 18 6 27 0" style="stroke: var(--marine-line)" stroke-width="1.6" stroke-linecap="round"></path>
+                <path d="M6 74c9-6 18-6 27 0s18 6 27 0 18-6 27 0 18 6 27 0" style="stroke: var(--marine-line)" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"></path>
+                <path d="M52 58l4-30h8l4 30" style="stroke: var(--ink)" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M54 44h12" style="stroke: var(--ink)" stroke-width="1.6"></path>
+                <circle cx="60" cy="20" r="6" style="stroke: var(--mag)" stroke-width="1.6"></circle>
+                <path d="M60 8v4M48 20h4M68 20h4" style="stroke: var(--mag)" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+              <h3>Every station has a window</h3>
+              <p>Nothing is waiting. Send the plan so the bridge can call the deck crew on time.</p>
+            </div>
+          </sc-if>
+        </section>
+
+        <section class="sheet insp {{inspCls}}" aria-labelledby="insp-title" aria-hidden="{{inspHidden}}" onKeyDown="{{inspKey}}" ref="{{setInsp}}" tabindex="-1">
+          <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+            <div class="insp-in">
+              <div style="display: flex; align-items: flex-start; gap: 10px">
+                <div>
+                  <p class="eyebrow" style="margin: 0 0 4px">{{sel.station}} · {{sel.depth}} · {{sel.durText}}</p>
+                  <h2 class="sheet-title" id="insp-title" style="font-size: 21px">{{sel.title}}</h2>
+                </div>
+                <button class="insp-x" aria-label="Close" onClick="{{closeInsp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+              </div>
+              <div class="req">
+                <p class="nav-label" style="padding: 0; margin: 0">It needs</p>
+                <sc-for list="{{sel.reqs}}" as="r" hint-placeholder-count="2">
+                  <div class="req-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: var(--marine-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>{{r.text}}</div>
+                </sc-for>
+              </div>
+              <fieldset style="border: 0; margin: 0; padding: 0">
+                <legend class="nav-label" style="padding: 0; margin: 0 0 6px">Windows tonight</legend>
+                <div class="opts">
+                  <sc-for list="{{sel.opts}}" as="o" hint-placeholder-count="5">
+                    <label class="opt {{o.cls}}">
+                      <input type="radio" name="sw-window" checked="{{o.checked}}" disabled="{{o.disabled}}" onChange="{{o.pick}}">
+                      <span><span class="opt-name" style="display: block">{{o.name}}</span><span class="opt-why">{{o.why}}</span></span>
+                      <span class="opt-when">{{o.when}}</span>
+                    </label>
+                  </sc-for>
+                </div>
+              </fieldset>
+              <sc-if value="{{sel.hasWarn}}" hint-placeholder-val="{{ false }}">
+                <div class="warn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17h.01"></path></svg><span>{{sel.warn}}</span></div>
+              </sc-if>
+              <button class="btn btn-primary" style="width: 100%; justify-content: center" disabled="{{sel.placeDisabled}}" onClick="{{placeSel}}">{{sel.placeLabel}}</button>
+              <details class="more">
+                <summary><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>Gear, crew and notes</summary>
+                <dl class="kv">
+                  <dt>Gear</dt><dd>{{sel.gear}}</dd>
+                  <dt>Crew</dt><dd>{{sel.crew}}</dd>
+                  <dt>Notes</dt><dd>{{sel.note}}</dd>
+                </dl>
+              </details>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <sc-if value="{{drag.show}}" hint-placeholder-val="{{ false }}">
+    <div class="ghost {{drag.cls}}" style="left: {{drag.x}}px; top: {{drag.y}}px; width: {{drag.w}}px; height: {{drag.h}}px" aria-hidden="true">
+      <sc-if value="{{drag.full}}" hint-placeholder-val="{{ true }}">
+        <span class="card-top"><span class="card-st">{{drag.station}}</span><span class="card-title">{{drag.title}}</span></span>
+        <span class="ghost-status {{drag.statusCls}}">{{drag.status}}</span>
+      </sc-if>
+      <sc-if value="{{drag.chip}}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 12px; font-weight: 500; color: var(--magd); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{drag.chipLabel}}</span>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{toast.show}}" hint-placeholder-val="{{ false }}">
+    <div class="toast" role="status">
+      <span>{{toast.text}}</span>
+      <sc-if value="{{toast.undo}}" hint-placeholder-val="{{ false }}">
+        <button class="toast-btn" onClick="{{undo}}">Undo</button>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+var SPAN = 1080, NOW = 220, SUNRISE = 808, PERIOD = 745, THW = 130, MEAN = 2.3, AMP = 1.65;
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function clock(t) { var m = ((18 * 60 + Math.round(t)) % 1440 + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+function pct(t) { return Math.max(0, Math.min(100, t / SPAN * 100)); }
+function tideH(t) { return MEAN + AMP * Math.cos(2 * Math.PI * (t - THW) / PERIOD); }
+function tideRate(t) { return -Math.sin(2 * Math.PI * (t - THW) / PERIOD); }
+function yOf(h) { return 186 - h / 4.6 * 168; }
+
+var SEGS = [
+  { id: 's0', a: 0, b: 85, label: 'Ebb', kind: 'open', wind: 15, windDir: 'SW', slack: false },
+  { id: 's1', a: 85, b: 175, label: 'HW slack', kind: 'slack', wind: 14, windDir: 'SW', slack: true },
+  { id: 's2', a: 175, b: 455, label: 'Ebb run', kind: 'open', wind: 16, windDir: 'W', slack: false },
+  { id: 's3', a: 455, b: 550, label: 'LW slack', kind: 'slack', wind: 18, windDir: 'W', slack: true },
+  { id: 's4', a: 550, b: 570, label: 'Flood', kind: 'open', wind: 22, windDir: 'NW', slack: false },
+  { id: 's5', a: 570, b: 780, label: 'Front · NW 25–30 kn', kind: 'front', wind: 28, windDir: 'NW', slack: false },
+  { id: 's6', a: 780, b: 830, label: 'Flood, easing', kind: 'open', wind: 19, windDir: 'NW', slack: false },
+  { id: 's7', a: 830, b: 930, label: 'HW slack', kind: 'slack', wind: 15, windDir: 'NW', slack: true },
+  { id: 's8', a: 930, b: 1080, label: 'Ebb', kind: 'open', wind: 13, windDir: 'W', slack: false }
+];
+
+var JOBS = {
+  ctd12: { id: 'ctd12', title: 'CTD and rosette', short: 'P-12 CTD', tiny: 'CTD', station: 'P-12', at: 48.0, dur: 45, depth: '105 m', notBefore: 270, needs: { slack: true, wind: 25 },
+    gear: 'SBE 911plus, 12 × 10 L Niskin bottles', crew: 'Deck watch B (2), science watch on duty', note: 'Bottles at 100, 50, 25, 10 and 2 m. Hold 2 min at each depth.' },
+  net12: { id: 'net12', title: 'Plankton net', short: 'P-12 net', tiny: 'Net', station: 'P-12', at: 48.0, dur: 30, depth: '0–100 m', notBefore: 270, needs: { wind: 30 },
+    gear: 'Bongo net, 333 µm, flowmeter', crew: 'Deck watch (2), one scientist', note: 'Vertical haul at 0.5 m/s. Rinse the cod end into a labelled jar.' },
+  ctd13: { id: 'ctd13', title: 'CTD cast', short: 'P-13 CTD', tiny: 'CTD', station: 'P-13', at: 53.0, dur: 50, depth: '120 m', notBefore: 400, travelFrom: 'P-12', travel: 60, needs: { slack: true, wind: 25 },
+    gear: 'SBE 911plus, 6 bottles', crew: 'Deck watch (2), science watch on duty', note: 'One hour of steaming from P-12. Fire bottles at 120 and 5 m only.' },
+  m3: { id: 'm3', title: 'Recover mooring M-3', short: 'M-3 recovery', tiny: 'M-3', station: 'M-3', at: 57.8, dur: 120, depth: '138 m', notBefore: SUNRISE, travelFrom: 'P-13', travel: 20, needs: { slack: true, wind: 20, daylight: true, startOnly: true },
+    gear: 'Acoustic release deck unit, A-frame, grapnel', crew: 'All deck hands, bosun leads', note: 'Release must fire at slack. The ADCP has been logging since 12 November.' }
+};
+var ORDER = ['ctd12', 'net12', 'ctd13', 'm3'];
+
+var PLAN0 = [
+  { id: 'ctd11', title: 'CTD and rosette', short: 'P-11 CTD', tiny: 'CTD', station: 'P-11', lane: 'deck', start: 90, dur: 45, status: 'done' },
+  { id: 'net11', title: 'Plankton net', short: 'P-11 net', tiny: 'Net', station: 'P-11', lane: 'deck', start: 140, dur: 30, status: 'done' },
+  { id: 'tr12', title: 'Transit to P-12 · 4.9 nm', short: 'To P-12', tiny: '→ P-12', station: '', lane: 'bridge', start: 220, dur: 50, status: 'now' },
+  { id: 'qc', title: 'QC casts P-09 to P-11', short: 'QC P-09–11', tiny: 'QC', station: '', lane: 'science', start: 60, dur: 100, status: 'done' },
+  { id: 'run', title: 'Echosounder logging, SL-04', short: 'Echosounder log', tiny: 'Echo', station: '', lane: 'science', start: 270, dur: 180, status: 'planned' }
+];
+
+var STATIONS = [
+  { name: 'P-07', at: 18.2 }, { name: 'P-08', at: 24.6 }, { name: 'P-09', at: 31.0 }, { name: 'P-10', at: 37.4 },
+  { name: 'P-11', at: 43.1 }, { name: 'P-12', at: 48.0, job: 'ctd12' }, { name: 'P-13', at: 53.0, job: 'ctd13' }, { name: 'M-3', at: 57.8, job: 'm3' }
+];
+
+var WATCHES = [
+  { name: 'Bridge A', from: 120, to: 360, hours: '20–00' }, { name: 'Bridge B', from: 360, to: 600, hours: '00–04' }, { name: 'Bridge C', from: 600, to: 840, hours: '04–08' },
+  { name: 'Deck B', from: 360, to: 600, hours: '00–04' }, { name: 'Science 1', from: 0, to: 480, hours: '18–02' }, { name: 'Science 2', from: 480, to: 960, hours: '02–10' }
+];
+
+var ICONS = {
+  today: 'M4 6h16M4 12h10M4 18h7', plan: 'M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  windows: 'M3 12c3-6 6-6 9 0s6 6 9 0', lines: 'M5 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6.5 14.5l11-6',
+  casts: 'M4 19V5M4 19h16M8 15l4-5 3 3 5-6', crew: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6',
+  water: 'M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0', wind: 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2',
+  check: 'M5 12.5l4.5 4.5L19 7.5', cross: 'M6 6l12 12M18 6L6 18'
+};
+
+function buildTide() {
+  var past = '', fut = '', area = 'M0 196';
+  for (var t = 0; t <= SPAN; t += 6) {
+    var p = t + ' ' + yOf(tideH(t)).toFixed(1);
+    area += ' L' + p;
+    if (t <= NOW) past += (past ? ' L' : 'M') + p;
+    if (t >= NOW - 6) fut += (fut ? ' L' : 'M') + p;
+  }
+  area += ' L1080 196 Z';
+  return { past: past, fut: fut, area: area };
+}
+
+function depthAt(d) {
+  var pts = [[0, 22], [8, 46], [16, 78], [22, 96], [28, 128], [33, 152], [38, 160], [43, 140], [48, 105], [53, 120], [57.8, 138], [60, 118]];
+  for (var i = 1; i < pts.length; i++) {
+    if (d <= pts[i][0]) { var a = pts[i - 1], b = pts[i], k = (d - a[0]) / (b[0] - a[0]); var s = k * k * (3 - 2 * k); return a[1] + (b[1] - a[1]) * s; }
+  }
+  return pts[pts.length - 1][1];
+}
+
+function buildBed() {
+  var line = '', fill = '';
+  for (var x = 0; x <= 600; x += 6) {
+    var y = 8 + depthAt(x / 10) / 170 * 106;
+    line += (line ? ' L' : 'M') + x + ' ' + y.toFixed(1);
+  }
+  fill = line + ' L600 118 L0 118 Z';
+  return { line: line, fill: fill };
+}
+
+function segAt(t) { for (var i = 0; i < SEGS.length; i++) { if (t >= SEGS[i].a && t < SEGS[i].b) return SEGS[i]; } return SEGS[SEGS.length - 1]; }
+
+function evalFit(job, seg, plan) {
+  var n = job.needs;
+  if (seg.b <= NOW + 10) return { fit: false, reason: 'Already behind us' };
+  if (n.slack && !seg.slack) return { fit: false, reason: 'Needs slack water, current under 1 kn' };
+  if (seg.wind >= n.wind) return { fit: false, reason: seg.kind === 'front' ? 'NW front, 25–30 kn on deck' : 'Wind ' + seg.wind + ' kn, limit ' + n.wind };
+  if (n.daylight && seg.b <= SUNRISE) return { fit: false, reason: 'Needs daylight, sunrise 07:28' };
+  var after = job.notBefore || 0, travelNote = '';
+  if (job.travelFrom) {
+    var prior = plan.filter(function (p) { return p.station === job.travelFrom && p.lane === 'deck'; });
+    if (prior.length) { after = Math.max(after, Math.max.apply(null, prior.map(function (p) { return p.start + p.dur; })) + job.travel); travelNote = 'Steaming from ' + job.travelFrom + ' takes ' + job.travel + ' min'; }
+  }
+  if (after >= seg.b - (n.startOnly ? 10 : job.dur)) return { fit: false, reason: travelNote || (n.daylight ? 'Needs daylight, sunrise 07:28' : 'The ship isn’t on station yet') };
+  var start = Math.max(seg.a, NOW + 10, after);
+  start = Math.ceil(start / 5) * 5;
+  var busy = plan.filter(function (p) { return p.lane === 'deck' && p.status !== 'done' && p.id !== job.id; });
+  for (var pass = 0; pass < 6; pass++) {
+    var moved = false;
+    busy.forEach(function (p) { if (start < p.start + p.dur && start + job.dur > p.start) { start = Math.ceil((p.start + p.dur) / 5) * 5; moved = true; } });
+    if (!moved) break;
+  }
+  var ok = n.startOnly ? start <= seg.b - 10 : start + job.dur <= seg.b;
+  if (!ok) return { fit: false, reason: 'No room left in this window' };
+  var warn = '';
+  if (start < 480 && start + job.dur > 480) warn = 'The science watch changes at 02:00, in the middle of this cast. Science 2 should be on deck by 01:50.';
+  return { fit: true, start: start, end: start + job.dur, warn: warn };
+}
+
+function themeParam() {
+  try { var t = new URLSearchParams(location.search).get('theme'); return t === 'night' || t === 'dark' ? 'night' : t === 'day' || t === 'light' ? 'day' : null; } catch (e) { return null; }
+}
+function initialNight() {
+  var p = themeParam();
+  if (p) return p === 'night';
+  return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+}
+// Approximate advance of IBM Plex Sans 500 at 11.5px; labels are short, so an estimate is enough.
+function textW(t) { return t.length * 6.4; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { loading: true, cursor: NOW, live: false, plan: PLAN0.slice(), queue: ORDER.slice(), sel: null, choice: null,
+      drag: null, send: 'idle', version: 4, sentAt: '20:55', toast: null, reduce: false, dirty: false, picked: null, history: [],
+      night: initialNight(), trackW: 676, sectionW: 560 };
+    this.tide = buildTide();
+    this.bed = buildBed();
+    this.cardEls = {};
+    this.press = null;
+    this.setTrack = (el) => { this.trackEl = el; this.observe(el, 'trackW'); };
+    this.setSection = (el) => { this.observe(el, 'sectionW'); };
+    this.setDeck = (el) => { this.deckEl = el; };
+    this.setInsp = (el) => { this.inspEl = el; };
+  }
+
+  componentDidMount() {
+    this.loadTimer = setTimeout(() => this.setState({ loading: false }), 900);
+    // Night follows the OS unless ?theme=night|day pins it (review captures).
+    if (!themeParam() && typeof matchMedia === 'function') {
+      this.mq = matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = (e) => this.setState({ night: e.matches });
+      if (this.mq.addEventListener) this.mq.addEventListener('change', this.onMq);
+    }
+  }
+
+  // Chip and station labels are laid out in pixels, so the lanes track their own width.
+  observe(el, key) {
+    if (!this.ros) this.ros = {};
+    if (this.ros[key]) { this.ros[key].disconnect(); this.ros[key] = null; }
+    if (!el || typeof ResizeObserver !== 'function') return;
+    var ro = new ResizeObserver((entries) => {
+      var w = Math.round(entries[0].contentRect.width);
+      if (w && w !== this.state[key]) this.setState({ [key]: w });
+    });
+    ro.observe(el);
+    this.ros[key] = ro;
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.loadTimer); clearTimeout(this.toastTimer); clearTimeout(this.sendTimer); clearTimeout(this.landTimer);
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.onMq);
+    if (this.ros) Object.keys(this.ros).forEach((k) => { if (this.ros[k]) this.ros[k].disconnect(); });
+  }
+
+  componentDidUpdate(prev, prevState) {
+    if (this.state.sel && this.state.sel !== prevState.sel && this.inspEl) {
+      var el = this.inspEl;
+      setTimeout(() => { try { el.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
+  }
+
+  reduced() {
+    return this.state.reduce || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  showToast(text, undo) {
+    clearTimeout(this.toastTimer);
+    this.setState({ toast: { text: text, undo: !!undo } });
+    this.toastTimer = setTimeout(() => this.setState({ toast: null }), 6000);
+  }
+
+  place(id, start) {
+    var job = JOBS[id];
+    var seg = segAt(start);
+    var plan = this.state.plan.concat([{ id: id, title: job.title, short: job.short, tiny: job.tiny, station: job.station, lane: 'deck', start: start, dur: job.dur, status: 'planned', fresh: true }]);
+    this.setState({ plan: plan, queue: this.state.queue.filter((q) => q !== id), sel: null, choice: null, dirty: true, send: 'idle',
+      picked: id, history: this.state.history.concat([id]), cursor: start, live: false });
+    this.showToast(job.station + ' ' + job.title.toLowerCase() + ' placed in ' + seg.label.split(' · ')[0] + ', ' + clock(start) + '–' + clock(start + job.dur), true);
+  }
+
+  undo() {
+    var last = this.state.history[this.state.history.length - 1];
+    if (!last) return;
+    this.setState({ plan: this.state.plan.filter((p) => p.id !== last), queue: ORDER.filter((id) => id === last || this.state.queue.indexOf(id) >= 0),
+      history: this.state.history.slice(0, -1), dirty: this.state.history.length > 1, toast: null, picked: null });
+    this.showToast(JOBS[last].station + ' is back in the queue', false);
+  }
+
+  hitTest(id, x, y) {
+    if (!this.trackEl) return null;
+    var r = this.trackEl.getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top - 24 || y > r.bottom + 24) return null;
+    var t = (x - r.left) / r.width * SPAN;
+    var seg = segAt(t);
+    var ev = evalFit(JOBS[id], seg, this.state.plan);
+    return { segId: seg.id, label: seg.label, fit: ev.fit, start: ev.start, reason: ev.reason, warn: ev.warn };
+  }
+
+  down(id, e) {
+    if (e.button !== 0 || this.state.drag) return;
+    var el = e.currentTarget;
+    var r = el.getBoundingClientRect();
+    this.press = { id: id, px: e.clientX, py: e.clientY, rect: { x: r.left, y: r.top, w: r.width, h: Math.min(r.height, 76) }, moved: false };
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+
+  move(e) {
+    var p = this.press;
+    if (!p) return;
+    var dx = e.clientX - p.px, dy = e.clientY - p.py;
+    if (!p.moved) { if (Math.abs(dx) + Math.abs(dy) < 6) return; p.moved = true; }
+    var hover = this.hitTest(p.id, e.clientX, e.clientY);
+    var next = { drag: { id: p.id, x: p.rect.x + dx, y: p.rect.y + dy, w: p.rect.w, h: p.rect.h, hover: hover, phase: 'drag' } };
+    if (hover) {
+      var r = this.trackEl.getBoundingClientRect();
+      next.cursor = hover.fit ? hover.start : Math.max(0, Math.min(SPAN, Math.round((e.clientX - r.left) / r.width * SPAN / 5) * 5));
+      next.live = true;
+    }
+    this.setState(next);
+  }
+
+  up(e) {
+    var p = this.press;
+    this.press = null;
+    if (!p || !p.moved) return;
+    this.justDragged = true;
+    setTimeout(() => { this.justDragged = false; }, 60);
+    var hover = this.hitTest(p.id, e.clientX, e.clientY);
+    var drag = this.state.drag || { id: p.id, x: p.rect.x, y: p.rect.y, w: p.rect.w, h: p.rect.h };
+    if (hover && hover.fit && this.trackEl && this.deckEl) {
+      var r = this.trackEl.getBoundingClientRect(), lr = this.deckEl.getBoundingClientRect();
+      var target = { x: r.left + r.width * hover.start / SPAN, y: lr.top + 5, w: Math.max(r.width * JOBS[p.id].dur / SPAN, 24), h: 28 };
+      if (this.reduced()) { this.setState({ drag: null }); this.place(p.id, hover.start); return; }
+      this.setState({ drag: { id: p.id, x: target.x, y: target.y, w: target.w, h: target.h, hover: hover, phase: 'land' } });
+      this.landTimer = setTimeout(() => { this.setState({ drag: null }); this.place(p.id, hover.start); }, 440);
+    } else {
+      if (hover && !hover.fit) this.showToast(JOBS[p.id].station + ' can’t go there: ' + hover.reason.toLowerCase(), false);
+      if (this.reduced()) { this.setState({ drag: null, live: false }); return; }
+      this.setState({ drag: { id: p.id, x: p.rect.x, y: p.rect.y, w: p.rect.w, h: p.rect.h, hover: null, phase: 'back' }, live: false });
+      this.landTimer = setTimeout(() => this.setState({ drag: null }), 440);
+    }
+  }
+
+  cancel() { this.press = null; this.setState({ drag: null, live: false }); }
+
+  open(id) {
+    if (this.justDragged) return;
+    var opts = this.options(id);
+    var first = opts.filter((o) => o.fit)[0];
+    this.lastCard = id;
+    this.setState({ sel: id, choice: first ? first.segId : null, cursor: first ? first.start : this.state.cursor, live: false });
+  }
+
+  close() {
+    var id = this.lastCard;
+    this.setState({ sel: null, choice: null });
+    var el = this.cardEls[id];
+    if (el) setTimeout(() => { try { el.focus(); } catch (e) {} }, 40);
+  }
+
+  options(id) {
+    var job = JOBS[id];
+    return SEGS.filter((s) => s.b > NOW + 10).map((s) => { var ev = evalFit(job, s, this.state.plan); return { segId: s.id, seg: s, fit: ev.fit, start: ev.start, reason: ev.reason, warn: ev.warn }; });
+  }
+
+  bestFit(id) {
+    var o = this.options(id).filter((x) => x.fit)[0];
+    return o || null;
+  }
+
+  setCursorFromX(x) {
+    if (!this.trackEl) return;
+    var r = this.trackEl.getBoundingClientRect();
+    var t = Math.max(0, Math.min(SPAN, (x - r.left) / r.width * SPAN));
+    this.setState({ cursor: Math.round(t / 5) * 5, live: true });
+  }
+
+  sendPlan() {
+    if (!this.state.dirty || this.state.send === 'sending') return;
+    clearTimeout(this.toastTimer);
+    this.setState({ send: 'sending', toast: null });
+    this.sendTimer = setTimeout(() => {
+      this.setState({ send: 'sent', dirty: false, version: this.state.version + 1, sentAt: clock(NOW), history: [],
+        plan: this.state.plan.map((p) => Object.assign({}, p, { fresh: false })) });
+    }, 1400);
+  }
+
+  renderVals() {
+    var s = this.state;
+    var cursor = s.cursor;
+    var plan = s.plan;
+    var dragJob = s.drag ? JOBS[s.drag.id] : null;
+    var hover = s.drag && s.drag.hover;
+
+    var bands = SEGS.map((g) => {
+      var cls = g.kind === 'slack' ? 'slack' : g.kind === 'front' ? 'front' : '';
+      var showDrop = false, dropCls = '', dropText = '';
+      if (dragJob && s.drag.phase === 'drag') {
+        var ev = evalFit(dragJob, g, plan);
+        cls += ev.fit ? ' fit' : (g.b > NOW ? ' block' : '');
+        if (hover && hover.segId === g.id) { cls += ' hot'; showDrop = true; dropCls = ev.fit ? 'fit' : 'block'; dropText = ev.fit ? 'Fits · ' + clock(ev.start) + '–' + clock(ev.end) : ev.reason; }
+      }
+      return { cls: cls, left: pct(g.a), width: pct(g.b) - pct(g.a), tag: g.kind === 'open' ? '' : g.label, showDrop: showDrop, dropCls: dropCls, dropText: dropText };
+    });
+
+    var ticks = [];
+    for (var h = 0; h <= 18; h += 2) {
+      var hr = (18 + h) % 24;
+      ticks.push({ left: pct(h * 60), label: hr === 0 ? 'Wed' : pad(hr), cls: hr === 0 ? 'day' : '' });
+    }
+    var gridLines = ticks.slice(1, -1).map((t) => ({ left: t.left }));
+
+    var chip = (p) => {
+      var full = (p.station ? p.station + ' · ' : '') + p.title + ' · ' + clock(p.start) + '–' + clock(p.start + p.dur);
+      return { left: pct(p.start), width: pct(p.start + p.dur) - pct(p.start), label: p.short || p.title,
+        full: full, cls: p.status + (p.fresh && s.picked === p.id ? ' fresh' : ''),
+        isNow: p.status === 'now', isDone: p.status === 'done' };
+    };
+    // Label each chip inside if it fits, else in the free water after it, else with its short tag.
+    // Back-to-back narrow chips at one station share one outside label ("P-11 CTD + net").
+    var pxPerMin = s.trackW / SPAN;
+    var lane = (name) => {
+      var items = plan.filter((p) => p.lane === name).sort((a, b) => a.start - b.start);
+      var out = [];
+      items.forEach((p, i) => {
+        var c = chip(p), prev = items[i - 1], prevC = out[i - 1], next = items[i + 1];
+        var icon = p.status === 'done' || p.status === 'now' ? 17 : 0;
+        var w = p.dur * pxPerMin;
+        // A finished chip never labels across the NOW line.
+        var rightEnd = next ? next.start : SPAN;
+        if (p.start + p.dur <= NOW) rightEnd = Math.min(rightEnd, NOW);
+        var room = (rightEnd - (p.start + p.dur)) * pxPerMin - 10;
+        var short = p.short || p.title, tiny = p.tiny || '';
+        var long = p.status === 'now' ? short + ' · on station ' + clock(p.start + p.dur) : short;
+        c.label = ''; c.out = ''; c.outSide = 'right';
+        if (textW(short) + 12 + icon <= w) c.label = short;
+        else if (textW(long) <= room) c.out = long;
+        else if (textW(short) <= room) c.out = short;
+        else if (tiny && textW(tiny) + 12 + icon <= w) c.label = tiny;
+        // Still unlabelled: the first chip of a station's run takes the station name on its left ("P-11 ✓ ✓").
+        if (!c.label && !c.out && p.station && !(prev && prev.station === p.station)) {
+          var leftRoom = (p.start - (prev ? prev.start + prev.dur : 0)) * pxPerMin - 10;
+          if (textW(p.station) <= leftRoom) { c.out = p.station; c.outSide = 'left'; }
+        }
+        c.hasOut = !!c.out;
+        c.outLeft = c.outSide === 'left' ? pct(p.start) : pct(p.start + p.dur);
+        c.outDx = c.outSide === 'left' ? -6 : 6;
+        c.outShift = c.outSide === 'left' ? '-100%' : '0';
+        c.outCls = p.status;
+        out.push(c);
+      });
+      return out;
+    };
+    var laneBridge = lane('bridge');
+    var laneDeck = lane('deck');
+    var laneScience = lane('science');
+
+    var slot = { show: false, left: 0, width: 0 };
+    if (dragJob && hover && hover.fit && s.drag.phase === 'drag') slot = { show: true, left: pct(hover.start), width: pct(hover.start + dragJob.dur) - pct(hover.start) };
+
+    // conditions at the cursor
+    var seg = segAt(cursor);
+    var hgt = tideH(cursor), rate = tideRate(cursor);
+    var cur = 2.4 * Math.abs(Math.sin(2 * Math.PI * (cursor - THW) / PERIOD));
+    var light = cursor < SUNRISE - 30 ? 'Dark' : cursor < SUNRISE ? 'Twilight' : 'Daylight';
+    var deckOpen = seg.kind !== 'front';
+
+    // ship along the line
+    var shipNm = 43.1;
+    if (cursor >= NOW && cursor < NOW + 50) shipNm = 43.1 + (48.0 - 43.1) * (cursor - NOW) / 50;
+    else if (cursor >= NOW + 50) shipNm = 48.0;
+    var p13 = plan.filter((p) => p.id === 'ctd13')[0];
+    if (p13 && cursor >= p13.start - 60) shipNm = cursor >= p13.start ? 53.0 : 48.0 + 5 * (cursor - (p13.start - 60)) / 60;
+    var pm3 = plan.filter((p) => p.id === 'm3')[0];
+    if (pm3 && cursor >= pm3.start - 25) shipNm = cursor >= pm3.start ? 57.8 : Math.max(shipNm, 53 + 4.8 * (cursor - (pm3.start - 25)) / 25);
+    var onStation = STATIONS.filter((st) => Math.abs(st.at - shipNm) < 0.05)[0];
+    var shipText = onStation ? 'Ship on station ' + onStation.name + ' at ' + clock(cursor) : 'Ship steaming, ' + shipNm.toFixed(1) + ' nm at ' + clock(cursor);
+
+    // Stagger station labels onto a second row when they would touch.
+    var pxPerNm = s.sectionW / 60, row0End = -1e9;
+    var rows = STATIONS.map((st) => {
+      var x = st.at * pxPerNm, half = (st.name.length * 6.6 + 10) / 2;
+      if (x - half < row0End + 4) return 1;
+      row0End = x + half;
+      return 0;
+    });
+    var stations = STATIONS.map((st, i) => {
+      var placed = st.job && plan.some((p) => p.id === st.job);
+      var queued = st.job && s.queue.indexOf(st.job) >= 0;
+      var done = st.at <= 43.1;
+      return { name: st.name, left: st.at / 60 * 100, cls: (placed || queued ? 'planned' : '') + (rows[i] ? ' row1' : ''), btnCls: (done ? 'done' : placed || queued ? 'planned' : '') + (st.job && s.sel === st.job ? ' sel' : ''),
+        aria: st.name + (done ? ', sampled' : placed ? ', planned' : queued ? ', waiting for a window' : ''),
+        pick: () => { if (queued) this.open(st.job); else this.showToast(st.name + (done ? ' was sampled earlier on this leg' : ' is already on the plan'), false); } };
+    });
+
+    // queue cards
+    var queue = s.queue.map((id) => {
+      var j = JOBS[id];
+      var best = this.bestFit(id);
+      var needs = [];
+      if (j.needs.slack) needs.push('Slack water');
+      needs.push('Wind < ' + j.needs.wind + ' kn');
+      if (j.needs.daylight) needs.push('Daylight');
+      return { station: j.station, title: j.title, durText: j.dur + ' min', durPct: Math.min(100, j.dur / 120 * 100), needs: needs,
+        fitCls: best ? '' : 'none', fitIcon: best ? ICONS.check : ICONS.cross,
+        fitText: best ? 'First fit: ' + segAt(best.start).label.split(' · ')[0] + ', ' + clock(best.start) : 'No window tonight',
+        cls: (s.drag && s.drag.id === id ? 'lifted' : '') + (s.sel === id ? ' selected' : ''),
+        aria: j.station + ' ' + j.title + ', ' + j.dur + ' minutes. ' + (best ? 'First fit at ' + clock(best.start) + '.' : 'No window tonight.') + ' Press Enter to choose a window.',
+        ref: (el) => { this.cardEls[id] = el; },
+        down: (e) => this.down(id, e), move: (e) => this.move(e), up: (e) => this.up(e), cancel: () => this.cancel(), open: () => this.open(id) };
+    });
+    var fitsBeforeFront = s.queue.filter((id) => { var b = this.bestFit(id); return b && b.start < 570; }).length;
+    var queueFoot = s.queue.length === 0 ? '' : fitsBeforeFront + ' of ' + s.queue.length + ' fit before the NW front arrives at 03:30. The rest wait for the HW slack after sunrise.';
+
+    // inspector
+    var sel = { title: '', station: '', depth: '', durText: '', reqs: [], opts: [], hasWarn: false, warn: '', placeDisabled: true, placeLabel: 'Place', gear: '', crew: '', note: '' };
+    if (s.sel) {
+      var j = JOBS[s.sel];
+      var opts = this.options(s.sel);
+      var chosen = opts.filter((o) => o.segId === s.choice)[0];
+      var reqs = [];
+      if (j.needs.slack) reqs.push({ icon: ICONS.water, text: 'Slack water, current under 1 kn' + (j.needs.startOnly ? ' when the release fires' : '') });
+      reqs.push({ icon: ICONS.wind, text: 'Wind under ' + j.needs.wind + ' kn on deck' });
+      if (j.needs.daylight) reqs.push({ icon: ICONS.sun, text: 'Daylight, after sunrise at 07:28' });
+      sel = { title: j.title, station: j.station, depth: j.depth, durText: j.dur + ' min', reqs: reqs,
+        opts: opts.map((o) => ({ name: o.seg.label, why: o.fit ? (o.warn ? 'Fits, crosses a watch change' : 'Fits') : o.reason,
+          when: o.fit ? clock(o.start) + '–' + clock(o.start + j.dur) : clock(Math.max(o.seg.a, NOW)) + '–' + clock(o.seg.b),
+          cls: (o.fit ? '' : 'no') + (s.choice === o.segId ? ' on' : ''), checked: s.choice === o.segId, disabled: !o.fit,
+          pick: () => this.setState({ choice: o.segId, cursor: o.start, live: false }) })),
+        hasWarn: !!(chosen && chosen.warn), warn: chosen ? chosen.warn : '',
+        placeDisabled: !chosen, placeLabel: chosen ? 'Place at ' + clock(chosen.start) : 'No window fits tonight',
+        gear: j.gear, crew: j.crew, note: j.note };
+    }
+
+    // ghost
+    var drag = { show: false, cls: '', x: 0, y: 0, w: 0, h: 0, full: true, chip: false, station: '', title: '', status: '', statusCls: 'idle', chipLabel: '' };
+    if (s.drag) {
+      var dj = JOBS[s.drag.id];
+      var hv = s.drag.hover;
+      drag = { show: true, cls: s.drag.phase === 'drag' ? '' : s.drag.phase, x: s.drag.x, y: s.drag.y, w: s.drag.w, h: s.drag.h,
+        full: s.drag.phase !== 'land', chip: s.drag.phase === 'land', station: dj.station, title: dj.title, chipLabel: dj.station + ' ' + dj.title,
+        status: !hv ? 'Drop on the water to place' : hv.fit ? 'Fits · ' + hv.label.split(' · ')[0] + ', ' + clock(hv.start) : hv.reason,
+        statusCls: !hv ? 'idle' : hv.fit ? 'fit' : 'block' };
+    }
+
+    // watches at cursor
+    var watches = WATCHES.map((w) => ({ name: w.name, hours: w.hours, cls: cursor >= w.from && cursor < w.to ? 'on' : '' }));
+
+    var navDefs = [['Today', 'today', ''], ['Night plan', 'plan', String(s.queue.length)], ['Tide windows', 'windows', ''], ['Survey lines', 'lines', '3'], ['Casts and data', 'casts', '11'], ['Crew', 'crew', '9']];
+    var nav = navDefs.map((n) => ({ label: n[0], icon: ICONS[n[1]], count: n[2], current: n[1] === 'plan' ? 'page' : 'false',
+      go: () => { if (n[1] !== 'plan') this.showToast(n[0] + ' isn’t part of this prototype. The night plan is.', false); } }));
+
+    var jumps = [
+      { label: 'Now', go: () => this.setState({ cursor: NOW, live: false }) },
+      { label: 'LW slack', go: () => this.setState({ cursor: 500, live: false }) },
+      { label: 'Front', go: () => this.setState({ cursor: 640, live: false }) },
+      { label: 'Sunrise', go: () => this.setState({ cursor: SUNRISE, live: false }) }
+    ];
+
+    // The button always says what the bridge holds, or what a send would change.
+    var changes = s.history.length;
+    var clean = !s.dirty && s.send !== 'sending';
+    var sendLabel = s.send === 'sending' ? 'Sending v' + (s.version + 1) + '…'
+      : clean ? 'Bridge has v' + s.version
+      : 'Send v' + (s.version + 1) + ' · ' + changes + ' change' + (changes === 1 ? '' : 's');
+    var bridgeLine = clean
+      ? 'Sent ' + s.sentAt + (s.send === 'sent' ? ' · on the bridge display' : ' · up to date')
+      : 'Bridge still has v' + s.version + ', sent ' + s.sentAt;
+    var partialLine = !clean && s.queue.length ? s.queue.length + ' station' + (s.queue.length > 1 ? 's' : '') + ' not placed yet' : '';
+    var queueCount = s.queue.length === 0 ? 'all placed' : s.queue.length + ' waiting';
+    var subtitle = s.queue.length === 0
+      ? 'Every station has a working window. Send the plan so the bridge can call the deck crew.'
+      : s.queue.length + ' station' + (s.queue.length > 1 ? 's' : '') + ' still need a working window. Slack water and the NW front decide where they go.';
+
+    return {
+      rootClass: (s.reduce ? 'rm' : '') + (s.night ? ' night' : ''),
+      nav: nav, watches: watches,
+      nowClock: clock(NOW), cursor: cursor, cursorClock: clock(cursor), cursorDay: cursor >= 360 ? 'Wednesday' : 'Tuesday',
+      subtitle: subtitle,
+      reduceStr: s.reduce ? 'true' : 'false',
+      toggleReduce: () => this.setState({ reduce: !s.reduce }),
+      sendCls: clean ? 'sent' : '', sendDisabled: clean || s.send === 'sending',
+      isSending: s.send === 'sending', isSent: s.send === 'sent' && !s.dirty, isClean: clean, isDirty: !clean && s.send !== 'sending',
+      bridgeLine: bridgeLine, partialLine: partialLine, hasPartial: !!partialLine,
+      sendLabel: sendLabel, send: () => this.sendPlan(), version: s.version,
+      gaugeState: s.loading ? 'reading…' : 'live, 21:38',
+      loading: s.loading, ready: !s.loading, wipeCls: s.loading ? 'hidden' : '',
+      bands: bands, gridLines: gridLines, ticks: ticks,
+      tidePast: this.tide.past, tideFuture: this.tide.fut, tideArea: this.tide.area,
+      nowPct: pct(NOW), nowTop: yOf(tideH(NOW)) / 196 * 100,
+      cursorPct: pct(cursor), cursorCls: s.live ? 'live' : '', cursorBeadTop: yOf(tideH(cursor)),
+      laneBridge: laneBridge, laneDeck: laneDeck, laneScience: laneScience, slot: slot,
+      setTrack: this.setTrack, setDeck: this.setDeck, setInsp: this.setInsp, setSection: this.setSection,
+      scrubDown: (e) => { if (e.button !== 0 || this.state.drag) return; this.scrubbing = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} this.setCursorFromX(e.clientX); },
+      scrubMove: (e) => { if (this.scrubbing) this.setCursorFromX(e.clientX); },
+      scrubUp: () => { if (this.scrubbing) { this.scrubbing = false; this.setState({ live: false }); } },
+      cursorKey: (e) => {
+        var step = e.shiftKey ? 60 : 15, c = this.state.cursor;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') c -= step;
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') c += step;
+        else if (e.key === 'Home') c = 0; else if (e.key === 'End') c = SPAN; else if (e.key === 'n' || e.key === 'N') c = NOW; else return;
+        e.preventDefault();
+        this.setState({ cursor: Math.max(0, Math.min(SPAN, c)), live: false });
+      },
+      tideText: hgt.toFixed(1) + ' m', tideTrend: rate > 0.15 ? ' rising' : rate < -0.15 ? ' falling' : ' turning',
+      currentText: cur.toFixed(1), currentDir: cur < 1 ? 'slack' : rate > 0 ? 'flood' : 'ebb',
+      windText: seg.windDir + ' ' + seg.wind, lightText: light,
+      deckCls: deckOpen ? 'open' : 'closed', deckText: deckOpen ? 'open' : 'closed',
+      jumps: jumps,
+      bedPath: this.bed.fill, bedLine: this.bed.line, stations: stations, shipPct: shipNm / 60 * 100, shipCls: s.live ? 'live' : '', shipText: shipText,
+      queue: queue, hasQueue: s.queue.length > 0, queueEmpty: s.queue.length === 0, queueCount: queueCount, queueFoot: queueFoot,
+      queueCls: s.sel ? 'dim' : '',
+      hasSel: !!s.sel, sel: sel, inspCls: s.sel ? 'open' : '', inspHidden: s.sel ? 'false' : 'true',
+      closeInsp: () => this.close(),
+      inspKey: (e) => { if (e.key === 'Escape') { e.preventDefault(); this.close(); } },
+      placeSel: () => { var o = this.options(s.sel).filter((x) => x.segId === s.choice)[0]; if (o && o.fit) this.place(s.sel, o.start); },
+      drag: drag,
+      toast: s.toast ? { show: true, text: s.toast.text, undo: s.toast.undo } : { show: false, text: '', undo: false },
+      undo: () => this.undo()
+    };
+  }
+}
+</script>
+</body>
+</html>
