@@ -12,7 +12,7 @@ name = 'Seaward-Night-Plan.dc.html'
 old = obj[name]
 m_new = re.search(r'<x-dc(?:\s[^>]*)?>', page); e_new = page.rindex('</x-dc>')
 m_old = re.search(r'<x-dc(?:\s[^>]*)?>', old); e_old = old.rindex('</x-dc>')
-obj[name] = old[:m_old.end()] + page[m_new.end():e_new] + old[e_old:]
+# the logic script follows </x-dc>, so carry the revised one across too
 s_new = page[e_new:]
 obj[name] = old[:m_old.end()] + page[m_new.end():e_new] + s_new
 js = js[:i] + json.dumps(obj, ensure_ascii=False) + js[end:]
