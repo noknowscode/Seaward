@@ -28,15 +28,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          global-json-file: global.json
       - uses: actions/setup-java@v4
         with:
           distribution: microsoft
           java-version: 17
-      # --skip-manifest-update keeps the workloads that ship with the installed .NET 10 SDK.
-      # The latest workload set (11.x) left wasm-tools unusable for net10.0 (UNOWA0001).
+      # global.json pins the .NET 10 SDK. Without it the runner's newest SDK (.NET 11) is picked,
+      # and its wasm-tools workload cannot build net10.0 (UNOWA0001).
       - name: Install workloads
-        run: dotnet workload install android wasm-tools --skip-manifest-update
+        run: dotnet workload install android wasm-tools
       # Each Release build restores for itself: a Debug restore pulls in Uno's DevServer
       # package, which fails an optimized build (UNOB0019).
       - name: Unit tests
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          global-json-file: global.json
       - uses: actions/setup-java@v4
         with:
           distribution: microsoft
