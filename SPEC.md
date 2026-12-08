@@ -33,7 +33,7 @@ Scope (agreed): the three designed destinations fully working on Desktop (Skia),
 ## Design Brief
 
 - **Direction:** "Chart & Binnacle": warm chart paper sheets with one dark smoked-glass instrument as the focal point. Magenta = planned (events, planned casts, course to steer, focus); mint = live (on-course light, pointer); sea-green ramp = data.
-- **Tokens (`Themes/Tokens.xaml`):** Paper `#F2EEEA`, PaperHi `#F8F6F3`, PaperLo `#E9E4DF`, Ink `#1E2422`, Ink2 `#59605E`, Ink3 `#8A8F8C` (decorative only), Line 10 % ink, Magenta `#A63A72`, Mint `#7FE3B8`, Glass stops `#2A3D38 → #172622 → #0E1715`, GlassInk `#EAF5F1`, GlassMute `#8EA39D`, GlassPink `#F08CBC`, Sea ramp 9 steps `#E3EBE8 … #143F3B`. All app-scope `StaticResource` (light-only app; `RequestedTheme="Light"`); Simple roles overridden through `SimpleToolkitTheme.Colors` so stock controls match.
+- **Tokens (`Themes/Tokens.xaml`):** Paper `#F2EEEA`, PaperHi `#F8F6F3`, PaperLo `#E9E4DF`, Ink `#1E2422`, Ink2 `#59605E`, Ink3 `#8A8F8C` (decorative only), Line 10 % ink, Magenta `#A63A72`, Mint `#7FE3B8`, Glass stops `#283A52 → #15233A → #0B1424` (blue-black since 2026-12-08), GlassInk `#EAF1FB`, GlassMute `#93A3BA`, GlassPink `#F08CBC`, Sea ramp 9 steps `#E3EBE8 … #143F3B`. All app-scope `StaticResource` (light-only app; `RequestedTheme="Light"`); Simple roles overridden through `SimpleToolkitTheme.Colors` so stock controls match.
 - **Type ramp (`Themes/Typography.xaml`):** Display 46 / Title 34 (Plex Sans Condensed SemiBold), H2 21, H3 19, Body 15, BodyStrong 15 Medium, Meta 13, Eyebrow 11 Mono Medium uppercase, Readout 64/58 Mono Light, Data 15 Mono Medium, Small mono 11.
 - **Fonts:** `Assets/Fonts/IBMPlexSans_{Regular,Medium,SemiBold}.ttf`, `IBMPlexSansCondensed_SemiBold.ttf`, `IBMPlexMono_{Light,Regular,Medium,SemiBold}.ttf` (static instances, family names verified from the `name` table).
 - **Spacing:** 4 · 8 · 12 · 16 · 20 · 24 · 32. **Radii:** sheet 18, instrument 22, control 12, chip 8.
@@ -187,7 +187,7 @@ Source: `docs/prototype/night-plan/` (revised from the "Seaward · Night plan" d
 
 ### Design Brief
 
-- **Conditions glass on the Night plan is marine blue** (`#245899 → #1F4E8C → #133461`), kept in both themes. This is a deliberate departure from the green-black binnacle glass on Today, Working windows and Along.
+- **The instrument glass is blue-black app-wide** (`#283A52 → #15233A → #0B1424`, ink `#EAF1FB`, mute `#93A3BA`), the same in both themes. It replaces the green-black glass on Today, Working windows and Along, and the prototype's marine blue on the Night plan. The muted label passes at 4.5:1 on the lightest stop; the green version failed at 4.3:1.
 - **Night theme** uses the dark roles from the 2026-12-03 amendment, plus marine for text and lines on paper (`#8FB6E8` text, `#6E9AD6` lines). Every text pair is at least 4.5:1. The deck badges are 9.3:1 (open) and 8.3:1 (closed), and the switch track is 3.45:1 (day) and 4.0:1 (night).
 - **Labels are never truncated:**
   - Band labels show in full and may run past their band.
@@ -214,6 +214,5 @@ Source: `docs/prototype/night-plan/` (revised from the "Seaward · Night plan" d
 
 ### Unresolved Questions
 
-- Should marine replace the green-black glass app-wide, or stay specific to the Night plan?
 - Spec the `Plan` page (Implementation Plan, MVUX state for placements and versions, keyboard path for placing a station) before building it.
 - Should "Place all" ask for confirmation when it would put a station after the front, or is Undo enough?

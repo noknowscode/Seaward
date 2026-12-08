@@ -96,12 +96,12 @@
   </ResourceDictionary.ThemeDictionaries>
 
   <!--  Colours the Skia charts and gradients read  -->
-  <Color x:Key="GlassTopColor">#2A3D38</Color>
-  <Color x:Key="GlassMidColor">#172622</Color>
-  <Color x:Key="GlassBottomColor">#0E1715</Color>
-  <Color x:Key="GlassTapeColor">#111C19</Color>
-  <Color x:Key="GlassTapeClearColor">#00111C19</Color>
-  <Color x:Key="GlassInkColor">#EAF5F1</Color>
+  <Color x:Key="GlassTopColor">#283A52</Color>
+  <Color x:Key="GlassMidColor">#15233A</Color>
+  <Color x:Key="GlassBottomColor">#0B1424</Color>
+  <Color x:Key="GlassTapeColor">#101B2C</Color>
+  <Color x:Key="GlassTapeClearColor">#00101B2C</Color>
+  <Color x:Key="GlassInkColor">#EAF1FB</Color>
   <Color x:Key="MintColor">#7FE3B8</Color>
 
   <!--  Instrument glass: light from the top edge, falling into the hull  -->
@@ -110,21 +110,21 @@
     <GradientStop Offset="0.55" Color="{StaticResource GlassMidColor}" />
     <GradientStop Offset="1" Color="{StaticResource GlassBottomColor}" />
   </LinearGradientBrush>
-  <SolidColorBrush x:Key="GlassBorderFixedBrush" Color="#EB060C0B" />
+  <SolidColorBrush x:Key="GlassBorderFixedBrush" Color="#EB060A12" />
   <LinearGradientBrush x:Key="GlassRimFixedBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#59EAF5F1" />
-    <GradientStop Offset="0.25" Color="#14EAF5F1" />
-    <GradientStop Offset="1" Color="#0AEAF5F1" />
+    <GradientStop Offset="0" Color="#59EAF1FB" />
+    <GradientStop Offset="0.25" Color="#14EAF1FB" />
+    <GradientStop Offset="1" Color="#0AEAF1FB" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="GlassSheenFixedBrush" StartPoint="0,0" EndPoint="0,1">
     <GradientStop Offset="0" Color="#13FFFFFF" />
     <GradientStop Offset="0.38" Color="#00FFFFFF" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="GlassRuleOnDarkBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#00EAF5F1" />
-    <GradientStop Offset="0.3" Color="#1CEAF5F1" />
-    <GradientStop Offset="0.7" Color="#1CEAF5F1" />
-    <GradientStop Offset="1" Color="#00EAF5F1" />
+    <GradientStop Offset="0" Color="#00EAF1FB" />
+    <GradientStop Offset="0.3" Color="#1CEAF1FB" />
+    <GradientStop Offset="0.7" Color="#1CEAF1FB" />
+    <GradientStop Offset="1" Color="#00EAF1FB" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="TapeFadeLeftFixedBrush" StartPoint="0,0" EndPoint="1,0">
     <GradientStop Offset="0" Color="{StaticResource GlassTapeColor}" />
@@ -145,15 +145,15 @@
     <GradientStop Offset="1" Color="#007FE3B8" />
   </RadialGradientBrush>
   <SolidColorBrush x:Key="GlassInkOnDarkBrush" Color="{StaticResource GlassInkColor}" />
-  <SolidColorBrush x:Key="GlassMuteOnDarkBrush" Color="#8EA39D" />
-  <SolidColorBrush x:Key="GlassLineOnDarkBrush" Color="#1FEAF5F1" />
+  <SolidColorBrush x:Key="GlassMuteOnDarkBrush" Color="#93A3BA" />
+  <SolidColorBrush x:Key="GlassLineOnDarkBrush" Color="#1FEAF1FB" />
   <SolidColorBrush x:Key="GlassPinkOnDarkBrush" Color="#F08CBC" />
   <SolidColorBrush x:Key="ReadoutOnDarkBrush" Color="#F1FBF7" />
   <SolidColorBrush x:Key="MintOnDarkBrush" Color="{StaticResource MintColor}" />
   <SolidColorBrush x:Key="MintWashOnDarkBrush" Color="#267FE3B8" />
   <SolidColorBrush x:Key="MintLineOnDarkBrush" Color="#4D7FE3B8" />
-  <SolidColorBrush x:Key="MarkRingOnDarkBrush" Color="#38EAF5F1" />
-  <SolidColorBrush x:Key="MarkTailOnDarkBrush" Color="#59EAF5F1" />
+  <SolidColorBrush x:Key="MarkRingOnDarkBrush" Color="#38EAF1FB" />
+  <SolidColorBrush x:Key="MarkTailOnDarkBrush" Color="#59EAF1FB" />
 
   <!--  Chart-only marine blue ramp (temperature bands, dB), the same in any theme  -->
 <SolidColorBrush x:Key="MarineRamp0FixedBrush" Color="#E5EDF6" />
