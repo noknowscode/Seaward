@@ -51,8 +51,11 @@
   <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
     <SkipIcuDataInitializerGenerator>true</SkipIcuDataInitializerGenerator>
   </PropertyGroup>
-  <ItemGroup>
+  <!-- Only the test build may expose the switch: the generator skips whenever it can see it, even empty. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
     <CompilerVisibleProperty Include="SkipIcuDataInitializerGenerator" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="UnoSurvey.Tests" />
   </ItemGroup>
 
