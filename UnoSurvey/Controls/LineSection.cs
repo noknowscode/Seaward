@@ -16,7 +16,6 @@ public sealed partial class LineSection : SKCanvasElement
     private const double Lo = -0.5, Hi = 6.3, Depth = 350;
 
     private const int EchoRows = 96;
-    private const double EchoLo = -86, EchoHi = -30;
 
     private static SKBitmap? _day, _night;
     private SwInk _ink = SwInk.Day;
@@ -155,16 +154,7 @@ public sealed partial class LineSection : SKCanvasElement
             var z = (j + 0.5) / EchoRows * echo.Range;
             for (var i = 0; i < nx; i++)
             {
-                var sv = TodayViews.Sv(echo.Seed + i, z, echo.Bed[i], echo.Layer[i]);
-                var band = 0;
-                for (var k = 1; k < 9; k++)
-                {
-                    if (sv >= EchoLo + (EchoHi - EchoLo) * k / 9)
-                    {
-                        band = k;
-                    }
-                }
-                bitmap.SetPixel(i, j, ink.Ramp[band]);
+                bitmap.SetPixel(i, j, ink.Ramp[TodayViews.SvBand(TodayViews.Sv(echo.Seed + i, z, echo.Bed[i], echo.Layer[i]))]);
             }
         }
         return bitmap;

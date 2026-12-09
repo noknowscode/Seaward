@@ -8,14 +8,14 @@ namespace UnoSurvey.Controls;
 
 /// <summary>
 /// Along-track section for a survey line: the contoured temperature field between casts, or the 38 kHz echogram,
-/// over a hatched seabed, with cast stations, planned stations (magenta) and the ship.
+/// over a hatched seabed, with cast stations, planned stations (dotted) and the ship.
 /// </summary>
 public sealed partial class SectionChart : SKCanvasElement
 {
     private const float Ml = 40, Mr = 6, Mt = 24, Mb = 22;
 
     private SKBitmap? _field;
-    private (int W, int H, SurveyLine? Line) _fieldKey;
+    private (int W, int H, SurveyLine? Line, bool Night, int Mode) _fieldKey;
 
     public SectionChart()
     {
@@ -25,12 +25,12 @@ public sealed partial class SectionChart : SKCanvasElement
         _ = RedrawWhenAssetsLoadAsync();
     }
 
-    private ChartInk _ink = ChartInk.Light;
+    private SwInk _ink = SwInk.Day;
 
     // RenderOverride reads a cached palette; the theme is picked up on load and whenever it changes.
     private void SyncTheme()
     {
-        _ink = ChartInk.For(ActualTheme);
+        _ink = SwInk.For(ActualTheme);
         Invalidate();
     }
 
@@ -74,10 +74,9 @@ public sealed partial class SectionChart : SKCanvasElement
 
         using var ax = new SKFont(SkiaAssets.Mono, 10);
         using var axBold = new SKFont(SkiaAssets.MonoSemiBold, 10);
-        using var axMag = new SKFont(SkiaAssets.MonoMedium, 10);
         using var axPaint = Ink.Fill(_ink.Ink2);
-        using var inkPaint = Ink.Fill(_ink.Ink1);
-        using var magPaint = Ink.Fill(_ink.Magenta);
+        using var inkPaint = Ink.Fill(_ink.Ink);
+        using var plannedPaint = Ink.Fill(_ink.Ink3);
 
         var pw = w - Ml - Mr;
         var ph = h - Mt - Mb;
@@ -87,7 +86,7 @@ public sealed partial class SectionChart : SKCanvasElement
         float Sz(double z) => Mt + (float)(z / zmax) * ph;
 
         // Depth grid + labels
-        using (var grid = Ink.Stroke(_ink.Ink1.A(0.07), 1))
+        using (var grid = Ink.Stroke(_ink.Rule, 1))
         {
             foreach (var z in new[] { 100, 200, 300 })
             {
@@ -123,28 +122,17 @@ public sealed partial class SectionChart : SKCanvasElement
         {
             canvas.Save();
             canvas.ClipPath(below, SKClipOperation.Intersect, true);
-            Ink.Hatch45(canvas, new SKRect(Ml, Mt, Ml + pw, Mt + ph), 4, _ink.SeabedHatch);
+            Ink.Hatch45(canvas, new SKRect(Ml, Mt, Ml + pw, Mt + ph), 6 * MathF.Sqrt(2), _ink.BedHatch);
             canvas.Restore();
         }
 
         var shipX = Sx(line.ShipNm);
-        if (Mode == 1 && SkiaAssets.Echogram is { } echo)
+        var scale = (float)Math.Clamp(XamlRoot?.RasterizationScale ?? 1, 1, 2);
+        var field = Field(line, (int)(pw * scale), (int)(ph * scale), Mode);
+        if (field is not null)
         {
-            // Echogram covers the run so far, start of line to the ship.
-            var dest = new SKRect(Ml, Mt, shipX, Mt + ph);
-            using var img = SKImage.FromBitmap(echo);
-            using var p = new SKPaint { IsAntialias = true };
-            canvas.DrawImage(img, dest, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None), p);
-        }
-        else
-        {
-            var scale = (float)Math.Clamp(XamlRoot?.RasterizationScale ?? 1, 1, 2);
-            var field = Field(line, (int)(pw * scale), (int)(ph * scale), Ml, Mt, pw, ph);
-            if (field is not null)
-            {
-                using var img = SKImage.FromBitmap(field);
-                canvas.DrawImage(img, new SKRect(Ml, Mt, Ml + pw, Mt + ph), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
-            }
+            using var img = SKImage.FromBitmap(field);
+            canvas.DrawImage(img, new SKRect(Ml, Mt, Ml + pw, Mt + ph), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.None));
         }
 
         // Casts: dashed paper rules, labels above
@@ -162,24 +150,24 @@ public sealed partial class SectionChart : SKCanvasElement
                 canvas.DrawText(c.Id, x, Mt - 10, SKTextAlign.Center, isLatest ? axBold : ax, isLatest ? inkPaint : axPaint);
             }
         }
-        using (var planned = Ink.Stroke(_ink.Magenta, 1, 1, 3))
+        using (var planned = Ink.Stroke(_ink.RuleStrong, 1, 1, 3))
         {
             foreach (var p in line.Planned)
             {
                 var x = Sx(p.DistanceNm);
                 canvas.DrawLine(x, Mt, x, Sz(SectionField.Bathymetry(p.DistanceNm) - 7), planned);
-                canvas.DrawText(p.Id, x, Mt - 10, SKTextAlign.Center, axMag, magPaint);
+                canvas.DrawText(p.Id, x, Mt - 10, SKTextAlign.Center, ax, plannedPaint);
             }
         }
 
         // Seabed line
-        using (var bedLine = Ink.Stroke(_ink.Ink1, 1.25f))
+        using (var bedLine = Ink.Stroke(_ink.Ink, 1.2f))
         {
             canvas.DrawPath(bed, bedLine);
         }
 
         // Ship: rule to the bottom and a downward marker on the surface
-        using (var shipRule = Ink.Stroke(_ink.Ink1, 1))
+        using (var shipRule = Ink.Stroke(_ink.Ink, 1))
         {
             canvas.DrawLine(shipX, Mt, shipX, Sz(SectionField.Bathymetry(line.ShipNm)), shipRule);
         }
@@ -190,7 +178,7 @@ public sealed partial class SectionChart : SKCanvasElement
             markerBuilder.LineTo(shipX + 5, Mt - 8);
             markerBuilder.Close();
             using var marker = markerBuilder.Detach();
-            using var fill = Ink.Fill(_ink.Ink1);
+            using var fill = Ink.Fill(_ink.Ink);
             using var ring = Ink.Stroke(_ink.Surface, 1.25f);
             canvas.DrawPath(marker, ring);
             canvas.DrawPath(marker, fill);
@@ -203,29 +191,48 @@ public sealed partial class SectionChart : SKCanvasElement
         }
     }
 
-    /// <summary>Banded raster of the interpolated field, rebuilt only when the size or the line changes.</summary>
-    private SKBitmap? Field(SurveyLine line, int width, int height, float ml, float mt, float pw, float ph)
+    /// <summary>
+    /// Banded raster of the section, rebuilt only when the size, the line, the theme or the track changes. Temperature
+    /// (mode 0) fills the water between casts; the echogram (mode 1) covers the run so far, line start to the ship, with
+    /// Today's scattering model and −86..−30 dB banding under this section's own seabed, so the bottom echo meets the bed line.
+    /// </summary>
+    private SKBitmap? Field(SurveyLine line, int width, int height, int mode)
     {
         if (width < 2 || height < 2)
         {
             return null;
         }
-        if (_field is not null && _fieldKey == (width, height, line))
+        if (_field is not null && _fieldKey == (width, height, line, _ink.IsNight, mode))
         {
             return _field;
         }
 
         var pixels = new int[width * height];
-        var colors = Ink.MarineRamp.Select(c => (c.Alpha << 24) | (c.Blue << 16) | (c.Green << 8) | c.Red).ToArray();
+        var colors = _ink.Ramp.Select(c => (c.Alpha << 24) | (c.Blue << 16) | (c.Green << 8) | c.Red).ToArray();
         var casts = line.Casts;
         const double from = SectionField.LineFrom, to = SectionField.LineTo;
         var zmax = SectionField.MaxDepth;
         for (var px = 0; px < width; px++)
         {
             var x = from + (px + 0.5) / width * (to - from);
+            if (mode == 1 && x > line.ShipNm)
+            {
+                break;
+            }
+            var bed = SectionField.Bathymetry(x);
+            var layer = Math.Min(bed - 15, 70 + 22 * Math.Sin(x / 3.1));
             for (var py = 0; py < height; py++)
             {
                 var z = (py + 0.5) / height * zmax;
+                if (mode == 1)
+                {
+                    if (z > bed + 2)
+                    {
+                        break;
+                    }
+                    pixels[py * width + px] = colors[TodayViews.SvBand(TodayViews.Sv(px, z, bed, layer))];
+                    continue;
+                }
                 var t = SectionField.Interpolated(casts, x, z);
                 if (double.IsNaN(t))
                 {
@@ -240,7 +247,7 @@ public sealed partial class SectionChart : SKCanvasElement
         bitmap.NotifyPixelsChanged();
         _field?.Dispose();
         _field = bitmap;
-        _fieldKey = (width, height, line);
+        _fieldKey = (width, height, line, _ink.IsNight, mode);
         return _field;
     }
 }

@@ -129,17 +129,6 @@
   <SolidColorBrush x:Key="MarkRingOnDarkBrush" Color="#38EAF1FB" />
   <SolidColorBrush x:Key="MarkTailOnDarkBrush" Color="#59EAF1FB" />
 
-  <!--  Chart-only marine blue ramp (temperature bands, dB), the same in any theme  -->
-<SolidColorBrush x:Key="MarineRamp0FixedBrush" Color="#E5EDF6" />
-  <SolidColorBrush x:Key="MarineRamp1FixedBrush" Color="#C9DAEC" />
-  <SolidColorBrush x:Key="MarineRamp2FixedBrush" Color="#A9C3E0" />
-  <SolidColorBrush x:Key="MarineRamp3FixedBrush" Color="#86A9D2" />
-  <SolidColorBrush x:Key="MarineRamp4FixedBrush" Color="#6390C3" />
-  <SolidColorBrush x:Key="MarineRamp5FixedBrush" Color="#4576B0" />
-  <SolidColorBrush x:Key="MarineRamp6FixedBrush" Color="#2E5E98" />
-  <SolidColorBrush x:Key="MarineRamp7FixedBrush" Color="#1F4A7F" />
-  <SolidColorBrush x:Key="MarineRamp8FixedBrush" Color="#133461" />
-
   <!--  Shape  -->
   <CornerRadius x:Key="SheetRadius">10</CornerRadius>
   <CornerRadius x:Key="InstrumentRadius">10</CornerRadius>

@@ -23,7 +23,7 @@ public sealed partial class SectionLegend : UserControl
         set => SetValue(EchoCaptionProperty, value);
     }
 
-    public string LowLabel(int mode) => mode == 1 ? "−80" : "−0.5";
+    public string LowLabel(int mode) => mode == 1 ? "−86" : "−0.5";
 
     public string HighLabel(int mode) => mode == 1 ? "−30 dB" : "6.3 °C";
 

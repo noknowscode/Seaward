@@ -7,7 +7,7 @@ namespace UnoSurvey.Controls;
 
 /// <summary>
 /// Working-windows chart: observed and predicted water level, slack bands, the weather-limited band,
-/// the now marker and the plan's jobs as magenta tags under the axis.
+/// the now marker and the plan's jobs as tags under the axis, in the same Seaward roles as the water timeline.
 /// </summary>
 public sealed partial class TideChart : SKCanvasElement
 {
@@ -21,12 +21,12 @@ public sealed partial class TideChart : SKCanvasElement
         _ = RedrawWhenAssetsLoadAsync();
     }
 
-    private ChartInk _ink = ChartInk.Light;
+    private SwInk _ink = SwInk.Day;
 
     // RenderOverride reads a cached palette; the theme is picked up on load and whenever it changes.
     private void SyncTheme()
     {
-        _ink = ChartInk.For(ActualTheme);
+        _ink = SwInk.For(ActualTheme);
         Invalidate();
     }
 
@@ -94,8 +94,8 @@ public sealed partial class TideChart : SKCanvasElement
         var plot = new SKRect(Ml, Mt, Ml + pw, lane);
 
         // Grid and level labels
-        using (var grid = Ink.Stroke(_ink.Ink1.A(0.08), 1))
-        using (var axPaint = Ink.Fill(_ink.Ink2))
+        using (var grid = Ink.Stroke(_ink.Rule, 1))
+        using (var axPaint = Ink.Fill(_ink.Ink3))
         {
             foreach (var m in new[] { 0, 2, 4 })
             {
@@ -113,15 +113,18 @@ public sealed partial class TideChart : SKCanvasElement
         var fx1 = Math.Min(Ml + pw, X(d.Front.End));
         if (fx1 > fx0)
         {
-            canvas.Save();
-            canvas.ClipRect(new SKRect(fx0, Mt, fx1, lane));
-            Ink.Hatch45(canvas, new SKRect(fx0, Mt, fx1, lane), 5, _ink.WeatherHatch);
-            canvas.Restore();
-            Ink.HaloText(canvas, $"{d.Front.Direction} {d.Front.Wind}", (fx0 + fx1) / 2, Mt - 9, SKTextAlign.Center, labelMute, _ink.Ink2, _ink.Surface);
+            var band = new SKRect(fx0, Mt, fx1, lane);
+            Ink.Stripes(canvas, band, _ink.PortWash);
+            using (var edge = Ink.Fill(_ink.PortLine))
+            {
+                canvas.DrawRect(fx0, Mt, 1, lane - Mt, edge);
+            }
+            Ink.HaloText(canvas, $"{d.Front.Direction} {d.Front.Wind}", (fx0 + fx1) / 2, Mt - 9, SKTextAlign.Center, labelMute, _ink.PortInk, _ink.Surface);
         }
 
-        // Slack bands
-        using (var slack = Ink.Fill(_ink.Marine.A(0.10)))
+        // Slack bands: the inset well with dashed edges
+        using (var slack = Ink.Fill(_ink.Inset))
+        using (var slackEdge = Ink.Stroke(_ink.RuleStrong, 1, 3, 3))
         {
             foreach (var win in d.Windows.Where(x => x.Kind is WindowKind.HighSlack or WindowKind.LowSlack))
             {
@@ -129,15 +132,17 @@ public sealed partial class TideChart : SKCanvasElement
                 var b = Math.Min(Ml + pw, X(win.End));
                 if (b > a)
                 {
-                    canvas.DrawRoundRect(new SKRect(a, Mt, b, lane), 2, 2, slack);
+                    canvas.DrawRect(new SKRect(a, Mt, b, lane), slack);
+                    canvas.DrawLine(a + 0.5f, Mt, a + 0.5f, lane, slackEdge);
+                    canvas.DrawLine(b - 0.5f, Mt, b - 0.5f, lane, slackEdge);
                 }
             }
         }
 
         // Midnight and hour labels (every 4 h)
-        using (var midnight = Ink.Stroke(_ink.Ink1.A(0.14), 1, 2, 3))
-        using (var axPaint = Ink.Fill(_ink.Ink2))
-        using (var axInk = Ink.Fill(_ink.Ink1))
+        using (var midnight = Ink.Stroke(_ink.RuleStrong, 1, 2, 3))
+        using (var axPaint = Ink.Fill(_ink.Ink3))
+        using (var axInk = Ink.Fill(_ink.Ink))
         {
             var t = new DateTimeOffset(d.From.Year, d.From.Month, d.From.Day, d.From.Hour, 0, 0, d.From.Offset);
             while (t.Hour % 4 != 0)
@@ -162,7 +167,7 @@ public sealed partial class TideChart : SKCanvasElement
                 }
             }
         }
-        using (var axis = Ink.Stroke(_ink.Ink1.A(0.22), 1))
+        using (var axis = Ink.Stroke(_ink.RuleStrong, 1))
         {
             canvas.DrawLine(Ml, lane, Ml + pw, lane, axis);
         }
@@ -188,10 +193,10 @@ public sealed partial class TideChart : SKCanvasElement
             {
                 IsAntialias = true,
                 Shader = SKShader.CreateLinearGradient(new SKPoint(0, Mt), new SKPoint(0, lane),
-                    [_ink.Marine.A(0.32), _ink.Marine.A(0.03)], null, SKShaderTileMode.Clamp),
+                    [_ink.TideFill.A(0.34), _ink.TideFill.A(0.03)], null, SKShaderTileMode.Clamp),
             };
             canvas.DrawPath(area0, fill);
-            using var dashed = Ink.Stroke(_ink.Ink2, 1.25f, 3, 3);
+            using var dashed = Ink.Stroke(_ink.Tide, 1.6f, 5, 4);
             canvas.DrawPath(line, dashed);
         }
 
@@ -208,7 +213,7 @@ public sealed partial class TideChart : SKCanvasElement
             }
             builder.LineTo(X(d.Now), Y(nowLevel));
             using var obs = builder.Detach();
-            using var solid = Ink.Stroke(_ink.Ink1, 2.25f);
+            using var solid = Ink.Stroke(_ink.TidePast, 2.2f);
             solid.StrokeCap = SKStrokeCap.Round;
             canvas.DrawPath(obs, solid);
         }
@@ -218,13 +223,16 @@ public sealed partial class TideChart : SKCanvasElement
         var nx = X(d.Now);
         if (nx >= Ml && nx <= Ml + pw)
         {
-            using var nowLine = Ink.Stroke(_ink.Ink1, 1);
-            canvas.DrawLine(nx, Mt - 2, nx, lane, nowLine);
-            using var dotFill = Ink.Fill(_ink.Ink1);
+            using var nowLine = Ink.Fill(_ink.AmberFill);
+            canvas.DrawRect(nx - 1, Mt - 2, 2, lane - Mt + 2, nowLine);
             using var dotRing = Ink.Stroke(_ink.Surface, 2);
-            canvas.DrawCircle(nx, Y(nowLevel), 4, dotFill);
-            canvas.DrawCircle(nx, Y(nowLevel), 4, dotRing);
-            Ink.HaloText(canvas, "Now", nx, Mt - 9, SKTextAlign.Center, label, _ink.Ink1, _ink.Surface);
+            canvas.DrawCircle(nx, Y(nowLevel), 5, nowLine);
+            canvas.DrawCircle(nx, Y(nowLevel), 5, dotRing);
+            var nw = label.MeasureText("Now") / 2 + 6;
+            var ncx = Math.Clamp(nx, nw, w - nw);
+            canvas.DrawRoundRect(new SKRect(ncx - nw, Mt - 19, ncx + nw, Mt - 3), 4, 4, nowLine);
+            using var onAmber = Ink.Fill(SwInk.OnAmber);
+            canvas.DrawText("Now", ncx, Mt - 7, SKTextAlign.Center, label, onAmber);
         }
 
         // Next high water label
@@ -235,21 +243,25 @@ public sealed partial class TideChart : SKCanvasElement
             var text = $"HW {hw.Time:HH:mm}";
             var tw = label.MeasureText(text);
             var tx = Math.Min(hx + 7, Ml + pw - tw - 2);
-            Ink.HaloText(canvas, text, tx, Y(hw.Level) - 4, SKTextAlign.Left, label, _ink.Ink1, _ink.Surface);
+            Ink.HaloText(canvas, text, tx, Y(hw.Level) - 4, SKTextAlign.Left, label, _ink.Ink, _ink.Surface);
         }
 
         // Plan tags
         foreach (var (e, x, row) in tags)
         {
             var done = d.Done.Contains(e.Id);
-            var color = done ? _ink.Magenta.A(0.38) : _ink.Magenta;
+            // Planned: inset chip with an ink edge; done: quiet rule edge and faint ink (the planned chip of the timeline)
             var cy = lane + 14 + 18 * row;
-            using var stem = Ink.Stroke(color, 1);
+            using var stem = Ink.Stroke(done ? _ink.Rule : _ink.RuleStrong, 1);
             canvas.DrawLine(x, lane, x, cy - 7, stem);
             var tw = Math.Max(24, chipFont.MeasureText(e.Id) + 10);
-            using var chip = Ink.Fill(color);
-            canvas.DrawRoundRect(new SKRect(x - tw / 2, cy - 7.5f, x + tw / 2, cy + 7.5f), 4, 4, chip);
-            using var chipInk = Ink.Fill(_ink.OnMagenta);
+            var chipRect = new SKRect(x - tw / 2, cy - 7.5f, x + tw / 2, cy + 7.5f);
+            using var chip = Ink.Fill(_ink.Inset);
+            using var chipEdge = Ink.Stroke(done ? _ink.Rule : _ink.Ink, 1);
+            canvas.DrawRoundRect(chipRect, 4, 4, chip);
+            chipRect.Inflate(-0.5f, -0.5f);
+            canvas.DrawRoundRect(chipRect, 4, 4, chipEdge);
+            using var chipInk = Ink.Fill(done ? _ink.Ink3 : _ink.Ink);
             canvas.DrawText(e.Id, x, cy + 3.6f, SKTextAlign.Center, chipFont, chipInk);
         }
     }

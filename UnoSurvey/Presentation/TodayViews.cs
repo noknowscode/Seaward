@@ -693,6 +693,20 @@ public static class TodayViews
         return z > bed - 4 ? -31 + (z - bed) * 0.4 + noise * 0.4 : Math.Max(Math.Max(dsl, near), -86) + noise;
     }
 
+    /// <summary>The echogram's colour band for a backscatter value: how many of the eight steps between −86 and −30 dB it reaches.</summary>
+    public static int SvBand(double sv)
+    {
+        var band = 0;
+        for (var k = 1; k < 9; k++)
+        {
+            if (sv >= -86 + (-30 - -86) * k / 9.0)
+            {
+                band = k;
+            }
+        }
+        return band;
+    }
+
     // ------------------------------------------------------------ text
 
     public static string In(TimeSpan span)

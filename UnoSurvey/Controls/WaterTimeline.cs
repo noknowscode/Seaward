@@ -258,7 +258,7 @@ public sealed partial class WaterTimeline : SKCanvasElement
             }
             else if (b.Kind == SegmentKind.Front)
             {
-                Hatch(canvas, r, ink.PortWash);
+                Ink.Stripes(canvas, r, ink.PortWash);
                 using var edge = Ink.Fill(ink.PortLine);
                 canvas.DrawRect(r.Left, r.Top, 1, r.Height, edge);
             }
@@ -273,7 +273,7 @@ public sealed partial class WaterTimeline : SKCanvasElement
                 }
                 else if (fit.Ahead)
                 {
-                    Hatch(canvas, r, ink.PortWash);
+                    Ink.Stripes(canvas, r, ink.PortWash);
                 }
                 if (fit.SegmentId == probe!.HotId)
                 {
@@ -606,20 +606,6 @@ public sealed partial class WaterTimeline : SKCanvasElement
     }
 
     // ------------------------------------------------------------ helpers
-
-    /// <summary>The prototype's 135° stripes: 2 px of colour every 6 px across the stripe.</summary>
-    private static void Hatch(SKCanvas canvas, SKRect r, SKColor color)
-    {
-        canvas.Save();
-        canvas.ClipRect(r);
-        using var p = Ink.Stroke(color, 2);
-        var step = 6 * MathF.Sqrt(2);
-        for (var x = r.Left - r.Height; x < r.Right; x += step)
-        {
-            canvas.DrawLine(x, r.Bottom, x + r.Height, r.Top, p);
-        }
-        canvas.Restore();
-    }
 
     /// <summary>A small label on a rounded fill, centred on x and kept inside the canvas.</summary>
     private static void Pill(SKCanvas canvas, string text, float cx, float top, SKFont font, SKColor fill, SKColor ink, float padX, float height, float width, float radius)
