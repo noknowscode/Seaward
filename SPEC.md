@@ -342,7 +342,7 @@ Main [Region.Attached]
 
 - API: pointer capture across a ScrollViewer while dragging a card on Skia — spike in step 6; fall back to the inspector path.
 - API: `SystemThemeHelper.SetApplicationTheme` with ThemeResource brushes inside Skia canvases — canvases re-read their ink on `ActualThemeChanged` (as today).
-- Linux desktop needs a system ICU 75 or newer for Uno 7.0.65 text; Ubuntu 24.04 ships 74. Captures here run under WebAssembly where Desktop cannot load it.
+- Build: Uno's ICU data initializer must run on every head; it is skipped whenever `SkipIcuDataInitializerGenerator` is compiler-visible, even empty (fixed in `26a49cb`, which blanked every head since 2026-12-08).
 
 ### Unresolved Questions
 
