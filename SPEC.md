@@ -350,3 +350,21 @@ Main [Region.Attached]
 - "Send plan to bridge" and "Brief the deck" have no real recipient (substituted).
 - Casts and QC, and Crew and watches stay "coming next" (omitted, as in the prototypes).
 - The Android splash colour still follows the old paper.
+
+### As built (2026-12-09)
+
+Where the code differs from this amendment, the code is current:
+
+- **Store:**
+  - `IPlanStore` holds `Book`, a `PlanBook` with placements, undo history, bridge version, send state and dirty flag. These are one signal, so a placement, its undo batch and the Send re-arm change together.
+  - Next to it sit `Done`, `Added`, `Cursor` and `Theme`, in place of separate `Placements`, `History` and `Bridge` signals.
+- **Tokens:** the Seaward colours live in `Themes/Seaward.xaml`. `Themes/Tokens.xaml` keeps only the control-state tokens (hover, segment tray, field focus, focus halo) and the control radius.
+- **Timeline:** `NightTimeline` became `WaterTimeline`, one Skia control used by both Today and Night plan.
+- **Models:**
+  - Today exposes the `View` and `Plan` feeds, with the states `Query`, `Toggled`, `Echo` and `Toast`.
+  - Night plan exposes `View` and `At`, the cursor view, with `Selected`, `Choice` and `Toast`.
+  - Line SL-04 uses an `Echo` state with `ShowTemperature` and `ShowEchogram` commands.
+- **Theme:** the shell applies `ThemeChoice` with `SystemThemeHelper.SetApplicationTheme`. `UNOSURVEY_THEME` works in Release too, and so does `UNOSURVEY_NOW`, which pins the ship's time of day for captures.
+- **Echogram:** drawn from the section model (`SectionChart`, `TodayViews.SvBand`). The bundled image is deleted.
+- **Removed as planned:** the binnacle (compass tape, heading service), saved views, the old chart ink and ramp loaders, and 37 unused strings per language.
+- **Tests:** 73.
