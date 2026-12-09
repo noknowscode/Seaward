@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ApplicationName" xml:space="preserve">
-    <value>Uno Survey</value>
+    <value>Seaward</value>
   </data>
   <data name="Along_PageTitle.Text" xml:space="preserve">
     <value>Along SL-04</value>
@@ -133,10 +133,10 @@
     <value>Along SL-04</value>
   </data>
   <data name="App_Name.Text" xml:space="preserve">
-    <value>Uno Survey</value>
+    <value>Seaward</value>
   </data>
   <data name="App_NameShort.Text" xml:space="preserve">
-    <value>Uno Survey</value>
+    <value>Seaward</value>
   </data>
   <data name="App_Vessel.Text" xml:space="preserve">
     <value>RV Laurentide</value>
@@ -262,7 +262,7 @@
     <value>Today</value>
   </data>
   <data name="Tab_Windows.Tag" xml:space="preserve">
-    <value>Windows</value>
+    <value>Tides</value>
   </data>
   <data name="Tide_Error.Text" xml:space="preserve">
     <value>Tide gauge unreachable</value>
@@ -329,5 +329,56 @@
   </data>
   <data name="Windows_Title.Text" xml:space="preserve">
     <value>Working windows</value>
+  </data>
+  <data name="Rail_Vessel.Text" xml:space="preserve">
+    <value>RV Laurentide · Leg 2</value>
+  </data>
+  <data name="Rail_Today.Text" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Rail_Plan.Text" xml:space="preserve">
+    <value>Night plan</value>
+  </data>
+  <data name="Rail_Windows.Text" xml:space="preserve">
+    <value>Tide windows</value>
+  </data>
+  <data name="Rail_Line.Text" xml:space="preserve">
+    <value>Line SL-04</value>
+  </data>
+  <data name="Rail_Casts.Text" xml:space="preserve">
+    <value>Casts and QC</value>
+  </data>
+  <data name="Rail_Crew.Text" xml:space="preserve">
+    <value>Crew and watches</value>
+  </data>
+  <data name="Rail_ReduceMotion.Content" xml:space="preserve">
+    <value>Reduce motion</value>
+  </data>
+  <data name="Rail_ReduceMotion2.Content" xml:space="preserve">
+    <value>Reduce motion</value>
+  </data>
+  <data name="Rail_Theme.Text" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Theme_Auto.Content" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Theme_Day.Content" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Theme_Night.Content" xml:space="preserve">
+    <value>Night</value>
+  </data>
+  <data name="Theme_Auto2.Content" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Theme_Day2.Content" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Theme_Night2.Content" xml:space="preserve">
+    <value>Night</value>
+  </data>
+  <data name="Tab_Plan.Tag" xml:space="preserve">
+    <value>Night</value>
   </data>
 </root>

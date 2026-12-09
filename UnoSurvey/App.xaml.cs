@@ -109,7 +109,7 @@ public partial class App : Application
         }
 #endif
         MainWindow.SetWindowIcon();
-        MainWindow.Title = "Uno Survey";
+        MainWindow.Title = "Seaward";
 #if DEBUG && HAS_UNO_SKIA
         // Verification runs pin the window size (UNOSURVEY_SIZE=1440x960).
         if (Environment.GetEnvironmentVariable("UNOSURVEY_SIZE") is { } size

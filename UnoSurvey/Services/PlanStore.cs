@@ -7,6 +7,15 @@ public enum ThemeChoice { Auto, Day, Night }
 public enum SendState { Idle, Sending, Sent }
 
 /// <summary>
+/// The night plan's time cursor. At = null follows now. Live is true while a finger or a drag moves it.
+/// A record so the signal never carries null: an MVUX Combine waits on a None.
+/// </summary>
+public sealed record TimeCursor(DateTimeOffset? At, bool Live = false)
+{
+    public static readonly TimeCursor FollowNow = new(At: null);
+}
+
+/// <summary>
 /// The night's placements with their undo batches and the bridge copy. One record so a place, an undo or a send
 /// changes everything it touches at once. Pure: the tests drive it directly.
 /// </summary>
@@ -74,8 +83,8 @@ public interface IPlanStore
 
     Signal<SavedView> View { get; }
 
-    /// <summary>The night plan's cursor; null follows now. The rail's watch list reads it.</summary>
-    Signal<DateTimeOffset?> Cursor { get; }
+    /// <summary>The night plan's cursor. The rail's watch list reads it.</summary>
+    Signal<TimeCursor> Cursor { get; }
 
     Signal<ThemeChoice> Theme { get; }
 
@@ -92,8 +101,15 @@ public sealed class PlanStore(IClock clock, ITideService tides) : IPlanStore
     public Signal<ImmutableHashSet<string>> Done { get; } = new(ImmutableHashSet<string>.Empty);
     public Signal<ImmutableList<PlanEvent>> Added { get; } = new(ImmutableList<PlanEvent>.Empty);
     public Signal<SavedView> View { get; } = new(SavedView.None);
-    public Signal<DateTimeOffset?> Cursor { get; } = new(null);
-    public Signal<ThemeChoice> Theme { get; } = new(ThemeChoice.Auto);
+    public Signal<TimeCursor> Cursor { get; } = new(TimeCursor.FollowNow);
+
+    /// <summary>Auto unless a capture pins the theme (UNOSURVEY_THEME=Light|Dark), so the shell applies the same one.</summary>
+    public Signal<ThemeChoice> Theme { get; } = new(Environment.GetEnvironmentVariable("UNOSURVEY_THEME")?.ToLowerInvariant() switch
+    {
+        "light" => ThemeChoice.Day,
+        "dark" => ThemeChoice.Night,
+        _ => ThemeChoice.Auto,
+    });
 
     public async ValueTask<DayPlan> GetPlanAsync(CancellationToken ct)
     {

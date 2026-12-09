@@ -6,7 +6,7 @@
     <UnoSingleProject>true</UnoSingleProject>
 
     <!-- Display name -->
-    <ApplicationTitle>Uno Survey</ApplicationTitle>
+    <ApplicationTitle>Seaward</ApplicationTitle>
     <!-- App Identifier -->
     <ApplicationId>com.unosurvey.app</ApplicationId>
     <!-- Versions -->
