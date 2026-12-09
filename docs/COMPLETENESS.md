@@ -28,7 +28,7 @@
 | 7 | Forms | Done | CR | Search and Log event fields with focus halo; Enter submits; empty input is ignored. |
 | 8 | Authentication | n/a | — | Not in scope; the user block is static. |
 | 9 | Responsive / adaptive | Done | RP | Narrow < 761 (top bar and bottom tabs), Medium 761–1180, Wide ≥ 1181, Today's extra column ≥ 1281. |
-| 10 | Platform behaviour | Partial | RP desktop + WASM | Android not built or run here (no SDK); CI builds it on PRs and `main`. The Android splash colour is still the old paper. |
+| 10 | Platform behaviour | Partial | RP desktop + WASM | Android not built or run here (no SDK); CI builds it on PRs and `main`. The splash colour is Seaward ground `#DFE4E2` (RP in the WASM manifest; Android not seen); the splash mark and icon are still the compass glass. |
 | 11 | Failure handling | Done | RP + CR | IWLS failure → model, labelled (RP in WASM, where the container could not reach the API). A drop that does not fit is refused with the reason, and nothing is written (CR + tests). |
 | 12 | Accessibility | Partial | CR | Names on icon buttons, station chips, timeline cursor and theme switch. Second cues: slack dashed, front hatched, done ticked, deck state as a word. Not checked with a screen reader (NC). |
 | 13 | Performance | Partial | INF | Canvases redraw on data, size or theme change; the section raster is cached per size, line, theme and mode. No frame-time measurement (NC). |
@@ -43,8 +43,7 @@
 | Medium | Android not built or run in this session. | Open a PR or run the CI workflow; deploy to the Pixel 8. |
 | Medium | No automated UI tests. | Script the interaction list above with the App MCP (`.mcp.json` provided). |
 | Low | `docs/media/` videos and stills show the old design. | Re-record them from the current build. |
-| Low | Android splash colour `#F2EEEA` is the old paper. | Set `UnoSplashScreenBackgroundColor` to `#DFE4E2` and verify it on a device. |
-| Low | At Medium width the search placeholder truncates, and the clock sits right-aligned in its stack. | Shorten the placeholder below 1181 and left-align the clock block. |
+| Low | The app icon and splash mark are still the old compass glass. | Draw them from the Seaward mark in the rail. |
 | Low | Data-driven strings are English; static UI is EN/FR. | Move the `TodayViews`, `NightViews` and `Boards` strings to resources. |
 | Low | Crew edits and placements are session-only. | Persist `IPlanStore` if needed. |
 | Low | "Send plan to bridge" and "Brief the deck" have no recipient. | Agreed substitution. |

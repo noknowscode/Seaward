@@ -349,7 +349,7 @@ Main [Region.Attached]
 - Live CTD data, sea state, air and water temperatures and visibility are sample values (substituted).
 - "Send plan to bridge" and "Brief the deck" have no real recipient (substituted).
 - Casts and QC, and Crew and watches stay "coming next" (omitted, as in the prototypes).
-- The Android splash colour still follows the old paper.
+- The splash colour is now Seaward ground `#DFE4E2`; the splash mark and app icon are still the compass glass.
 
 ### As built (2026-12-09)
 
@@ -368,3 +368,5 @@ Where the code differs from this amendment, the code is current:
 - **Echogram:** drawn from the section model (`SectionChart`, `TodayViews.SvBand`). The bundled image is deleted.
 - **Removed as planned:** the binnacle (compass tape, heading service), saved views, the old chart ink and ramp loaders, and 37 unused strings per language.
 - **Tests:** 73.
+- **Today's search below 1281 px:** as in the prototype, the field folds to its icon and `Ctrl K` hint while idle. On focus or with a query it opens to the Medium or Compact width, still without the label (`SearchStates`).
+- **Clock under the title (≤ 1180 px):** both lines align left with the title.

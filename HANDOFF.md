@@ -82,9 +82,9 @@ The app now follows the uploaded "Seaward" prototypes:
    - **Night plan:** drag a station onto the water, Place all, Undo, Send.
    - **Today:** mark done, fold a group, Temperature/Echogram.
    - **Shell:** the theme switch.
-3. Set the Android splash colour (`UnoSplashScreenBackgroundColor`, still the old paper `#F2EEEA`) to Seaward ground `#DFE4E2`, and verify it on a device.
+3. Check the splash on the Pixel 8: the colour is now Seaward ground `#DFE4E2` (seen in the WASM manifest), but the splash mark and the app icon are still the old compass glass.
 4. Refresh `docs/media/` (videos and stills). They show the old "Chart & Binnacle" design.
-5. Medium width (761–1180): the search placeholder truncates in Today's top card, and the clock sits right-aligned in its stack. Both are cosmetic.
+5. Today's search folds to its icon and `Ctrl K` hint at ≤ 1280 px while idle, as in the prototype, and opens without the label on focus or with a query (`SearchStates`, set from `TodayPage.xaml.cs`).
 6. Design Casts and QC, and Crew and watches. Localize the data-driven strings: plan titles, conditions and summaries are English; static UI is EN/FR.
 7. Persist `IPlanStore` if the plan should survive a restart.
 
