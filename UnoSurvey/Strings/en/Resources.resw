@@ -121,7 +121,7 @@
     <value>Seaward</value>
   </data>
   <data name="Along_PageTitle.Text" xml:space="preserve">
-    <value>Along SL-04</value>
+    <value>Line SL-04</value>
   </data>
   <data name="Track_Temperature.Content" xml:space="preserve">
     <value>Temperature</value>
@@ -307,7 +307,7 @@
     <value>Open</value>
   </data>
   <data name="Windows_PageTitle.Text" xml:space="preserve">
-    <value>Working windows</value>
+    <value>Tide windows</value>
   </data>
   <data name="Windows_PlanLink.Content" xml:space="preserve">
     <value>Plan</value>

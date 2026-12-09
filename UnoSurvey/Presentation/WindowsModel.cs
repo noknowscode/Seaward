@@ -2,8 +2,6 @@ namespace UnoSurvey.Presentation;
 
 public partial record WindowsModel(IClock Clock, ITideService Tides, IPlanStore Store, INavigator Navigator)
 {
-    public IFeed<ClockView> Header => Feed.AsyncEnumerable(Clock.Minutes).Select(now => Boards.Clock(now, Clock.Zone));
-
     public IFeed<TideChartData> Chart => Feed
         .Combine(
             Feed.Async(Tides.GetAsync),

@@ -1,12 +1,11 @@
 <Page x:Class="UnoSurvey.Presentation.WindowsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:utu="using:Uno.Toolkit.UI"
       xmlns:c="using:UnoSurvey.Controls"
       xmlns:mvux="using:Uno.Extensions.Reactive.UI"
       x:Name="PageRoot"
-      Background="{ThemeResource BackgroundBrush}"
-      Foreground="{ThemeResource OnSurfaceBrush}">
+      Background="{ThemeResource SwGroundBrush}"
+      Foreground="{ThemeResource SwInkBrush}">
 
   <Page.Resources>
     <Storyboard x:Name="Entrance">
@@ -49,32 +48,30 @@
             <AdaptiveTrigger MinWindowWidth="0" />
           </VisualState.StateTriggers>
           <VisualState.Setters>
-            <Setter Target="Body.Padding" Value="14,4,14,24" />
-            <Setter Target="Title.Style" Value="{StaticResource DisplayCompactTextStyle}" />
+            <Setter Target="Body.Padding" Value="14,12,14,24" />
             <Setter Target="ListSheet.(Grid.Row)" Value="1" />
             <Setter Target="ListSheet.(Grid.Column)" Value="0" />
+            <Setter Target="ListSheet.Margin" Value="0,16,0,0" />
             <Setter Target="ListCol.Width" Value="0" />
-            <Setter Target="Sheets.ColumnSpacing" Value="0" />
             <Setter Target="ChartHeightRef.Height" Value="236" />
-            <Setter Target="ChartPad.Padding" Value="16,16,16,14" />
+            <Setter Target="ChartPad.Padding" Value="12,14,12,12" />
           </VisualState.Setters>
         </VisualState>
         <VisualState x:Name="Normal">
           <VisualState.StateTriggers>
-            <AdaptiveTrigger MinWindowWidth="600" />
+            <AdaptiveTrigger MinWindowWidth="761" />
           </VisualState.StateTriggers>
           <VisualState.Setters>
-            <Setter Target="Body.Padding" Value="24,8,24,28" />
             <Setter Target="ListSheet.(Grid.Row)" Value="1" />
             <Setter Target="ListSheet.(Grid.Column)" Value="0" />
+            <Setter Target="ListSheet.Margin" Value="0,16,0,0" />
             <Setter Target="ListCol.Width" Value="0" />
-            <Setter Target="Sheets.ColumnSpacing" Value="0" />
             <Setter Target="ChartHeightRef.Height" Value="320" />
           </VisualState.Setters>
         </VisualState>
         <VisualState x:Name="Wide">
           <VisualState.StateTriggers>
-            <AdaptiveTrigger MinWindowWidth="1180" />
+            <AdaptiveTrigger MinWindowWidth="1181" />
           </VisualState.StateTriggers>
         </VisualState>
       </VisualStateGroup>
@@ -87,32 +84,40 @@
 
     <ScrollViewer HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
       <Grid x:Name="Body"
-            MaxWidth="1480"
-            Padding="32,22,32,32"
-            RowSpacing="20">
+            Padding="28,16,28,32"
+            RowSpacing="16">
+        <!--  Fill the width up to 1400 with padding, then stay pinned left like Today  -->
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="1344" />
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
           <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid x:Name="HeaderPanel" Opacity="0">
-          <Grid.RenderTransform>
+        <!--  Header (.top): page name and the gauge it reads  -->
+        <Border x:Name="HeaderPanel"
+                Padding="18,14,18,14"
+                Opacity="0"
+                Style="{StaticResource SwPanelStyle}">
+          <Border.RenderTransform>
             <TranslateTransform x:Name="HeaderRise" />
-          </Grid.RenderTransform>
-          <StackPanel VerticalAlignment="Bottom" Spacing="6">
-            <TextBlock Style="{StaticResource EyebrowTextStyle}" Text="{Binding Chart.Eyebrow}" />
-            <TextBlock x:Name="Title"
-                       x:Uid="Windows_PageTitle"
+          </Border.RenderTransform>
+          <StackPanel>
+            <TextBlock x:Uid="Windows_PageTitle"
                        AutomationProperties.HeadingLevel="Level1"
-                       Style="{StaticResource DisplayTextStyle}"
-                       Text="Working windows" />
+                       Style="{StaticResource SwTopTitleTextStyle}"
+                       Text="Tide windows"
+                       TextTrimming="None"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,2,0,0"
+                       Style="{StaticResource SwMetaTextStyle}"
+                       Text="{Binding Chart.Meta}"
+                       TextWrapping="Wrap" />
           </StackPanel>
-        </Grid>
+        </Border>
 
-        <Grid x:Name="Sheets"
-              Grid.Row="1"
-              ColumnSpacing="24"
-              RowSpacing="20">
+        <Grid x:Name="Sheets" Grid.Row="1">
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -123,15 +128,14 @@
           </Grid.ColumnDefinitions>
 
           <!--  The tide, the bands and the jobs  -->
-          <utu:CardContentControl x:Name="ChartSheet"
+          <Border x:Name="ChartSheet"
                   VerticalAlignment="Top"
                   Opacity="0"
-                  Style="{StaticResource SheetCardStyle}"
-                Translation="0,0,12">
-            <utu:CardContentControl.RenderTransform>
+                  Style="{StaticResource SwPanelStyle}">
+            <Border.RenderTransform>
               <TranslateTransform x:Name="ChartRise" />
-            </utu:CardContentControl.RenderTransform>
-            <Grid x:Name="ChartPad" Padding="24,22,24,18">
+            </Border.RenderTransform>
+            <Grid x:Name="ChartPad" Padding="18,18,18,14">
               <mvux:FeedView x:Name="ChartFeed" Source="{Binding Chart}">
                 <mvux:FeedView.ValueTemplate>
                   <DataTemplate>
@@ -148,14 +152,13 @@
                 <mvux:FeedView.ProgressTemplate>
                   <DataTemplate>
                     <Grid Height="350">
-                      <Rectangle Margin="26,22,6,60"
-                              Fill="{ThemeResource SurfaceVariantBrush}"
-                              RadiusX="6" RadiusY="6"
-                              Opacity="0.6" />
+                      <Border Margin="26,22,6,60"
+                              Opacity="0.7"
+                              Style="{StaticResource SwInsetStyle}" />
                       <TextBlock HorizontalAlignment="Center"
                                  VerticalAlignment="Center"
                                  x:Uid="Tide_Loading2"
-                                 Style="{StaticResource MetaTextStyle}"
+                                 Style="{StaticResource SwMetaTextStyle}"
                                  Text="Reading the Rimouski gauge…" />
                     </Grid>
                   </DataTemplate>
@@ -167,96 +170,96 @@
                                 Spacing="8">
                       <TextBlock HorizontalAlignment="Center"
                                  x:Uid="Tide_Error2"
-                                 Style="{StaticResource BodyStrongTextStyle}"
+                                 Style="{StaticResource SwStrongTextStyle}"
                                  Text="Tide gauge unreachable" />
                       <Button HorizontalAlignment="Center"
                               x:Uid="Common_Retry3"
                               Command="{Binding Refresh, ElementName=ChartFeed}"
                               Content="Try again"
-                              Style="{StaticResource QuietButtonStyle}" />
+                              Style="{StaticResource SwButtonStyle}" />
                     </StackPanel>
                   </DataTemplate>
                 </mvux:FeedView.ErrorTemplate>
               </mvux:FeedView>
             </Grid>
-          </utu:CardContentControl>
+          </Border>
 
           <!--  Next windows  -->
-          <utu:CardContentControl x:Name="ListSheet"
+          <Border x:Name="ListSheet"
                   Grid.Column="1"
+                  Margin="16,0,0,0"
                   VerticalAlignment="Top"
                   Opacity="0"
-                  Style="{StaticResource SheetCardStyle}"
-                Translation="0,0,12">
-            <utu:CardContentControl.RenderTransform>
+                  Style="{StaticResource SwPanelStyle}">
+            <Border.RenderTransform>
               <TranslateTransform x:Name="ListRise" />
-            </utu:CardContentControl.RenderTransform>
-            <Grid Padding="18,18,18,10" RowSpacing="8">
-              <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-              </Grid.RowDefinitions>
-              <Grid Padding="2,0,0,0">
+            </Border.RenderTransform>
+            <StackPanel Padding="0,0,0,6">
+              <Grid Padding="18,12,12,10" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
                 <TextBlock VerticalAlignment="Center"
                            x:Uid="Windows_Next"
                            AutomationProperties.HeadingLevel="Level2"
-                           Style="{StaticResource SheetTitleSmallTextStyle}"
+                           Style="{StaticResource SwPanelTitleTextStyle}"
                            Text="Next windows" />
-                <Button HorizontalAlignment="Right"
+                <Button Grid.Column="1"
                         x:Uid="Windows_PlanLink"
                         AutomationProperties.Name="Open the plan of the day"
                         Command="{Binding OpenPlan}"
                         Content="Plan"
-                        Style="{StaticResource LinkButtonStyle}" />
+                        Style="{StaticResource SwQuietButtonStyle}" />
               </Grid>
-              <mvux:FeedView x:Name="RowsFeed"
-                             Grid.Row="1"
-                             Source="{Binding Rows}">
+              <mvux:FeedView x:Name="RowsFeed" Source="{Binding Rows}">
                 <mvux:FeedView.ValueTemplate>
                   <DataTemplate>
                     <ItemsRepeater ItemsSource="{Binding Data.Rows}">
                       <ItemsRepeater.ItemTemplate>
                         <DataTemplate>
-                          <Grid MinHeight="62">
-                            <Border VerticalAlignment="Top" Style="{StaticResource HairlineStyle}" />
-                            <Grid Padding="6,10,4,10" ColumnSpacing="14">
+                          <Grid MinHeight="58">
+                            <Border VerticalAlignment="Top" Style="{StaticResource SwRuleStyle}" />
+                            <Grid Padding="18,9,16,9" ColumnSpacing="12">
                               <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="54" />
+                                <ColumnDefinition Width="48" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                               </Grid.ColumnDefinitions>
-                              <StackPanel VerticalAlignment="Center" Spacing="1">
-                                <TextBlock Style="{StaticResource TimeTextStyle}" Text="{Binding StartText}" />
-                                <TextBlock Style="{StaticResource TimeSubTextStyle}" Text="{Binding EndText}" />
+                              <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SwNumStrongTextStyle}" Text="{Binding StartText}" />
+                                <TextBlock FontSize="12"
+                                           LineHeight="16"
+                                           Foreground="{ThemeResource SwInk3Brush}"
+                                           Style="{StaticResource SwNumTextStyle}"
+                                           Text="{Binding EndText}" />
                               </StackPanel>
-                              <StackPanel Grid.Column="1"
-                                          VerticalAlignment="Center"
-                                          Spacing="2">
-                                <TextBlock Style="{StaticResource BodyStrongTextStyle}" Text="{Binding Title}" />
-                                <TextBlock Style="{StaticResource MetaTextStyle}" Text="{Binding Detail}" />
+                              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource SwStrongTextStyle}" Text="{Binding Title}" />
+                                <TextBlock Style="{StaticResource SwSmallTextStyle}" Text="{Binding Detail}" />
                               </StackPanel>
-                              <!--  xaml-lint: allow card - read-only "open now" status pill  -->
+                              <!--  Open: dot + word + starboard wash, never colour alone  -->
                               <Border Grid.Column="2"
-                                      Padding="10,4,12,5"
-                                      VerticalAlignment="Center"
-                                      Background="{ThemeResource TertiaryContainerBrush}"
-                                      CornerRadius="999"
+                                      Background="{ThemeResource SwStbdWashBrush}"
+                                      BorderBrush="{ThemeResource SwStbdLineBrush}"
+                                      Style="{StaticResource SwTagStyle}"
                                       Visibility="{Binding IsOpen, Converter={StaticResource TrueToVisible}}">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                   <Ellipse Width="6"
                                            Height="6"
                                            VerticalAlignment="Center"
-                                           Fill="{ThemeResource TertiaryBrush}" />
+                                           Fill="{ThemeResource SwStbdBrush}" />
                                   <TextBlock x:Uid="Windows_Open"
-                                             FontFamily="{StaticResource PlexSansMedium}"
-                                             FontSize="12.5"
-                                             Foreground="{ThemeResource TertiaryBrush}"
+                                             Foreground="{ThemeResource SwStbdInkBrush}"
+                                             Style="{StaticResource SwTagTextStyle}"
                                              Text="Open" />
                                 </StackPanel>
                               </Border>
                               <TextBlock Grid.Column="2"
                                          VerticalAlignment="Center"
-                                         Style="{StaticResource MonoSmallTextStyle}"
+                                         FontSize="12"
+                                         Foreground="{ThemeResource SwInk2Brush}"
+                                         Style="{StaticResource SwNumTextStyle}"
                                          Text="{Binding Status}"
                                          Visibility="{Binding IsOpen, Converter={StaticResource TrueToCollapsed}}" />
                             </Grid>
@@ -268,40 +271,40 @@
                 </mvux:FeedView.ValueTemplate>
                 <mvux:FeedView.ProgressTemplate>
                   <DataTemplate>
-                    <StackPanel Padding="6,8,0,8" Spacing="18">
-                      <Rectangle Width="220" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
-                      <Rectangle Width="180" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
-                      <Rectangle Width="200" Height="12" HorizontalAlignment="Left" Fill="{ThemeResource SurfaceVariantBrush}" RadiusX="6" RadiusY="6" />
+                    <StackPanel Padding="18,8,18,8" Spacing="18">
+                      <Border Width="220" Height="12" HorizontalAlignment="Left" Style="{StaticResource SwInsetStyle}" />
+                      <Border Width="180" Height="12" HorizontalAlignment="Left" Style="{StaticResource SwInsetStyle}" />
+                      <Border Width="200" Height="12" HorizontalAlignment="Left" Style="{StaticResource SwInsetStyle}" />
                     </StackPanel>
                   </DataTemplate>
                 </mvux:FeedView.ProgressTemplate>
                 <mvux:FeedView.NoneTemplate>
                   <DataTemplate>
-                    <TextBlock Margin="6,12,6,12"
+                    <TextBlock Margin="18,12,18,12"
                                x:Uid="Windows_None"
-                               Style="{StaticResource MetaTextStyle}"
+                               Style="{StaticResource SwMetaTextStyle}"
                                Text="No working windows left in the next 24 hours."
                                TextWrapping="Wrap" />
                   </DataTemplate>
                 </mvux:FeedView.NoneTemplate>
                 <mvux:FeedView.ErrorTemplate>
                   <DataTemplate>
-                    <StackPanel Padding="6,12,6,12" Spacing="8">
+                    <StackPanel Padding="18,12,18,12" Spacing="8">
                       <TextBlock x:Uid="Windows_Error"
-                                 Style="{StaticResource MetaTextStyle}"
+                                 Style="{StaticResource SwMetaTextStyle}"
                                  Text="Windows need the tide. The gauge did not answer."
                                  TextWrapping="Wrap" />
                       <Button HorizontalAlignment="Left"
                               x:Uid="Common_Retry4"
                               Command="{Binding Refresh, ElementName=RowsFeed}"
                               Content="Try again"
-                              Style="{StaticResource QuietButtonStyle}" />
+                              Style="{StaticResource SwButtonStyle}" />
                     </StackPanel>
                   </DataTemplate>
                 </mvux:FeedView.ErrorTemplate>
               </mvux:FeedView>
-            </Grid>
-          </utu:CardContentControl>
+            </StackPanel>
+          </Border>
         </Grid>
       </Grid>
     </ScrollViewer>

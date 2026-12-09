@@ -60,9 +60,9 @@ public record TideChartData(
 {
     public bool IsLive => Series.IsLive;
 
-    public string Eyebrow => Series.IsLive
-        ? $"RIMOUSKI GAUGE · LIVE {Series.FetchedAt:HH:mm}"
-        : "RIMOUSKI · TIDE MODEL, GAUGE OFFLINE";
+    public string Meta => Series.IsLive
+        ? $"Rimouski gauge, live at {Series.FetchedAt:HH:mm} · the next 24 hours of water and work"
+        : "Rimouski tide model, gauge offline · the next 24 hours of water and work";
 }
 
 public record WindowRow(string StartText, string EndText, string Title, string Detail, string Status, bool IsOpen, WindowKind Kind)
@@ -90,14 +90,17 @@ public partial record CastRow(Cast Cast, string WhenText)
 public record LineBoard(
     SurveyLine Line,
     IImmutableList<CastRow> Casts,
-    string Eyebrow,
+    string Meta,
     string ProgressText,
     string NextText,
-    string FilterLabel,
-    string EchoCaption)
+    string EchoCaption,
+    bool IsEcho)
 {
     public double Progress => Line.Progress;
-    public bool HasFilter => FilterLabel.Length > 0;
+    public bool IsTemp => !IsEcho;
+
+    /// <summary>The section chart's track: 0 = temperature, 1 = echogram.</summary>
+    public int Mode => IsEcho ? 1 : 0;
 }
 
 public static class Boards
@@ -305,10 +308,9 @@ public static class Boards
 
     // ------------------------------------------------------------ line
 
-    public static LineBoard Line(SurveyLine line, PlanEvent? next, SavedView view, DateTimeOffset echoStart)
+    public static LineBoard Line(SurveyLine line, PlanEvent? next, bool echo, DateTimeOffset echoStart)
     {
         var casts = line.Casts
-            .Where(c => view != SavedView.AwaitingQc || c.Qc == QcStatus.Awaiting)
             .OrderByDescending(c => c.DistanceNm)
             .Select(c => new CastRow(c, $"{c.Time.ToString("HH:mm MMM d", Inv)} · to {c.MaxDepth} m"))
             .ToImmutableList();
@@ -323,8 +325,8 @@ public static class Boards
             : next is not null && next.Station == nextPlanned.Id
                 ? $"Next {nextPlanned.Id} · {next.Time.ToString("HH:mm", Inv)}"
                 : $"Next {nextPlanned.Id}";
-        return new LineBoard(line, casts, $"LINE {line.Name} · {pct}% RUN", progress, nextText,
-            view == SavedView.AwaitingQc ? "Awaiting QC" : "",
-            $"38 kHz since {echoStart.ToString("HH:mm MMM d", Inv)}");
+        var meta = $"{pct}% run · {line.Casts.Count} casts done, {line.Planned.Count} planned";
+        return new LineBoard(line, casts, meta, progress, nextText,
+            $"38 kHz since {echoStart.ToString("HH:mm MMM d", Inv)}", echo);
     }
 }

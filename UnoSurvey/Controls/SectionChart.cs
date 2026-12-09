@@ -187,7 +187,9 @@ public sealed partial class SectionChart : SKCanvasElement
         // Distance axis
         foreach (var x in new[] { 15, 30, 45, 60 })
         {
-            canvas.DrawText(x == 60 ? "60 nm" : x.ToString(CultureInfo.InvariantCulture), Sx(x), Mt + ph + 15, SKTextAlign.Center, ax, axPaint);
+            // The last label ends at the plot's edge instead of centring on it, so its unit stays inside the canvas.
+            canvas.DrawText(x == 60 ? "60 nm" : x.ToString(CultureInfo.InvariantCulture), x == 60 ? Ml + pw : Sx(x), Mt + ph + 15,
+                x == 60 ? SKTextAlign.Right : SKTextAlign.Center, ax, axPaint);
         }
     }
 

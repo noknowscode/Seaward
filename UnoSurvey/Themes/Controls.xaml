@@ -883,17 +883,18 @@
     <Setter Property="Minimum" Value="0" />
     <Setter Property="Maximum" Value="1" />
     <Setter Property="Padding" Value="0" />
-    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
     <Setter Property="IsTabStop" Value="False" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ProgressBar">
           <Grid x:Name="LayoutRoot">
+            <!--  The run ahead: a dashed rule; the run done: solid ink to the ship tick  -->
             <Line VerticalAlignment="Center"
                   Stretch="Fill"
-                  Stroke="{ThemeResource SecondaryLineBrush}"
-                  StrokeDashArray="1.2,0.8"
-                  StrokeThickness="4"
+                  Stroke="{ThemeResource SwRuleStrongBrush}"
+                  StrokeDashArray="2,1.5"
+                  StrokeThickness="2"
                   X1="0"
                   X2="1" />
             <!--  ProgressBar sizes the Rectangle part; the ship tick rides on its end  -->
