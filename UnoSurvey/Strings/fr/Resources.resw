@@ -381,4 +381,109 @@
   <data name="Tab_Plan.Tag" xml:space="preserve">
     <value>Nuit</value>
   </data>
+  <data name="Night_Along.Text" xml:space="preserve">
+    <value>Le long de SL-04</value>
+  </data>
+  <data name="Night_CondCurrent.Text" xml:space="preserve">
+    <value>Courant</value>
+  </data>
+  <data name="Night_CondLight.Text" xml:space="preserve">
+    <value>Clarté</value>
+  </data>
+  <data name="Night_CondTide.Text" xml:space="preserve">
+    <value>Marée</value>
+  </data>
+  <data name="Night_CondWind.Text" xml:space="preserve">
+    <value>Vent</value>
+  </data>
+  <data name="Night_Conditions.Text" xml:space="preserve">
+    <value>Conditions</value>
+  </data>
+  <data name="Night_Crew.Text" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+  <data name="Night_DropHint.Text" xml:space="preserve">
+    <value>Déposez sur la marée pour placer</value>
+  </data>
+  <data name="Night_EmptyBody.Text" xml:space="preserve">
+    <value>Rien n'attend. Envoyez le plan pour que la passerelle appelle l'équipe de pont à temps.</value>
+  </data>
+  <data name="Night_EmptyTitle.Text" xml:space="preserve">
+    <value>Chaque station a sa fenêtre</value>
+  </data>
+  <data name="Night_Gear.Text" xml:space="preserve">
+    <value>Matériel</value>
+  </data>
+  <data name="Night_ItNeeds.Text" xml:space="preserve">
+    <value>Il lui faut</value>
+  </data>
+  <data name="Night_JumpFront.Content" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Night_JumpNow.Content" xml:space="preserve">
+    <value>Maintenant</value>
+  </data>
+  <data name="Night_JumpSlack.Content" xml:space="preserve">
+    <value>Étale BM</value>
+  </data>
+  <data name="Night_JumpSunrise.Content" xml:space="preserve">
+    <value>Lever du soleil</value>
+  </data>
+  <data name="Night_LaneBridge.Text" xml:space="preserve">
+    <value>Passerelle</value>
+  </data>
+  <data name="Night_LaneDeck.Text" xml:space="preserve">
+    <value>Pont</value>
+  </data>
+  <data name="Night_LaneLight.Text" xml:space="preserve">
+    <value>Clarté</value>
+  </data>
+  <data name="Night_LaneScience.Text" xml:space="preserve">
+    <value>Science</value>
+  </data>
+  <data name="Night_LaneSignal.Text" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Night_LegendFront.Text" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Night_LegendSignal.Text" xml:space="preserve">
+    <value>Marques ou feux montrés</value>
+  </data>
+  <data name="Night_LegendSlack.Text" xml:space="preserve">
+    <value>Étale</value>
+  </data>
+  <data name="Night_LegendWater.Text" xml:space="preserve">
+    <value>Niveau d'eau</value>
+  </data>
+  <data name="Night_More.Content" xml:space="preserve">
+    <value>Matériel, équipe et notes</value>
+  </data>
+  <data name="Night_Notes.Text" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Night_PlaceAll.Content" xml:space="preserve">
+    <value>Tout placer au premier créneau</value>
+  </data>
+  <data name="Night_Queue.Text" xml:space="preserve">
+    <value>Stations à placer</value>
+  </data>
+  <data name="Night_QueueHint.Text" xml:space="preserve">
+    <value>Glissez une station sur la marée, ou ouvrez-la pour choisir une fenêtre.</value>
+  </data>
+  <data name="Night_Reading.Text" xml:space="preserve">
+    <value>Lecture du marégraphe de Rimouski…</value>
+  </data>
+  <data name="Night_Title.Text" xml:space="preserve">
+    <value>Planifier la nuit au rythme de la marée</value>
+  </data>
+  <data name="Night_Undo.Text" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Night_Water.Text" xml:space="preserve">
+    <value>La marée cette nuit</value>
+  </data>
+  <data name="Night_WindowsTonight.Text" xml:space="preserve">
+    <value>Fenêtres cette nuit</value>
+  </data>
 </root>

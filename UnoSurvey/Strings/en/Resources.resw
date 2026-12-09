@@ -381,4 +381,109 @@
   <data name="Tab_Plan.Tag" xml:space="preserve">
     <value>Night</value>
   </data>
+  <data name="Night_Along.Text" xml:space="preserve">
+    <value>Along SL-04</value>
+  </data>
+  <data name="Night_CondCurrent.Text" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Night_CondLight.Text" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Night_CondTide.Text" xml:space="preserve">
+    <value>Tide</value>
+  </data>
+  <data name="Night_CondWind.Text" xml:space="preserve">
+    <value>Wind</value>
+  </data>
+  <data name="Night_Conditions.Text" xml:space="preserve">
+    <value>Conditions</value>
+  </data>
+  <data name="Night_Crew.Text" xml:space="preserve">
+    <value>Crew</value>
+  </data>
+  <data name="Night_DropHint.Text" xml:space="preserve">
+    <value>Drop on the water to place</value>
+  </data>
+  <data name="Night_EmptyBody.Text" xml:space="preserve">
+    <value>Nothing is waiting. Send the plan so the bridge can call the deck crew on time.</value>
+  </data>
+  <data name="Night_EmptyTitle.Text" xml:space="preserve">
+    <value>Every station has a window</value>
+  </data>
+  <data name="Night_Gear.Text" xml:space="preserve">
+    <value>Gear</value>
+  </data>
+  <data name="Night_ItNeeds.Text" xml:space="preserve">
+    <value>It needs</value>
+  </data>
+  <data name="Night_JumpFront.Content" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Night_JumpNow.Content" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="Night_JumpSlack.Content" xml:space="preserve">
+    <value>LW slack</value>
+  </data>
+  <data name="Night_JumpSunrise.Content" xml:space="preserve">
+    <value>Sunrise</value>
+  </data>
+  <data name="Night_LaneBridge.Text" xml:space="preserve">
+    <value>Bridge</value>
+  </data>
+  <data name="Night_LaneDeck.Text" xml:space="preserve">
+    <value>Deck</value>
+  </data>
+  <data name="Night_LaneLight.Text" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Night_LaneScience.Text" xml:space="preserve">
+    <value>Science</value>
+  </data>
+  <data name="Night_LaneSignal.Text" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Night_LegendFront.Text" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Night_LegendSignal.Text" xml:space="preserve">
+    <value>Shapes or lights up</value>
+  </data>
+  <data name="Night_LegendSlack.Text" xml:space="preserve">
+    <value>Slack</value>
+  </data>
+  <data name="Night_LegendWater.Text" xml:space="preserve">
+    <value>Water level</value>
+  </data>
+  <data name="Night_More.Content" xml:space="preserve">
+    <value>Gear, crew and notes</value>
+  </data>
+  <data name="Night_Notes.Text" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Night_PlaceAll.Content" xml:space="preserve">
+    <value>Place all at first fit</value>
+  </data>
+  <data name="Night_Queue.Text" xml:space="preserve">
+    <value>Stations to place</value>
+  </data>
+  <data name="Night_QueueHint.Text" xml:space="preserve">
+    <value>Drag a station onto the water, or open it to pick a window.</value>
+  </data>
+  <data name="Night_Reading.Text" xml:space="preserve">
+    <value>Reading the Rimouski gauge…</value>
+  </data>
+  <data name="Night_Title.Text" xml:space="preserve">
+    <value>Plan the night around the water</value>
+  </data>
+  <data name="Night_Undo.Text" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Night_Water.Text" xml:space="preserve">
+    <value>Tonight's water</value>
+  </data>
+  <data name="Night_WindowsTonight.Text" xml:space="preserve">
+    <value>Windows tonight</value>
+  </data>
 </root>

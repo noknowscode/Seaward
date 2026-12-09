@@ -81,9 +81,9 @@ public sealed partial class SectionChart : SKCanvasElement
 
         var pw = w - Ml - Mr;
         var ph = h - Mt - Mb;
-        var len = SectionField.LineLengthNm;
+        const double from = SectionField.LineFrom, to = SectionField.LineTo;
         var zmax = SectionField.MaxDepth;
-        float Sx(double x) => Ml + (float)(x / len) * pw;
+        float Sx(double x) => Ml + (float)((x - from) / (to - from)) * pw;
         float Sz(double z) => Mt + (float)(z / zmax) * ph;
 
         // Depth grid + labels
@@ -104,7 +104,7 @@ public sealed partial class SectionChart : SKCanvasElement
         const int steps = 240;
         for (var i = 0; i <= steps; i++)
         {
-            var x = len * i / steps;
+            var x = from + (to - from) * i / steps;
             var y = Sz(Math.Min(SectionField.Bathymetry(x), zmax));
             if (i == 0)
             {
@@ -116,8 +116,8 @@ public sealed partial class SectionChart : SKCanvasElement
             }
         }
         using var bed = bedBuilder.Snapshot();
-        bedBuilder.LineTo(Sx(len), Mt + ph);
-        bedBuilder.LineTo(Sx(0), Mt + ph);
+        bedBuilder.LineTo(Sx(to), Mt + ph);
+        bedBuilder.LineTo(Sx(from), Mt + ph);
         bedBuilder.Close();
         using (var below = bedBuilder.Detach())
         {
@@ -197,7 +197,7 @@ public sealed partial class SectionChart : SKCanvasElement
         }
 
         // Distance axis
-        foreach (var x in new[] { 0, 20, 40, 60 })
+        foreach (var x in new[] { 15, 30, 45, 60 })
         {
             canvas.DrawText(x == 60 ? "60 nm" : x.ToString(CultureInfo.InvariantCulture), Sx(x), Mt + ph + 15, SKTextAlign.Center, ax, axPaint);
         }
@@ -218,11 +218,11 @@ public sealed partial class SectionChart : SKCanvasElement
         var pixels = new int[width * height];
         var colors = Ink.MarineRamp.Select(c => (c.Alpha << 24) | (c.Blue << 16) | (c.Green << 8) | c.Red).ToArray();
         var casts = line.Casts;
-        var len = SectionField.LineLengthNm;
+        const double from = SectionField.LineFrom, to = SectionField.LineTo;
         var zmax = SectionField.MaxDepth;
         for (var px = 0; px < width; px++)
         {
-            var x = (px + 0.5) / width * len;
+            var x = from + (px + 0.5) / width * (to - from);
             for (var py = 0; py < height; py++)
             {
                 var z = (py + 0.5) / height * zmax;

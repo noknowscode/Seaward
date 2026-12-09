@@ -18,9 +18,17 @@ public interface IClock
 
 public sealed class SystemClock : IClock
 {
+    private readonly TimeSpan _offset;
+
     public SystemClock()
     {
         Zone = ResolveZone();
+        // Screen captures can pin the ship's time of day (UNOSURVEY_NOW=21:40); the clock keeps running from there.
+        if (TimeSpan.TryParse(Environment.GetEnvironmentVariable("UNOSURVEY_NOW"), out var pinned))
+        {
+            var real = Now;
+            _offset = real.Date + pinned - real.DateTime;
+        }
         SessionStart = Now;
     }
 
@@ -28,7 +36,7 @@ public sealed class SystemClock : IClock
 
     public DateTimeOffset SessionStart { get; }
 
-    public DateTimeOffset Now => TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, Zone);
+    public DateTimeOffset Now => TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow + _offset, Zone);
 
     public async IAsyncEnumerable<DateTimeOffset> Minutes([EnumeratorCancellation] CancellationToken ct)
     {

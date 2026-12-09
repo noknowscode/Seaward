@@ -132,3 +132,83 @@ public static class Ink
         }
     }
 }
+
+/// <summary>
+/// Seaward colours for the Skia canvases, per theme. A copy of the roles in Themes/Seaward.xaml (Light = Day, Dark = Night):
+/// a canvas cannot read a ThemeResource, so the two must change together.
+/// </summary>
+public sealed record SwInk(
+    bool IsNight,
+    SKColor Surface,
+    SKColor Inset,
+    SKColor Raised,
+    SKColor Ink,
+    SKColor Ink2,
+    SKColor Ink3,
+    SKColor Rule,
+    SKColor RuleStrong,
+    SKColor Mast,
+    SKColor Port,
+    SKColor PortInk,
+    SKColor PortWash,
+    SKColor PortLine,
+    SKColor Stbd,
+    SKColor StbdInk,
+    SKColor StbdWash,
+    SKColor AmberInk,
+    SKColor AmberFill,
+    SKColor AmberWash,
+    SKColor Shape,
+    SKColor Halyard,
+    SKColor Tide,
+    SKColor TidePast,
+    SKColor TideFill,
+    SKColor Bed,
+    SKColor BedHatch,
+    SKColor[] Ramp)
+{
+    /// <summary>Navigation lights and the ink on amber and on the drop tags: the same in both themes except the tags.</summary>
+    public static readonly SKColor LightRed = SKColor.Parse("#FF6A5A");
+    public static readonly SKColor LightWhite = SKColor.Parse("#F4ECDA");
+    public static readonly SKColor OnAmber = SKColor.Parse("#1A1204");
+
+    public SKColor OnStbd => IsNight ? SKColor.Parse("#06120C") : Surface;
+
+    public SKColor OnPort => IsNight ? SKColor.Parse("#1A0705") : SKColors.White;
+
+    public static readonly SwInk Day = new(
+        false,
+        SKColor.Parse("#F5F7F6"), SKColor.Parse("#EAEEEC"), SKColor.Parse("#FFFFFF"),
+        SKColor.Parse("#0E1312"), SKColor.Parse("#3B4643"), SKColor.Parse("#5A6662"),
+        SKColor.Parse("#CBD2CF"), SKColor.Parse("#A7B1AD"), SKColor.Parse("#C9DAEC"),
+        SKColor.Parse("#B3261E"), SKColor.Parse("#9E2019"), SKColor.Parse("#F6DFDB"), SKColor.Parse("#DFA39C"),
+        SKColor.Parse("#0F6E47"), SKColor.Parse("#0B5F3D"), SKColor.Parse("#D9EEE3"),
+        SKColor.Parse("#7A4700"), SKColor.Parse("#EFA52B"), SKColor.Parse("#F8E8C8"),
+        SKColor.Parse("#0E1312"), SKColor.Parse("#A7B1AD"),
+        SKColor.Parse("#1F4A7F"), SKColor.Parse("#0E1312"), SKColor.Parse("#4576B0"),
+        SKColor.Parse("#C9CFCC"), new SKColor(14, 19, 18, 56),
+        [
+            SKColor.Parse("#E5EDF6"), SKColor.Parse("#C9DAEC"), SKColor.Parse("#A9C3E0"),
+            SKColor.Parse("#86A9D2"), SKColor.Parse("#6390C3"), SKColor.Parse("#4576B0"),
+            SKColor.Parse("#2E5E98"), SKColor.Parse("#1F4A7F"), SKColor.Parse("#133461"),
+        ]);
+
+    public static readonly SwInk Night = new(
+        true,
+        SKColor.Parse("#102238"), SKColor.Parse("#0D1C30"), SKColor.Parse("#15293F"),
+        SKColor.Parse("#DCE4EE"), SKColor.Parse("#9DB0C6"), SKColor.Parse("#8296AE"),
+        SKColor.Parse("#1D3250"), SKColor.Parse("#34506F"), SKColor.Parse("#06101C"),
+        SKColor.Parse("#FF8576"), SKColor.Parse("#FF9488"), SKColor.Parse("#24FF8576"), SKColor.Parse("#73FF8576"),
+        SKColor.Parse("#52D6A0"), SKColor.Parse("#62DCAA"), SKColor.Parse("#2152D6A0"),
+        SKColor.Parse("#F3B54A"), SKColor.Parse("#F3B54A"), SKColor.Parse("#24F3B54A"),
+        SKColor.Parse("#DCE4EE"), SKColor.Parse("#34506F"),
+        SKColor.Parse("#7FB2E8"), SKColor.Parse("#DCE4EE"), SKColor.Parse("#5C91C8"),
+        SKColor.Parse("#08121F"), new SKColor(157, 176, 198, 46),
+        [
+            SKColor.Parse("#132A45"), SKColor.Parse("#18365A"), SKColor.Parse("#1F4471"),
+            SKColor.Parse("#285589"), SKColor.Parse("#33679F"), SKColor.Parse("#447BB5"),
+            SKColor.Parse("#5C91C8"), SKColor.Parse("#7DABDA"), SKColor.Parse("#A6C7EA"),
+        ]);
+
+    public static SwInk For(ElementTheme theme) => theme == ElementTheme.Dark ? Night : Day;
+}

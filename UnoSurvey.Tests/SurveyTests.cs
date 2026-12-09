@@ -9,7 +9,7 @@ public class SurveyTests
     {
         Line.Casts.Select(c => c.Time.ToString("HH:mm MMM d")).Should().Equal(
             "08:15 Nov 29", "12:50 Nov 29", "18:30 Nov 29", "02:05 Nov 30", "09:40 Nov 30");
-        Line.Casts.Select(c => c.MaxDepth).Should().Equal(73, 116, 263, 323, 209);
+        Line.Casts.Select(c => c.MaxDepth).Should().Equal(73, 118, 263, 323, 208);
         Line.Progress.Should().BeApproximately(0.696, 0.001);
     }
 

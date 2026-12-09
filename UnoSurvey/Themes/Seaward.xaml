@@ -63,6 +63,9 @@
       <SolidColorBrush x:Key="SwTideBrush" Color="#1F4A7F" />
       <SolidColorBrush x:Key="SwTidePastBrush" Color="#0E1312" />
       <SolidColorBrush x:Key="SwBedBrush" Color="#C9CFCC" />
+      <!--  Signal glyphs off the mast: shapes by day, lights at night, swapped by theme  -->
+      <x:Double x:Key="SwDayOnlyOpacity">1</x:Double>
+      <x:Double x:Key="SwNightOnlyOpacity">0</x:Double>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -121,6 +124,8 @@
       <SolidColorBrush x:Key="SwTideBrush" Color="#7FB2E8" />
       <SolidColorBrush x:Key="SwTidePastBrush" Color="#DCE4EE" />
       <SolidColorBrush x:Key="SwBedBrush" Color="#08121F" />
+      <x:Double x:Key="SwDayOnlyOpacity">0</x:Double>
+      <x:Double x:Key="SwNightOnlyOpacity">1</x:Double>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 

@@ -41,6 +41,7 @@
   <x:String x:Key="SwIconShip">M4 14l2 5h12l2-5zM12 3v11M8 8h8</x:String>
   <x:String x:Key="SwIconChevron">M9 6l6 6-6 6</x:String>
   <x:String x:Key="SwIconDown">M6 9l6 6 6-6</x:String>
+  <x:String x:Key="SwIconGrip">M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01</x:String>
   <x:String x:Key="SwIconSend">M4 12l16-7-6 16-3-7z</x:String>
   <x:String x:Key="SwIconLog">M5 4h11l3 3v13H5zM9 10h6M9 14h6</x:String>
   <x:String x:Key="SwIconEye">M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z</x:String>

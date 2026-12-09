@@ -1699,4 +1699,231 @@
     </Setter>
   </Style>
 
+  <!--  ============================== Night plan  ==============================  -->
+
+  <!--  Queue card (.card): raised face, grip in the 34 px gutter, ink-3 rim on hover  -->
+  <Style x:Key="SwCardButtonStyle" BasedOn="{StaticResource SwButtonStyle}" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource SwRaisedBrush}" />
+    <Setter Property="Padding" Value="34,12,12,12" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+  </Style>
+
+  <!--  Station on the section (.st-btn) and its states: done, planned or queued, open in the inspector  -->
+  <Style x:Key="SwStationButtonStyle" BasedOn="{StaticResource SwButtonStyle}" TargetType="Button">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="6,0,6,0" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusS}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFontBold}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+  </Style>
+  <Style x:Key="SwStationDoneButtonStyle" BasedOn="{StaticResource SwStationButtonStyle}" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk3Brush}" />
+  </Style>
+  <Style x:Key="SwStationPlannedButtonStyle" BasedOn="{StaticResource SwStationButtonStyle}" TargetType="Button">
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwInkBrush}" />
+  </Style>
+  <Style x:Key="SwStationOpenButtonStyle" BasedOn="{StaticResource SwStationButtonStyle}" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource SwPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwPrimaryBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwPrimaryInkBrush}" />
+  </Style>
+
+  <!--  Cursor jumps (.jump): quiet pills  -->
+  <Style x:Key="SwJumpButtonStyle" BasedOn="{StaticResource SwButtonStyle}" TargetType="Button">
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Padding" Value="10,0,10,0" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusPill}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <!--  Inspector close (.insp-x): 36 px square, rule rim  -->
+  <Style x:Key="SwSquareButtonStyle" BasedOn="{StaticResource SwButtonStyle}" TargetType="Button">
+    <Setter Property="Width" Value="36" />
+    <Setter Property="Height" Value="36" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+  </Style>
+
+  <!--  The time cursor's handle (.cursor-handle): a primary pill under the track  -->
+  <Style x:Key="SwCursorHandleStyle" BasedOn="{StaticResource SwPrimaryButtonStyle}" TargetType="Button">
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Height" Value="26" />
+    <Setter Property="Padding" Value="9,0,9,0" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusPill}" />
+    <Setter Property="FontFamily" Value="{StaticResource NumFontSemiBold}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <!--  Send, once the bridge has the plan (.btn-primary.sent): starboard face, disabled until the plan changes  -->
+  <Style x:Key="SwSentButtonStyle" BasedOn="{StaticResource SwPrimaryButtonStyle}" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource SwStbdBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwStbdBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwSurfaceBrush}" />
+  </Style>
+
+  <!--  A window in the inspector (.opt): radio row; ink ring when chosen, inset face when it cannot fit  -->
+  <Style x:Key="SwOptionRadioStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="RadioButton">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid x:Name="Root"
+                Padding="10,9,10,9"
+                Background="Transparent"
+                BorderBrush="{ThemeResource SwRuleBrush}"
+                BorderThickness="1"
+                CornerRadius="{StaticResource SwRadiusM}"
+                ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="18" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid Width="14" Height="14" Margin="0,2,0,0" VerticalAlignment="Top">
+              <Ellipse x:Name="Ring" Stroke="{ThemeResource SwInk2Brush}" StrokeThickness="1.5" />
+              <Ellipse x:Name="Dot" Width="6" Height="6" Fill="{ThemeResource SwInkBrush}" Opacity="0" />
+            </Grid>
+            <ContentPresenter x:Name="ContentPresenter"
+                              Grid.Column="1"
+                              HorizontalContentAlignment="Stretch"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <Border x:Name="ChosenRing"
+                    Grid.ColumnSpan="2"
+                    Margin="-10,-9,-10,-9"
+                    BorderBrush="{ThemeResource SwInkBrush}"
+                    BorderThickness="2"
+                    CornerRadius="{StaticResource SwRadiusM}"
+                    IsHitTestVisible="False"
+                    Opacity="0" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Root.BorderBrush" Value="{ThemeResource SwRuleStrongBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Root.BorderBrush" Value="{ThemeResource SwRuleStrongBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Background" Value="{ThemeResource SwInsetBrush}" />
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwRuleStrongBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="ChosenRing.Opacity" Value="1" />
+                    <Setter Target="Dot.Opacity" Value="1" />
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  "Gear, crew and notes" (details.more): chevron turns a quarter when open  -->
+  <Style x:Key="SwDisclosureStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="ToggleButton">
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFontSemiBold}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Grid x:Name="Root" Background="Transparent" ColumnSpacing="6" MinHeight="{TemplateBinding MinHeight}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <c:LineIcon x:Name="Chevron"
+                        Width="16"
+                        Height="16"
+                        Foreground="{TemplateBinding Foreground}"
+                        Glyph="{StaticResource IconChevronRight}"
+                        RenderTransformOrigin="0.5,0.5"
+                        StrokeThickness="2.2">
+              <c:LineIcon.RenderTransform>
+                <RotateTransform x:Name="Turn" />
+              </c:LineIcon.RenderTransform>
+            </c:LineIcon>
+            <ContentPresenter x:Name="ContentPresenter"
+                              Grid.Column="1"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed" />
+                <VisualState x:Name="Disabled" />
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="Turn.Angle" Value="90" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Turn.Angle" Value="90" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="Turn.Angle" Value="90" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Small pill on a queue card (.need)  -->
+  <Style x:Key="SwNeedPillStyle" TargetType="Border">
+    <Setter Property="Padding" Value="7,1,7,1" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusPill}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
 </ResourceDictionary>

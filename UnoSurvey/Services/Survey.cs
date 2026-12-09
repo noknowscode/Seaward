@@ -8,33 +8,46 @@ namespace UnoSurvey.Services;
 /// </summary>
 public static class SectionField
 {
-    public const double LineLengthNm = 62.0;
-    public const double MaxDepth = 340.0;
+    /// <summary>The stretch of SL-04 the sections draw, in nautical miles from its start: P-07 to just past M-3.</summary>
+    public const double LineFrom = 15, LineTo = 60;
+
+    public const double MaxDepth = 350.0;
 
     /// <summary>Band edges (°C) for the contoured section; one sea-ramp colour per band.</summary>
     public static readonly double[] Edges = [-0.5, 0.25, 1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25];
 
-    public static double Bathymetry(double x)
-        => 62 + 268 * Math.Exp(-Math.Pow((x - 27.5) / 15.5, 2)) + 6 * Math.Sin(x / 2.3) + 4 * Math.Sin(x / 0.9);
+    /// <summary>Seabed along SL-04: distance (nm) and depth (m), smoothstepped between soundings.</summary>
+    private static readonly (double Nm, double Depth)[] Bed =
+    [
+        (15, 60), (18.2, 80), (21, 95), (24.6, 125), (28, 190), (31, 270), (34, 318), (37.4, 330), (40, 300),
+        (43.1, 215), (45.5, 150), (48, 112), (50.5, 118), (53, 128), (55.5, 135), (57.8, 141), (60, 136),
+    ];
 
-    public static double Temperature(double x, double z)
+    public static double Bathymetry(double x)
     {
-        var mld = 34 + 9 * Math.Sin(x / 9.0);
-        var ts = 3.25 - 0.018 * x;
-        var zc = 96 + 9 * Math.Cos(x / 7.0);
-        var tmin = 0.22 + 0.55 * (x / 40.0);
-        var tdeep = 5.35 + 0.15 * Math.Sin(x / 11);
-        if (z <= zc)
+        for (var i = 1; i < Bed.Length; i++)
         {
-            return tmin + (ts - tmin) * (1 - Smooth(mld, zc, z));
+            if (x <= Bed[i].Nm)
+            {
+                var (a, b) = (Bed[i - 1], Bed[i]);
+                var k = Math.Clamp((x - a.Nm) / (b.Nm - a.Nm), 0, 1);
+                k = k * k * (3 - 2 * k);
+                return a.Depth + (b.Depth - a.Depth) * k;
+            }
         }
-        return tmin + (tdeep - tmin) * Smooth(zc + 25, 255, z);
+        return Bed[^1].Depth;
     }
 
-    private static double Smooth(double a, double b, double x)
+    /// <summary>
+    /// Late-November temperature (°C) at distance x (nm) and depth z (m): a cooling surface layer, the cold intermediate
+    /// layer near 80 m, and warm deep water in the channel below about 175 m.
+    /// </summary>
+    public static double Temperature(double x, double z)
     {
-        var t = Math.Clamp((x - a) / (b - a), 0, 1);
-        return t * t * (3 - 2 * t);
+        var s = 1 / (1 + Math.Exp(-(z - 175) / 28));
+        var core = 82 + 10 * Math.Sin(x / 7);
+        var cil = 2.9 - 0.25 * (x - 15) / 45 - (3.3 + 0.25 * Math.Sin(x / 4.2)) * Math.Exp(-Math.Pow((z - core) / 36, 2));
+        return 5.75 * s + (1 - s) * cil;
     }
 
     /// <summary>
@@ -43,7 +56,7 @@ public static class SectionField
     /// </summary>
     public static double Interpolated(IReadOnlyList<Cast> casts, double x, double z)
     {
-        if (casts.Count == 0 || z > Bathymetry(x) || x > casts[^1].DistanceNm || x < 0)
+        if (casts.Count == 0 || z > Bathymetry(x) || x > casts[^1].DistanceNm || x < LineFrom)
         {
             return double.NaN;
         }
@@ -112,16 +125,19 @@ public sealed class SurveyService(IClock clock) : ISurveyService
 
     public static SurveyLine Build(DateTimeOffset anchor)
     {
-        Cast At(string id, double x, int h, int m, QcStatus qc, int? suspect = null)
-            => new(id, x, (int)Math.Floor(SectionField.Bathymetry(x) - 7), anchor - new TimeSpan(h, m, 0), qc, suspect);
+        // Each cast sits on its station, as the night plan's section places them.
+        static double Nm(string station) => Voyage.Stations.First(s => s.Name == station).Nm;
+
+        Cast At(string id, int h, int m, QcStatus qc, int? suspect = null)
+            => new(id, Nm(id), (int)Math.Floor(SectionField.Bathymetry(Nm(id)) - 7), anchor - new TimeSpan(h, m, 0), qc, suspect);
 
         var casts = ImmutableList.Create(
-            At("P-07", 0.8, 28, 0, QcStatus.Passed),
-            At("P-08", 9.6, 23, 25, QcStatus.Suspect, 112),
-            At("P-09", 19.2, 17, 45, QcStatus.Awaiting),
-            At("P-10", 28.8, 10, 10, QcStatus.Awaiting),
-            At("P-11", 38.4, 2, 35, QcStatus.Awaiting));
-        var planned = ImmutableList.Create(new PlannedCast("P-12", 48.0), new PlannedCast("P-13", 57.6));
+            At("P-07", 28, 0, QcStatus.Passed),
+            At("P-08", 23, 25, QcStatus.Suspect, 112),
+            At("P-09", 17, 45, QcStatus.Awaiting),
+            At("P-10", 10, 10, QcStatus.Awaiting),
+            At("P-11", 2, 35, QcStatus.Awaiting));
+        var planned = ImmutableList.Create(new PlannedCast("P-12", Nm("P-12")), new PlannedCast("P-13", Nm("P-13")));
         return new SurveyLine("SL-04", 61.9, 43.1, casts, planned);
     }
 }
