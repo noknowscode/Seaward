@@ -17,8 +17,8 @@
     <!-- Package Description -->
     <Description>Day planner for an oceanographic survey crew: working windows, live heading and the survey line.</Description>
 
-    <!-- Splash on chart paper; the icon is the binnacle glass with the compass mark. -->
-    <UnoSplashScreenBackgroundColor>#F2EEEA</UnoSplashScreenBackgroundColor>
+    <!-- Splash on the Seaward day ground (SwGroundBrush, Light). The icon and splash mark are still the compass glass. -->
+    <UnoSplashScreenBackgroundColor>#DFE4E2</UnoSplashScreenBackgroundColor>
     <UnoIconForegroundScale>0.72</UnoIconForegroundScale>
 
     <!-- Uno0001 = API not implemented on this target. Fail the build instead of shipping a silent no-op. -->
