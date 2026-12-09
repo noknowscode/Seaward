@@ -38,9 +38,9 @@
 
   <Style x:Key="FocusRingBase" TargetType="Control">
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
     <Setter Property="FocusVisualPrimaryThickness" Value="2" />
-    <Setter Property="FocusVisualSecondaryBrush" Value="{ThemeResource SurfaceBrush}" />
+    <Setter Property="FocusVisualSecondaryBrush" Value="{ThemeResource SwSurfaceBrush}" />
     <Setter Property="FocusVisualSecondaryThickness" Value="1" />
     <Setter Property="FocusVisualMargin" Value="-3" />
   </Style>
@@ -59,9 +59,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Button">
-          <Grid x:Name="Root"
-                Shadow="{StaticResource AppShadow}"
-                Translation="0,0,14">
+          <Grid x:Name="Root">
             <Grid.RenderTransform>
               <TranslateTransform x:Name="Lift" />
             </Grid.RenderTransform>
@@ -515,7 +513,7 @@
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
     <Setter Property="FocusVisualMargin" Value="-2" />
     <Setter Property="Template">
       <Setter.Value>
@@ -533,9 +531,7 @@
                     BorderBrush="{ThemeResource SheetRimBrush}"
                     BorderThickness="1"
                     CornerRadius="10"
-                    Opacity="0"
-                    Shadow="{StaticResource AppShadow}"
-                    Translation="0,0,6" />
+                    Opacity="0" />
             <ContentPresenter x:Name="ContentPresenter"
                               Padding="{TemplateBinding Padding}"
                               HorizontalContentAlignment="Stretch"
@@ -620,7 +616,7 @@
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="MinHeight" Value="60" />
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="utu:TabBarItem">
@@ -773,13 +769,13 @@
 
   <!--  Why a template: the label only changes ink and gains a hover wash; the Toolkit item template carries an icon box and plate this switch has no use for.  -->
   <Style x:Key="SegmentTabItemStyle" TargetType="utu:TabBarItem">
-    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceVariantBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
-    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="FontSize" Value="12" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="VerticalAlignment" Value="Stretch" />
     <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SecondaryBrush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
     <Setter Property="FocusVisualMargin" Value="1" />
     <Setter Property="Template">
       <Setter.Value>
@@ -788,7 +784,7 @@
             <Border x:Name="Hover"
                     Margin="3"
                     Background="{ThemeResource HoverOverlayBrush}"
-                    CornerRadius="9"
+                    CornerRadius="4"
                     Opacity="0" />
             <ContentPresenter x:Name="Label"
                               HorizontalAlignment="Center"
@@ -816,6 +812,7 @@
                 </VisualState>
                 <VisualState x:Name="Selected">
                   <VisualState.Setters>
+                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
                     <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
                     <Setter Target="Hover.Opacity" Value="0" />
                   </VisualState.Setters>
@@ -847,10 +844,10 @@
 
   <!--  Two-way switch: the Toolkit TabBar on a tray, the paper thumb is its selection indicator, sliding below the labels  -->
   <Style x:Key="SegmentedTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
-    <Setter Property="Height" Value="44" />
-    <Setter Property="MinHeight" Value="44" />
-    <Setter Property="Background" Value="{ThemeResource SegmentTrayBrush}" />
-    <Setter Property="BorderBrush" Value="{ThemeResource HoverOverlayBrush}" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Background" Value="{ThemeResource SwInsetBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
     <Setter Property="Padding" Value="0" />
@@ -862,13 +859,11 @@
       <Setter.Value>
         <DataTemplate>
           <Rectangle Margin="3"
-                     Fill="{ThemeResource SurfaceBrush}"
-                     RadiusX="9"
-                     RadiusY="9"
-                     Shadow="{StaticResource AppShadow}"
-                     Stroke="{ThemeResource SheetRimBrush}"
-                     StrokeThickness="1"
-                     Translation="0,0,8" />
+                     Fill="{ThemeResource SwSurfaceBrush}"
+                     RadiusX="4"
+                     RadiusY="4"
+                     Stroke="{ThemeResource SwRuleBrush}"
+                     StrokeThickness="1" />
         </DataTemplate>
       </Setter.Value>
     </Setter>
@@ -952,8 +947,7 @@
     <Setter Property="CornerRadius" Value="{StaticResource SheetRadius}" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="IsTabStop" Value="False" />
-    <Setter Property="Shadow" Value="{StaticResource AppShadow}" />
-  </Style>
+      </Style>
 
   <!--  Instrument glass: the same card on the dark fixed ground  -->
   <Style x:Key="GlassCardStyle" BasedOn="{StaticResource OutlinedCardContentControlStyle}" TargetType="utu:CardContentControl">
@@ -980,8 +974,7 @@
     <Setter Property="CornerRadius" Value="{StaticResource InstrumentRadius}" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="IsTabStop" Value="False" />
-    <Setter Property="Shadow" Value="{StaticResource AppShadow}" />
-  </Style>
+      </Style>
 
   <Style x:Key="HairlineStyle" TargetType="Border">
     <Setter Property="Height" Value="1" />
@@ -1000,6 +993,532 @@
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+
+  <!--  ============================================================  Seaward  -->
+  <!--
+    Flat controls from the prototype (.btn, .btn-primary, .btn-quiet, .tick-btn, .seg, .panel, .tag, .nav-item, .toast).
+    Why templates: each face carries its own hover and press wash over a 1 px rule; Button lightweight keys cannot add
+    the wash layer or the 1 px press offset.
+  -->
+  <Style x:Key="SwButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource SwSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleStrongBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFontSemiBold}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="Padding" Value="14,0,14,0" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusM}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Lift" />
+            </Grid.RenderTransform>
+            <Border x:Name="Face"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="Wash"
+                    Background="{ThemeResource SwHoverBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter x:Name="ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="1" />
+                    <Setter Target="Face.BorderBrush" Value="{ThemeResource SwInk3Brush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="1" />
+                    <Setter Target="Wash.Background" Value="{ThemeResource SwPressBrush}" />
+                    <Setter Target="Lift.Y" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="SwPrimaryButtonStyle" BasedOn="{StaticResource SwButtonStyle}" TargetType="Button">
+    <Setter Property="Background" Value="{ThemeResource SwPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwPrimaryBrush}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwPrimaryInkBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root">
+            <Grid.RenderTransform>
+              <TranslateTransform x:Name="Lift" />
+            </Grid.RenderTransform>
+            <Border x:Name="Face"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <ContentPresenter x:Name="ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwPrimaryHoverBrush}" />
+                    <Setter Target="Face.BorderBrush" Value="{ThemeResource SwPrimaryHoverBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwPrimaryHoverBrush}" />
+                    <Setter Target="Lift.Y" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="SwQuietButtonStyle" BasedOn="{StaticResource SwButtonStyle}" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+    <Setter Property="Padding" Value="10,0,10,0" />
+  </Style>
+
+  <!--  Whole-row hit target: group headers, plan rows, queue cards, condition jumps  -->
+  <Style x:Key="SwRowButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="FocusVisualMargin" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}" />
+            <Border x:Name="Wash"
+                    Background="{ThemeResource SwHoverBrush}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    Opacity="0" />
+            <ContentPresenter Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Wash.Opacity" Value="1" />
+                    <Setter Target="Wash.Background" Value="{ThemeResource SwPressBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Round done tick (.tick-btn): ring, hover shows a faint tick, checked fills starboard  -->
+  <Style x:Key="SwTickButtonStyle" TargetType="ToggleButton">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
+    <Setter Property="FocusVisualMargin" Value="-2" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Grid Background="Transparent">
+            <Ellipse x:Name="Ring"
+                     Fill="Transparent"
+                     Stroke="{ThemeResource SwRuleStrongBrush}"
+                     StrokeThickness="1.5" />
+            <Path x:Name="Tick"
+                  Width="14"
+                  Height="14"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Data="M5 12.5l4.5 4.5L19 7.5"
+                  Opacity="0"
+                  Stretch="Uniform"
+                  Stroke="{ThemeResource SwInk3Brush}"
+                  StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round"
+                  StrokeStartLineCap="Round"
+                  StrokeThickness="2" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwInk2Brush}" />
+                    <Setter Target="Tick.Opacity" Value="1" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwInk2Brush}" />
+                    <Setter Target="Ring.Fill" Value="{ThemeResource SwPressBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="Ring.Fill" Value="{ThemeResource SwStbdBrush}" />
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwStbdBrush}" />
+                    <Setter Target="Tick.Opacity" Value="1" />
+                    <Setter Target="Tick.Stroke" Value="{ThemeResource SwSurfaceBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Ring.Fill" Value="{ThemeResource SwStbdBrush}" />
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwStbdBrush}" />
+                    <Setter Target="Tick.Opacity" Value="1" />
+                    <Setter Target="Tick.Stroke" Value="{ThemeResource SwSurfaceBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="CheckedPressed">
+                  <VisualState.Setters>
+                    <Setter Target="Ring.Fill" Value="{ThemeResource SwStbdBrush}" />
+                    <Setter Target="Ring.Stroke" Value="{ThemeResource SwStbdBrush}" />
+                    <Setter Target="Tick.Opacity" Value="1" />
+                    <Setter Target="Tick.Stroke" Value="{ThemeResource SwSurfaceBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Segment (.seg button): RadioButtons in a tray; the checked one lifts to the surface  -->
+  <Style x:Key="SwSegmentStyle" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="Padding" Value="8,0,8,0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid x:Name="Root" Background="Transparent">
+            <Border x:Name="Face"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="4" />
+            <ContentPresenter x:Name="Label"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource SwInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource SwInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="Root.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwSurfaceBrush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource SwInkBrush}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <!--  The same segment on the mast  -->
+  <Style x:Key="SwMastSegmentStyle" BasedOn="{StaticResource SwSegmentStyle}" TargetType="RadioButton">
+    <Setter Property="Foreground" Value="{ThemeResource SwMastInk2Brush}" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwMastFocusBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid x:Name="Root" Background="Transparent">
+            <Border x:Name="Face"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="4" />
+            <ContentPresenter x:Name="Label"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Label.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled" />
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="CheckStates">
+                <VisualState x:Name="Checked">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
+                    <Setter Target="Label.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Unchecked" />
+                <VisualState x:Name="Indeterminate" />
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style x:Key="SwSegTrayStyle" TargetType="Border">
+    <Setter Property="Padding" Value="3" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusM}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{ThemeResource SwInsetBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleBrush}" />
+  </Style>
+
+  <!--  Panel (.panel) and inset well  -->
+  <Style x:Key="SwPanelStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource SwSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusL}" />
+  </Style>
+  <Style x:Key="SwInsetStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource SwInsetBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusM}" />
+  </Style>
+  <Style x:Key="SwRuleStyle" TargetType="Border">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{ThemeResource SwRuleBrush}" />
+  </Style>
+
+  <!--  State tag (.tag): every tag carries an icon or dot and a word, so colour never travels alone  -->
+  <Style x:Key="SwTagStyle" TargetType="Border">
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="Padding" Value="9,0,9,0" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusPill}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{ThemeResource SwInsetBrush}" />
+    <Setter Property="BorderBrush" Value="{ThemeResource SwRuleBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="SwTagTextStyle" BasedOn="{StaticResource SwSmallTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontSemiBold}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!--  Rail navigation (.nav-item) on the mast  -->
+  <Style x:Key="SwRailTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
+    <Setter Property="Orientation" Value="Vertical" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="ItemsPanel">
+      <Setter.Value>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Vertical" Spacing="2" />
+        </ItemsPanelTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="SwRailItemStyle" TargetType="utu:TabBarItem">
+    <Setter Property="Foreground" Value="{ThemeResource SwMastInk2Brush}" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="Padding" Value="10,0,10,0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="UseSystemFocusVisuals" Value="True" />
+    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwMastFocusBrush}" />
+    <Setter Property="FocusVisualMargin" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="utu:TabBarItem">
+          <Grid x:Name="LayoutRoot" Background="Transparent">
+            <Border x:Name="Face"
+                    Background="Transparent"
+                    CornerRadius="{StaticResource SwRadiusM}" />
+            <ContentPresenter x:Name="ContentPresenter"
+                              Padding="{TemplateBinding Padding}"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Center"
+                              Content="{TemplateBinding Content}"
+                              FontFamily="{TemplateBinding FontFamily}"
+                              FontSize="{TemplateBinding FontSize}"
+                              Foreground="{TemplateBinding Foreground}" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="CommonStates">
+                <VisualState x:Name="Normal" />
+                <VisualState x:Name="PointerOver">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Pressed">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Selected">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                    <Setter Target="ContentPresenter.FontFamily" Value="{StaticResource UiFontBold}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PointerOverSelected">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                    <Setter Target="ContentPresenter.FontFamily" Value="{StaticResource UiFontBold}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="PressedSelected">
+                  <VisualState.Setters>
+                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
+                    <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SwMastInkBrush}" />
+                    <Setter Target="ContentPresenter.FontFamily" Value="{StaticResource UiFontBold}" />
+                  </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="Disabled">
+                  <VisualState.Setters>
+                    <Setter Target="LayoutRoot.Opacity" Value="0.45" />
+                  </VisualState.Setters>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!--  Toast (.toast): the primary colour, raised over the page  -->
+  <Style x:Key="SwToastStyle" TargetType="Border">
+    <Setter Property="Background" Value="{ThemeResource SwPrimaryBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource SwRadiusL}" />
+    <Setter Property="Padding" Value="16,6,6,6" />
+    <Setter Property="MinHeight" Value="44" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Margin" Value="0,0,0,24" />
+  </Style>
+  <Style x:Key="SwToastButtonStyle" BasedOn="{StaticResource SwQuietButtonStyle}" TargetType="Button">
+    <Setter Property="Foreground" Value="{ThemeResource SwPrimaryInkBrush}" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFontBold}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="MinHeight" Value="32" />
   </Style>
 
 </ResourceDictionary>

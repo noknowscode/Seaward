@@ -2,18 +2,103 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!--
-    IBM Plex, static instances (one file per weight, so FontWeight stays Normal and nothing is synthesized).
-    The #fragment is the family name from each file's name table.
-    Eyebrows are written in capitals in the strings themselves: CharacterSpacing is a no-op on Skia.
+    Seaward type: Atkinson Hyperlegible Next for UI, Atkinson Hyperlegible Mono for numbers, times and codes.
+    Static instances (Skia renders a variable font's default instance only), cut from Google Fonts' variable
+    files with fontTools; each weight has its own family name. OFL: Assets/Fonts/OFL.txt.
   -->
-  <FontFamily x:Key="PlexSans">ms-appx:///Assets/Fonts/IBMPlexSans_Regular.ttf#IBM Plex Sans</FontFamily>
-  <FontFamily x:Key="PlexSansMedium">ms-appx:///Assets/Fonts/IBMPlexSans_Medium.ttf#IBM Plex Sans Medium</FontFamily>
-  <FontFamily x:Key="PlexSansSemiBold">ms-appx:///Assets/Fonts/IBMPlexSans_SemiBold.ttf#IBM Plex Sans SemiBold</FontFamily>
-  <FontFamily x:Key="PlexCondensed">ms-appx:///Assets/Fonts/IBMPlexSansCondensed_SemiBold.ttf#IBM Plex Sans Condensed SemiBold</FontFamily>
-  <FontFamily x:Key="PlexMonoLight">ms-appx:///Assets/Fonts/IBMPlexMono_Light.ttf#IBM Plex Mono Light</FontFamily>
-  <FontFamily x:Key="PlexMono">ms-appx:///Assets/Fonts/IBMPlexMono_Regular.ttf#IBM Plex Mono</FontFamily>
-  <FontFamily x:Key="PlexMonoMedium">ms-appx:///Assets/Fonts/IBMPlexMono_Medium.ttf#IBM Plex Mono Medium</FontFamily>
-  <FontFamily x:Key="PlexMonoSemiBold">ms-appx:///Assets/Fonts/IBMPlexMono_SemiBold.ttf#IBM Plex Mono SemiBold</FontFamily>
+  <FontFamily x:Key="UiFont">ms-appx:///Assets/Fonts/AtkinsonHyperlegibleNext_Regular.ttf#Atkinson Hyperlegible Next</FontFamily>
+  <FontFamily x:Key="UiFontSemiBold">ms-appx:///Assets/Fonts/AtkinsonHyperlegibleNext_SemiBold.ttf#Atkinson Hyperlegible Next SemiBold</FontFamily>
+  <FontFamily x:Key="UiFontBold">ms-appx:///Assets/Fonts/AtkinsonHyperlegibleNext_Bold.ttf#Atkinson Hyperlegible Next Bold</FontFamily>
+  <FontFamily x:Key="NumFont">ms-appx:///Assets/Fonts/AtkinsonHyperlegibleMono_Regular.ttf#Atkinson Hyperlegible Mono</FontFamily>
+  <FontFamily x:Key="NumFontMedium">ms-appx:///Assets/Fonts/AtkinsonHyperlegibleMono_Medium.ttf#Atkinson Hyperlegible Mono Medium</FontFamily>
+  <FontFamily x:Key="NumFontSemiBold">ms-appx:///Assets/Fonts/AtkinsonHyperlegibleMono_SemiBold.ttf#Atkinson Hyperlegible Mono SemiBold</FontFamily>
+
+  <!--  Legacy keys (Tide windows, Line SL-04) now resolve to Atkinson  -->
+  <StaticResource x:Key="PlexSans" ResourceKey="UiFont" />
+  <StaticResource x:Key="PlexSansMedium" ResourceKey="UiFontSemiBold" />
+  <StaticResource x:Key="PlexSansSemiBold" ResourceKey="UiFontBold" />
+  <StaticResource x:Key="PlexCondensed" ResourceKey="UiFontBold" />
+  <StaticResource x:Key="PlexMonoLight" ResourceKey="NumFont" />
+  <StaticResource x:Key="PlexMono" ResourceKey="NumFont" />
+  <StaticResource x:Key="PlexMonoMedium" ResourceKey="NumFontMedium" />
+  <StaticResource x:Key="PlexMonoSemiBold" ResourceKey="NumFontSemiBold" />
+
+  <!--  ============================================================  Seaward ramp  -->
+  <Style x:Key="SwTextStyle" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="LineHeight" Value="20" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+  </Style>
+  <Style x:Key="SwStrongTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontSemiBold}" />
+  </Style>
+  <Style x:Key="SwPageTitleTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontBold}" />
+    <Setter Property="FontSize" Value="23" />
+    <Setter Property="LineHeight" Value="28" />
+  </Style>
+  <Style x:Key="SwTopTitleTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontBold}" />
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="LineHeight" Value="23" />
+  </Style>
+  <Style x:Key="SwPanelTitleTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontBold}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="LineHeight" Value="20" />
+  </Style>
+  <Style x:Key="SwPrimaryTitleTextStyle" BasedOn="{StaticResource SwPanelTitleTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="LineHeight" Value="24" />
+  </Style>
+  <Style x:Key="SwMetaTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="18" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+  </Style>
+  <Style x:Key="SwSmallTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="LineHeight" Value="16" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk2Brush}" />
+  </Style>
+  <Style x:Key="SwSmallStrongTextStyle" BasedOn="{StaticResource SwSmallTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontSemiBold}" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInkBrush}" />
+  </Style>
+  <Style x:Key="SwLabelTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource UiFontSemiBold}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="18" />
+  </Style>
+  <Style x:Key="SwFaintTextStyle" BasedOn="{StaticResource SwSmallTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="LineHeight" Value="14" />
+    <Setter Property="Foreground" Value="{ThemeResource SwInk3Brush}" />
+  </Style>
+  <!--  Numbers: tabular mono  -->
+  <Style x:Key="SwNumTextStyle" BasedOn="{StaticResource SwTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource NumFont}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="LineHeight" Value="18" />
+    <Setter Property="TextTrimming" Value="None" />
+  </Style>
+  <Style x:Key="SwNumStrongTextStyle" BasedOn="{StaticResource SwNumTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource NumFontSemiBold}" />
+  </Style>
+  <Style x:Key="SwFigureTextStyle" BasedOn="{StaticResource SwNumTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource NumFontSemiBold}" />
+    <Setter Property="FontSize" Value="19" />
+    <Setter Property="LineHeight" Value="24" />
+  </Style>
+  <Style x:Key="SwBigTimeTextStyle" BasedOn="{StaticResource SwNumTextStyle}" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{StaticResource NumFontSemiBold}" />
+    <Setter Property="FontSize" Value="23" />
+    <Setter Property="LineHeight" Value="28" />
+  </Style>
 
   <x:Double x:Key="BodyFontSize">15</x:Double>
 

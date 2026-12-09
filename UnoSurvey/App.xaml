@@ -13,6 +13,7 @@
             <ut:ThemeColors OverrideSource="ms-appx:///Themes/ColorPaletteOverride.xaml" />
           </utus:SimpleToolkitTheme.Colors>
         </utus:SimpleToolkitTheme>
+        <ResourceDictionary Source="ms-appx:///Themes/Seaward.xaml" />
         <ResourceDictionary Source="ms-appx:///Themes/Tokens.xaml" />
         <ResourceDictionary Source="ms-appx:///Themes/Icons.xaml" />
         <ResourceDictionary Source="ms-appx:///Themes/Typography.xaml" />

@@ -2,62 +2,62 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!--
-    Rung 1: the Chart & Binnacle palette mapped onto the shared Uno.Themes roles, so screens bind role brushes
-    (BackgroundBrush, SurfaceBrush, OnSurfaceBrush, SecondaryBrush...) and stock controls match.
-      Primary   ink (the one dark action)
-      Secondary magenta = planned (jobs, planned casts, course to steer, focus)
-      Tertiary  sea ink = data and positive state (gauge, watches, QC passed)
-      Error     QC suspect
-    Light is the paper chart; Dark is the same chart table at night. The app follows the OS theme.
+    Rung 1: the Seaward palette mapped onto the shared Uno.Themes roles, so stock controls (TextBox, ToggleSwitch,
+    flyouts) and role brushes match the tokens in Themes/Seaward.xaml.
+      Primary   the one dark (day) or light (night) action
+      Secondary amber = now and focus
+      Tertiary  starboard green = fits, done, open
+      Error     port red = blocked, weather, suspect
+    Light is Day, Dark is Night. The rail's Auto/Day/Night switch picks one.
   -->
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
-      <Color x:Key="PrimaryColor">#1E2422</Color>
-      <Color x:Key="OnPrimaryColor">#F8F6F3</Color>
-      <Color x:Key="SecondaryColor">#A63A72</Color>
+      <Color x:Key="PrimaryColor">#111716</Color>
+      <Color x:Key="OnPrimaryColor">#F5F7F6</Color>
+      <Color x:Key="SecondaryColor">#7A4700</Color>
       <Color x:Key="OnSecondaryColor">#FFFFFF</Color>
-      <Color x:Key="SecondaryContainerColor">#F2E7E9</Color>
-      <Color x:Key="OnSecondaryContainerColor">#8C2E5F</Color>
-      <Color x:Key="TertiaryColor">#255B56</Color>
+      <Color x:Key="SecondaryContainerColor">#F8E8C8</Color>
+      <Color x:Key="OnSecondaryContainerColor">#7A4700</Color>
+      <Color x:Key="TertiaryColor">#0F6E47</Color>
       <Color x:Key="OnTertiaryColor">#FFFFFF</Color>
-      <Color x:Key="TertiaryContainerColor">#E1EFE7</Color>
-      <Color x:Key="OnTertiaryContainerColor">#143F3B</Color>
-      <Color x:Key="ErrorColor">#9B2C2C</Color>
+      <Color x:Key="TertiaryContainerColor">#D9EEE3</Color>
+      <Color x:Key="OnTertiaryContainerColor">#0B5F3D</Color>
+      <Color x:Key="ErrorColor">#B3261E</Color>
       <Color x:Key="OnErrorColor">#FFFFFF</Color>
-      <Color x:Key="ErrorContainerColor">#F6E4E1</Color>
-      <Color x:Key="OnErrorContainerColor">#9B2C2C</Color>
-      <Color x:Key="BackgroundColor">#F2EEEA</Color>
-      <Color x:Key="OnBackgroundColor">#1E2422</Color>
-      <Color x:Key="SurfaceColor">#F8F6F3</Color>
-      <Color x:Key="OnSurfaceColor">#1E2422</Color>
-      <Color x:Key="SurfaceVariantColor">#E9E4DF</Color>
-      <Color x:Key="OnSurfaceVariantColor">#59605E</Color>
-      <Color x:Key="OutlineColor">#8A8F8C</Color>
-      <Color x:Key="OutlineVariantColor">#DCD8D4</Color>
+      <Color x:Key="ErrorContainerColor">#F6DFDB</Color>
+      <Color x:Key="OnErrorContainerColor">#9E2019</Color>
+      <Color x:Key="BackgroundColor">#DFE4E2</Color>
+      <Color x:Key="OnBackgroundColor">#0E1312</Color>
+      <Color x:Key="SurfaceColor">#F5F7F6</Color>
+      <Color x:Key="OnSurfaceColor">#0E1312</Color>
+      <Color x:Key="SurfaceVariantColor">#EAEEEC</Color>
+      <Color x:Key="OnSurfaceVariantColor">#3B4643</Color>
+      <Color x:Key="OutlineColor">#A7B1AD</Color>
+      <Color x:Key="OutlineVariantColor">#CBD2CF</Color>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
-      <Color x:Key="PrimaryColor">#E4E9E6</Color>
-      <Color x:Key="OnPrimaryColor">#111514</Color>
-      <Color x:Key="SecondaryColor">#E487B6</Color>
-      <Color x:Key="OnSecondaryColor">#2B0E1D</Color>
-      <Color x:Key="SecondaryContainerColor">#3A2130</Color>
-      <Color x:Key="OnSecondaryContainerColor">#F4BCD6</Color>
-      <Color x:Key="TertiaryColor">#7FC8BD</Color>
-      <Color x:Key="OnTertiaryColor">#0A2421</Color>
-      <Color x:Key="TertiaryContainerColor">#1B3430</Color>
-      <Color x:Key="OnTertiaryContainerColor">#BCE4DC</Color>
-      <Color x:Key="ErrorColor">#F08C82</Color>
-      <Color x:Key="OnErrorColor">#3B0C08</Color>
-      <Color x:Key="ErrorContainerColor">#3E1F1C</Color>
-      <Color x:Key="OnErrorContainerColor">#F7C3BC</Color>
-      <Color x:Key="BackgroundColor">#111514</Color>
-      <Color x:Key="OnBackgroundColor">#E4E9E6</Color>
-      <Color x:Key="SurfaceColor">#191E1C</Color>
-      <Color x:Key="OnSurfaceColor">#E4E9E6</Color>
-      <Color x:Key="SurfaceVariantColor">#232A27</Color>
-      <Color x:Key="OnSurfaceVariantColor">#A1AAA6</Color>
-      <Color x:Key="OutlineColor">#6F7874</Color>
-      <Color x:Key="OutlineVariantColor">#2B3330</Color>
+      <Color x:Key="PrimaryColor">#D6E0EC</Color>
+      <Color x:Key="OnPrimaryColor">#0B1828</Color>
+      <Color x:Key="SecondaryColor">#F3B54A</Color>
+      <Color x:Key="OnSecondaryColor">#1A1204</Color>
+      <Color x:Key="SecondaryContainerColor">#30373B</Color>
+      <Color x:Key="OnSecondaryContainerColor">#F3B54A</Color>
+      <Color x:Key="TertiaryColor">#52D6A0</Color>
+      <Color x:Key="OnTertiaryColor">#06120C</Color>
+      <Color x:Key="TertiaryContainerColor">#193945</Color>
+      <Color x:Key="OnTertiaryContainerColor">#62DCAA</Color>
+      <Color x:Key="ErrorColor">#FF8576</Color>
+      <Color x:Key="OnErrorColor">#2A0A06</Color>
+      <Color x:Key="ErrorContainerColor">#323041</Color>
+      <Color x:Key="OnErrorContainerColor">#FF9488</Color>
+      <Color x:Key="BackgroundColor">#0B1828</Color>
+      <Color x:Key="OnBackgroundColor">#DCE4EE</Color>
+      <Color x:Key="SurfaceColor">#102238</Color>
+      <Color x:Key="OnSurfaceColor">#DCE4EE</Color>
+      <Color x:Key="SurfaceVariantColor">#0D1C30</Color>
+      <Color x:Key="OnSurfaceVariantColor">#9DB0C6</Color>
+      <Color x:Key="OutlineColor">#34506F</Color>
+      <Color x:Key="OutlineVariantColor">#1D3250</Color>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

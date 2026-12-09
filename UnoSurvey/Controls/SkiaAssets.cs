@@ -11,6 +11,7 @@ public static class SkiaAssets
 {
     private static Task? _load;
 
+    public static SKTypeface Sans { get; private set; } = SKTypeface.Default;
     public static SKTypeface Mono { get; private set; } = SKTypeface.Default;
     public static SKTypeface MonoMedium { get; private set; } = SKTypeface.Default;
     public static SKTypeface MonoSemiBold { get; private set; } = SKTypeface.Default;
@@ -22,11 +23,13 @@ public static class SkiaAssets
 
     private static async Task LoadAsync()
     {
-        Mono = await Typeface("IBMPlexMono_Regular.ttf") ?? Mono;
-        MonoMedium = await Typeface("IBMPlexMono_Medium.ttf") ?? MonoMedium;
-        MonoSemiBold = await Typeface("IBMPlexMono_SemiBold.ttf") ?? MonoSemiBold;
-        SansMedium = await Typeface("IBMPlexSans_Medium.ttf") ?? SansMedium;
-        SansSemiBold = await Typeface("IBMPlexSans_SemiBold.ttf") ?? SansSemiBold;
+        // Static Atkinson cuts: Skia draws only a variable font's default instance.
+        Sans = await Typeface("AtkinsonHyperlegibleNext_Regular.ttf") ?? Sans;
+        SansMedium = await Typeface("AtkinsonHyperlegibleNext_SemiBold.ttf") ?? SansMedium;
+        SansSemiBold = await Typeface("AtkinsonHyperlegibleNext_Bold.ttf") ?? SansSemiBold;
+        Mono = await Typeface("AtkinsonHyperlegibleMono_Regular.ttf") ?? Mono;
+        MonoMedium = await Typeface("AtkinsonHyperlegibleMono_Medium.ttf") ?? MonoMedium;
+        MonoSemiBold = await Typeface("AtkinsonHyperlegibleMono_SemiBold.ttf") ?? MonoSemiBold;
         var png = await Bytes("ms-appx:///Assets/Data/echogram_sl04.png");
         if (png is not null)
         {
