@@ -216,3 +216,157 @@ Source: `docs/prototype/night-plan/` (revised from the "Seaward · Night plan" d
 
 - Spec the `Plan` page (Implementation Plan, MVUX state for placements and versions, keyboard path for placing a station) before building it.
 - Should "Place all" ask for confirmation when it would put a station after the front, or is Undo enough?
+
+## Amendment: Seaward prototypes (2026-12-09)
+
+Sources: "Seaward · Today" (desktop, day theme) and "Seaward · Night plan" (desktop, night theme), uploaded 2026-12-09. Both supersede "Chart & Binnacle" for look and behaviour. Where they differ from `docs/prototype/night-plan/` (the 2026-12-08 revision), the uploaded files win.
+
+Scope (agreed): Today and Night plan match the prototypes; the shell becomes the Seaward mast rail; Tide windows and Line SL-04 keep their layouts and take the new tokens and type. Casts and QC, and Crew and watches stay "coming next". The visible name becomes "Seaward"; project, namespaces and application IDs stay `UnoSurvey`.
+
+### Architecture Brief
+
+- **Targets, SDK, features:** unchanged (Uno.Sdk 7.0.22; desktop, WebAssembly, Android; `net10.0` tests). No new packages.
+- **Pattern:** MVUX, as before. New shared state lives in `IPlanStore` signals so the rail, Today and Night plan stay in step.
+- **One voyage, live time.** The prototypes hard-code one evening (Night plan, 21:40) and the next morning (Today, 08:10). The app keeps both as one storyline on the live clock and live tide:
+  - *Plan day* D = ship date of (now − 6 h). *Plan night* = D 18:00 → D+1 12:00, so before 06:00 it is the night in progress and after 06:00 the coming one.
+  - *Front:* NW 25–30 kn from 03:30 to 07:00 of the plan night (N0 + 9 h 30 → N0 + 13 h).
+  - *Wind:* a function of time to the front (SW 15 → W 16 → W 18 → NW 22 → NW 28 in the front → NW 19 → NW 15 → W 13); gusts +5.
+  - *Slack:* HW/LW ± 45 min ("current under 1 kn"). *Current:* 2.4 kn × |sin| of the tidal phase from the extremes; flood when the level rises.
+  - *Sun:* NOAA sunrise/sunset and civil twilight at Rimouski (48.45° N, 68.52° W); light is Dark, Twilight or Daylight.
+  - *Program:* fixed ship-time jobs on line SL-04 (P-07 … P-11 sampled through the day, the P-11 evening casts, transit to P-12, echosounder logging), so the stations' sampled state, the ship's position along the line and the rail's hoist all derive from the clock.
+  - *Queue:* tonight's station work (P-12 CTD, P-12 net, P-13 CTD, M-3 recovery) with the prototype's needs, durations, travel and gear. Placed jobs join the plan, so Today's Tonight group shows them.
+- **Fit rules (`Fit.Evaluate`, pure):** in order, behind now; needs slack; wind at or over the limit (front reason when in the front); daylight before sunrise; travel after the prior job at the station; bump past busy deck jobs (5-min steps); room in the window (start only for `StartOnly`); warn when a cast crosses a science watch change (02:00). `FirstFit`, `Options` (per segment) and `PlaceAll` (queue order against the growing plan) build on it.
+- **Store (`IPlanStore`):** `Placements` (`Signal<ImmutableList<Placement>>`), `History` (undo batches), `Bridge` (version, sent time, dirty), `Cursor` (shared with the rail's watch list), `ThemeChoice` (Auto/Day/Night). Done marks and added events stay. Saved views are removed (the prototypes have none); search stays.
+- **Theme:** `ThemeChoice` Auto (sun up → Day), Day or Night, applied with `SystemThemeHelper.SetApplicationTheme(XamlRoot, ElementTheme)` (Uno.Toolkit, verified in the docs); Auto re-evaluates on the clock's minute tick. Debug `UNOSURVEY_THEME` still pins a theme for captures.
+- **Routes:** unchanged names (`Today`, `Plan`, `Windows`, `Along`, `Casts`, `Crew`). `Plan` gets `NightPlanPage` / `NightPlanModel`, replacing `StationPlanPage`; labels become Today, Night plan, Tide windows, Line SL-04, Casts and QC, Crew and watches.
+- **Removed:** the binnacle (`CompassTape`, `TapeStrip`, `HeadingService`) and the saved views; nothing else uses them.
+- **Errors:** tide fetch failures fall back to the harmonic model, labelled "model" in place of "live at HH:MM". A drop that does not fit is refused with the reason in a toast; nothing is written.
+- **Testing:** NUnit for sun times, wind, segments, `Fit.Evaluate` (each rule), `PlaceAll` and undo, `BridgeState` labels, and the program's derived ship position. Runtime: desktop under Xvfb and WASM in Chromium, at 1440 × 1060 in both themes, plus 1180 and 760 widths.
+
+#### Capability inventory (changes)
+
+| Capability | Status | Choice |
+|---|---|---|
+| Live CTD cast (depth, profile, bottles) | substituted | Cast phases computed from elapsed time over the job; temperature from the section field |
+| At the ship (sea, air·water, visibility) | substituted | Sample values; wind, current and sun are computed |
+| Drag a station onto the water | implemented | Pointer capture on the card, ghost in an overlay, drop hit-tested against the timeline |
+| Send plan to bridge | substituted | Records the version and time locally; there is no bridge link |
+| Brief the deck | substituted | Confirmation toast only |
+| Theme Auto/Day/Night | implemented | `SystemThemeHelper`, sun at the ship |
+
+### Design Brief
+
+- **Direction:** Seaward. A pale chart day (grey-green paper, light-blue mast) and a deep-navy night (navy mast, amber focus). Flat panels with 1 px rules, no glass, no paper gradients.
+- **Tokens:** the prototype's `.sw` custom properties, copied 1:1 into `ThemeDictionaries` Light (= Day) and Dark (= Night) in `Themes/Tokens.xaml`. Groups: ground, surface, inset, raised; ink 1–3; rule, rule-strong, hover, press; mast (mast, mast-2, mast-ink 1–3, mast-rule, mast-well, mast-focus); port, starboard and amber (base, ink, wash, line or fill); primary (face, ink, hover); focus; shape; halyard; marine ramp m0–m8; tide, tide-past, tide-fill; bed and bed hatch. Signal lights (red `#FF6A5A`, white `#F4ECDA`, green `#3FD493`) are theme-invariant.
+- **Roles:** `ColorPaletteOverride.xaml` maps Simple roles to the same values so stock controls (TextBox, ToggleSwitch, flyouts) match.
+- **Type:** Atkinson Hyperlegible Next (Regular 400, SemiBold 600, Bold 700) for UI; Atkinson Hyperlegible Mono (Regular 400, Medium 500, SemiBold 600) for numbers, times and codes. Static instances cut from Google Fonts' variable files with fontTools, OFL. Base 14/20; panel title 16/700; primary title 19/700; page title 23/700; tags 12/600; labels 12–13.
+- **Radii:** 4 · 6 · 10. **Spacing:** 4 · 8 · 12 · 16 · 18 · 28.
+- **Layout:** rail 252 + main. Top card margin 16 28 0, padding 14 18. Today grid: 12 columns, gap 16, padding 16 28 32, max 1400; Now 5 · Next 4 · At the ship 3 · Tide 12 · Plan 7 · Along 5. ≤ 1180: Now 6 · Next 6 · rest 12. ≤ 760: one column, rail collapses to a top bar and the bottom tab bar. Night plan: work grid 1fr | 316, lower grid 1fr | 300.
+- **Timelines:** a Skia canvas for the water (fill, past and future curves, bands, hatch, light strip) under a XAML `TimelinePanel` that places labels, ticks, lane chips, the now line and the cursor at fractional positions. Today rows 20 / 150 / 24 / 28 / 32 / 32; Night rows 20 / 196 / 24 / 28 / 34 / 34 / 34.
+- **Signal glyphs:** ball, diamond, ball (day) and red, white, red lights (night) as XAML shapes; masthead and sidelights for "making way".
+- **Second cues:** slack is a dashed outline as well as a tint; the front is hatched; done jobs carry a tick; the current row is amber with a bold time; deck open/closed is a word.
+
+### Interaction Brief
+
+- **Flows:** rail or bottom tabs move between destinations (Visibility region, no back stack). Today "Open job" → `Plan` with that job selected; the Night plan's station buttons and queue cards open the inspector in place.
+- **Timeline cursor (Night plan):** drag on the water or use the keys (← → 15 min, Shift 60 min, Home/End, N = now). Conditions, the ship along the line and the rail's "On watch at" list follow the cursor. Jump buttons: Now, LW slack, Front, Sunrise.
+- **Placing:** drag a queue card onto the water (bands show fit or block while dragging; the hovered band says "Fits · 01:35–02:20" or the reason), or open a card (Enter) and pick a window in the inspector, then "Place at HH:MM". "Place all at first fit" places the queue in order. Every placement shows a 6 s toast with Undo; one Undo takes back a batch. Esc closes the inspector and returns focus to the card.
+- **Send:** disabled until something changed; "Sending to the bridge…" → "Sent · v5"; a new change re-arms it.
+- **States:** tide Progress (skeleton band), Error (model fallback, never blank); empty queue "Every station has a window"; no current job "Nothing on deck"; no next job "Nothing else planned today".
+- **Motion:** 140 / 220 / 320 ms with the prototype's ease (KeySpline 0.2,0.8 0.2,1); card lift and land 440 ms; the reduce-motion switch and the OS setting jump to end states.
+- **Accessibility:** every chip, station and icon button named; the cursor is a focusable slider-like control with its time as the name; focus ring 2 px focus colour; targets ≥ 32 (desktop density, as in the prototype).
+- **Runtime verification:** captures at 1440 × 1060 Day and Night for both pages, side by side with the prototypes; 1180 and 760 widths; drag, place, undo, place all, send, theme switch exercised.
+
+### Spec Graph Brief
+
+```text
+Main [Region.Attached]
+├─ Rail (≥761) ── brand · hoist card ⇐ VoyageState.Hoist · SideTabs · On watch ⇐ IPlanStore.Cursor (Plan only)
+│                 · reduce motion ⇒ Motion · ThemeChoice ⇒ IPlanStore.ThemeChoice · user
+├─ BottomTabs (≤760)
+└─ Content [Visibility]
+   ├─ Today  ViewMap<TodayPage, TodayModel>  IsDefault
+   │  ├─ TopCard        ← Header feed (clock, position)
+   │  ├─ NowPanel       ← Now feed {Value, None "Nothing on deck"}
+   │  ├─ NextPanel      ← Next feed (checks from Fit) → Plan (job)
+   │  ├─ ShipPanel      ← Conditions feed (now)
+   │  ├─ TideTimeline   ← Timeline feed {Value, Progress}
+   │  ├─ PlanPanel      ← Board feed ⇒ IPlanStore.Done (ToggleDone), Collapsed
+   │  └─ AlongPanel     ← Line feed, IState TrackView
+   ├─ Plan   ViewMap<NightPlanPage, NightPlanModel>
+   │  ├─ Header + Send  ← Bridge feed ⇒ IPlanStore.Bridge (Send)
+   │  ├─ NightTimeline  ← Night feed, Cursor state ⇒ IPlanStore.Cursor; drop ⇒ Placements
+   │  ├─ AlongPanel     ← Line at cursor
+   │  ├─ Conditions     ← Conditions at cursor; jumps ⇒ Cursor
+   │  ├─ Queue          ← Queue feed ⇒ Placements (PlaceAll), Selected
+   │  ├─ Inspector      ← Options(Selected) ⇒ Placements (Place)
+   │  └─ Toast          ← Toast state ⇒ History (Undo)
+   ├─ Windows · Along   (unchanged structure, new tokens)
+   └─ Casts · Crew      ComingSoonView
+```
+
+| Check | Result | Nodes | Resolution |
+|---|---|---|---|
+| Registration | PASS | Plan → NightPlanPage | — |
+| Single writer | PASS | Cursor: timeline, keys and jumps all go through `NightPlanModel.SetCursor` | — |
+| Feed vs state | PASS | Placements, Bridge, Cursor, ThemeChoice are store signals; pages read feeds | — |
+| FeedView states | PASS | Tide/timeline Progress + model fallback; queue None | — |
+| Colour cue | PASS | slack dashed, front hatched, done ticked, deck word | — |
+| Type assets | PENDING | Atkinson static instances | verified at the font step on desktop and WASM |
+| Motion | PASS | reduce switch + OS | — |
+
+### Implementation Plan
+
+1. Fonts (static instances), tokens, roles, type ramp, flat control styles; old keys mapped onto the new palette so Windows and Along keep working.
+2. Voyage domain: program, queue jobs, segments, wind, sun, fit, place all, conditions, watches, hoist, cast phases; unit tests.
+3. Store: placements, history, bridge state, cursor, theme choice; theme service.
+4. Shell: mast rail, hoist card, nav with counts, On watch, reduce motion, Auto/Day/Night, user; narrow top bar and bottom tabs.
+5. Today: top card, Now, Next, At the ship, tide timeline with lanes, plan groups, Along.
+6. Night plan: header and send, timeline with cursor and drop, Along with stations and ship, conditions and jumps, queue with drag, inspector, place all, toast and undo.
+7. Restyle pass on Tide windows and Line SL-04; remove the binnacle and saved views.
+8. Verify (tests, Release builds with `-warnaserror`, captures in both themes, comparisons), docs, push.
+
+### Quality Gates
+
+| Phase | Gate | Done when |
+|---|---|---|
+| Every step | Build + tests | desktop builds with 0 warnings; `dotnet test` passes |
+| 1 | Type assets | fonts render on desktop and WASM captures |
+| 2 | Domain tests | each fit rule has a test |
+| 5, 6 | uno-verify (Xvfb + Chromium; App MCP unavailable here) | captures match the prototype layout in Day and Night |
+| 6 | Interaction run | drag, place, undo, place all, send, theme exercised in a scripted run |
+| 8 | Release builds | desktop and WASM Release with `-warnaserror` |
+| End | Handoff, build log, completeness rows | `HANDOFF.md`, `docs/BUILD-LOG.md`, `docs/COMPLETENESS.md` updated |
+
+### Risks
+
+- API: pointer capture across a ScrollViewer while dragging a card on Skia — spike in step 6; fall back to the inspector path.
+- API: `SystemThemeHelper.SetApplicationTheme` with ThemeResource brushes inside Skia canvases — canvases re-read their ink on `ActualThemeChanged` (as today).
+- Build: Uno's ICU data initializer must run on every head; it is skipped whenever `SkipIcuDataInitializerGenerator` is compiler-visible, even empty (fixed in `26a49cb`, which blanked every head since 2026-12-08).
+
+### Unresolved Questions
+
+- Live CTD data, sea state, air and water temperatures and visibility are sample values (substituted).
+- "Send plan to bridge" and "Brief the deck" have no real recipient (substituted).
+- Casts and QC, and Crew and watches stay "coming next" (omitted, as in the prototypes).
+- The splash colour is now Seaward ground `#DFE4E2`; the splash mark and app icon are still the compass glass.
+
+### As built (2026-12-09)
+
+Where the code differs from this amendment, the code is current:
+
+- **Store:**
+  - `IPlanStore` holds `Book`, a `PlanBook` with placements, undo history, bridge version, send state and dirty flag. These are one signal, so a placement, its undo batch and the Send re-arm change together.
+  - Next to it sit `Done`, `Added`, `Cursor` and `Theme`, in place of separate `Placements`, `History` and `Bridge` signals.
+- **Tokens:** the Seaward colours live in `Themes/Seaward.xaml`. `Themes/Tokens.xaml` keeps only the control-state tokens (hover, segment tray, field focus, focus halo) and the control radius.
+- **Timeline:** `NightTimeline` became `WaterTimeline`, one Skia control used by both Today and Night plan.
+- **Models:**
+  - Today exposes the `View` and `Plan` feeds, with the states `Query`, `Toggled`, `Echo` and `Toast`.
+  - Night plan exposes `View` and `At`, the cursor view, with `Selected`, `Choice` and `Toast`.
+  - Line SL-04 uses an `Echo` state with `ShowTemperature` and `ShowEchogram` commands.
+- **Theme:** the shell applies `ThemeChoice` with `SystemThemeHelper.SetApplicationTheme`. `UNOSURVEY_THEME` works in Release too, and so does `UNOSURVEY_NOW`, which pins the ship's time of day for captures.
+- **Echogram:** drawn from the section model (`SectionChart`, `TodayViews.SvBand`). The bundled image is deleted.
+- **Removed as planned:** the binnacle (compass tape, heading service), saved views, the old chart ink and ramp loaders, and 37 unused strings per language.
+- **Tests:** 73.
+- **Today's search below 1281 px:** as in the prototype, the field folds to its icon and `Ctrl K` hint while idle. On focus or with a query it opens to the Medium or Compact width, still without the label (`SearchStates`).
+- **Clock under the title (≤ 1180 px):** both lines align left with the title.

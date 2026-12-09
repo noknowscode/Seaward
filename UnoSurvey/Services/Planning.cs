@@ -113,7 +113,7 @@ public static class PlanBuilder
 
     /// <summary>
     /// Watch-day grouping: day offset ×2, +1 for the night (18:00 to 06:00 belongs to the evening it started on),
-    /// so a 01:45 haul sits under TONIGHT, not TOMORROW.
+    /// so a 01:45 haul numbers with the evening before, not the next day.
     /// </summary>
     public static int GroupKey(DateTimeOffset t, DateTimeOffset anchor)
     {
@@ -122,18 +122,6 @@ public static class PlanBuilder
         var day = (shifted.Date - anchorDay).Days;
         return day * 2 + (shifted.Hour >= 12 ? 1 : 0);
     }
-
-    /// <summary>The calendar day a group is labelled with (the evening a night started on).</summary>
-    public static DateTimeOffset GroupDate(DateTimeOffset t) => t.AddHours(-6);
-
-    public static string GroupTitle(int key) => key switch
-    {
-        0 => "TODAY",
-        1 => "TONIGHT",
-        2 => "TOMORROW",
-        3 => "TOMORROW NIGHT",
-        _ => "LATER",
-    };
 
     /// <summary>Where a new job fits: the next usable window starting at least 15 min from now.</summary>
     public static (DateTimeOffset Time, WindowKind Window) NextSlot(DateTimeOffset now, IEnumerable<WorkWindow> windows, WeatherFront front)

@@ -29,6 +29,18 @@ public sealed class TideService(IHttpClientFactory http, IClock clock, ILogger<T
         return (from, from.AddHours(24));
     }
 
+    /// <summary>
+    /// What one fetch covers: last night's cycle (for Today's overnight rows) through the end of tonight's plan,
+    /// and the Windows chart's span, whichever reaches further.
+    /// </summary>
+    public static (DateTimeOffset From, DateTimeOffset To) FetchSpan(DateTimeOffset now)
+    {
+        var night = Voyage.NightStart(now);
+        var (_, chartTo) = Span(now);
+        var to = night.AddHours(19);
+        return (night.AddHours(-25), chartTo > to ? chartTo : to);
+    }
+
     public async ValueTask<TideSeries> GetAsync(CancellationToken ct)
     {
         await _gate.WaitAsync(ct);
@@ -40,7 +52,7 @@ public sealed class TideService(IHttpClientFactory http, IClock clock, ILogger<T
                 return c;
             }
 
-            var (from, to) = Span(now);
+            var (from, to) = FetchSpan(now);
             _cached = await FetchLiveAsync(now, from, to, ct) ?? HarmonicTide.Build(now, from, to);
             return _cached;
         }

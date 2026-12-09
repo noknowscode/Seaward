@@ -2,175 +2,26 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!--
-    Rung 4 tokens: only what no theme role covers. Paper, ink, planned, data and status colours are roles
-    (Themes/ColorPaletteOverride.xaml); screens bind those role brushes.
-    Naming: tokens in ThemeDictionaries follow the theme; *OnDark = drawn on the instrument glass; *Fixed = the same in
-    every theme (the glass is the dark instrument in both themes).
-  -->
-
-  <!--
-    Paper-side tokens: drawn on the paper (or the primary action on it), so they change with the theme.
-    Read them with {ThemeResource}.
+    Control-state tokens the shared templates in Themes/Controls.xaml read (hover wash, segment tray, field focus,
+    focus halo), in the Seaward palette (Themes/Seaward.xaml). Read them with {ThemeResource}.
   -->
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
-      <SolidColorBrush x:Key="SidebarBrush" Color="#EDE8E3" />
-      <SolidColorBrush x:Key="SlackSwatchBrush" Color="#1A1F4E8C" />
-      <SolidColorBrush x:Key="LineStrongBrush" Color="#331E2422" />
-      <SolidColorBrush x:Key="HoverOverlayBrush" Color="#0D1E2422" />
-      <SolidColorBrush x:Key="PressOverlayBrush" Color="#171E2422" />
-      <SolidColorBrush x:Key="SpineBrush" Color="#291E2422" />
-      <SolidColorBrush x:Key="SecondaryLineBrush" Color="#4DA63A72" />
-      <SolidColorBrush x:Key="NextRimBrush" Color="#29A63A72" />
-      <SolidColorBrush x:Key="RaisedBrush" Color="#FFFDFB" />
-      <SolidColorBrush x:Key="ErrorLineBrush" Color="#4D9B2C2C" />
-      <SolidColorBrush x:Key="HatchBrush" Color="#CBC5C0" />
-      <SolidColorBrush x:Key="TrayBrush" Color="#091E2422" />
-      <SolidColorBrush x:Key="TrayRimBrush" Color="#141E2422" />
-      <SolidColorBrush x:Key="SegmentTrayBrush" Color="#0F1E2422" />
+      <SolidColorBrush x:Key="HoverOverlayBrush" Color="#0D0E1312" />
+      <SolidColorBrush x:Key="SegmentTrayBrush" Color="#EAEEEC" />
       <SolidColorBrush x:Key="FieldFocusBrush" Color="#FFFFFF" />
-      <SolidColorBrush x:Key="FieldFocusRimBrush" Color="#2E1E2422" />
-      <SolidColorBrush x:Key="FocusHaloBrush" Color="#24A63A72" />
-      <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#14FFFFFF" />
-      <SolidColorBrush x:Key="PrimaryPressBrush" Color="#40000000" />
-      <SolidColorBrush x:Key="PrimaryInkBrush" Color="#F3F8F6" />
-      <LinearGradientBrush x:Key="SheetFaceBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#FBFAF8" />
-        <GradientStop Offset="1" Color="#F8F6F3" />
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="SheetRimBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#FFFFFFFF" />
-        <GradientStop Offset="0.2" Color="#1F1E2422" />
-        <GradientStop Offset="1" Color="#241E2422" />
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="PrimaryFaceBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#2D3633" />
-        <GradientStop Offset="1" Color="#1A201E" />
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="PrimaryRimBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#40FFFFFF" />
-        <GradientStop Offset="0.3" Color="#0DFFFFFF" />
-        <GradientStop Offset="1" Color="#66000000" />
-      </LinearGradientBrush>
+      <SolidColorBrush x:Key="FieldFocusRimBrush" Color="#0E1312" />
+      <SolidColorBrush x:Key="FocusHaloBrush" Color="#0D0E1312" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="SidebarBrush" Color="#0C100F" />
-      <SolidColorBrush x:Key="SlackSwatchBrush" Color="#1A6FA3DD" />
-      <SolidColorBrush x:Key="LineStrongBrush" Color="#33E4E9E6" />
-      <SolidColorBrush x:Key="HoverOverlayBrush" Color="#12E4E9E6" />
-      <SolidColorBrush x:Key="PressOverlayBrush" Color="#1FE4E9E6" />
-      <SolidColorBrush x:Key="SpineBrush" Color="#2EE4E9E6" />
-      <SolidColorBrush x:Key="SecondaryLineBrush" Color="#66E487B6" />
-      <SolidColorBrush x:Key="NextRimBrush" Color="#40E487B6" />
-      <SolidColorBrush x:Key="RaisedBrush" Color="#222926" />
-      <SolidColorBrush x:Key="ErrorLineBrush" Color="#66F08C82" />
-      <SolidColorBrush x:Key="HatchBrush" Color="#3B4440" />
-      <SolidColorBrush x:Key="TrayBrush" Color="#26000000" />
-      <SolidColorBrush x:Key="TrayRimBrush" Color="#1AE4E9E6" />
-      <SolidColorBrush x:Key="SegmentTrayBrush" Color="#2E000000" />
-      <SolidColorBrush x:Key="FieldFocusBrush" Color="#222926" />
-      <SolidColorBrush x:Key="FieldFocusRimBrush" Color="#3DE4E9E6" />
-      <SolidColorBrush x:Key="FocusHaloBrush" Color="#33E487B6" />
-      <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#0F000000" />
-      <SolidColorBrush x:Key="PrimaryPressBrush" Color="#1F000000" />
-      <SolidColorBrush x:Key="PrimaryInkBrush" Color="#141917" />
-      <LinearGradientBrush x:Key="SheetFaceBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#1E2421" />
-        <GradientStop Offset="1" Color="#191E1C" />
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="SheetRimBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#29FFFFFF" />
-        <GradientStop Offset="0.2" Color="#0FFFFFFF" />
-        <GradientStop Offset="1" Color="#0AFFFFFF" />
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="PrimaryFaceBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#F1F4F2" />
-        <GradientStop Offset="1" Color="#D9DFDC" />
-      </LinearGradientBrush>
-      <LinearGradientBrush x:Key="PrimaryRimBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Offset="0" Color="#FFFFFFFF" />
-        <GradientStop Offset="0.3" Color="#33FFFFFF" />
-        <GradientStop Offset="1" Color="#40000000" />
-      </LinearGradientBrush>
+      <SolidColorBrush x:Key="HoverOverlayBrush" Color="#0DDCE4EE" />
+      <SolidColorBrush x:Key="SegmentTrayBrush" Color="#0D1C30" />
+      <SolidColorBrush x:Key="FieldFocusBrush" Color="#15293F" />
+      <SolidColorBrush x:Key="FieldFocusRimBrush" Color="#F3B54A" />
+      <SolidColorBrush x:Key="FocusHaloBrush" Color="#0DDCE4EE" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
-  <!--  Colours the Skia charts and gradients read  -->
-  <Color x:Key="GlassTopColor">#283A52</Color>
-  <Color x:Key="GlassMidColor">#15233A</Color>
-  <Color x:Key="GlassBottomColor">#0B1424</Color>
-  <Color x:Key="GlassTapeColor">#101B2C</Color>
-  <Color x:Key="GlassTapeClearColor">#00101B2C</Color>
-  <Color x:Key="GlassInkColor">#EAF1FB</Color>
-  <Color x:Key="MintColor">#7FE3B8</Color>
-
-  <!--  Instrument glass: light from the top edge, falling into the hull  -->
-  <LinearGradientBrush x:Key="GlassFixedBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="{StaticResource GlassTopColor}" />
-    <GradientStop Offset="0.55" Color="{StaticResource GlassMidColor}" />
-    <GradientStop Offset="1" Color="{StaticResource GlassBottomColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="GlassBorderFixedBrush" Color="#EB060A12" />
-  <LinearGradientBrush x:Key="GlassRimFixedBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#59EAF1FB" />
-    <GradientStop Offset="0.25" Color="#14EAF1FB" />
-    <GradientStop Offset="1" Color="#0AEAF1FB" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="GlassSheenFixedBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#13FFFFFF" />
-    <GradientStop Offset="0.38" Color="#00FFFFFF" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="GlassRuleOnDarkBrush" StartPoint="0,0" EndPoint="0,1">
-    <GradientStop Offset="0" Color="#00EAF1FB" />
-    <GradientStop Offset="0.3" Color="#1CEAF1FB" />
-    <GradientStop Offset="0.7" Color="#1CEAF1FB" />
-    <GradientStop Offset="1" Color="#00EAF1FB" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TapeFadeLeftFixedBrush" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop Offset="0" Color="{StaticResource GlassTapeColor}" />
-    <GradientStop Offset="1" Color="{StaticResource GlassTapeClearColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TapeFadeRightFixedBrush" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop Offset="0" Color="{StaticResource GlassTapeClearColor}" />
-    <GradientStop Offset="1" Color="{StaticResource GlassTapeColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="TapeCenterGapFixedBrush" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop Offset="0" Color="{StaticResource GlassTapeClearColor}" />
-    <GradientStop Offset="0.32" Color="{StaticResource GlassTapeColor}" />
-    <GradientStop Offset="0.68" Color="{StaticResource GlassTapeColor}" />
-    <GradientStop Offset="1" Color="{StaticResource GlassTapeClearColor}" />
-  </LinearGradientBrush>
-  <RadialGradientBrush x:Key="ReadoutGlowOnDarkBrush">
-    <GradientStop Offset="0" Color="#1A7FE3B8" />
-    <GradientStop Offset="1" Color="#007FE3B8" />
-  </RadialGradientBrush>
-  <SolidColorBrush x:Key="GlassInkOnDarkBrush" Color="{StaticResource GlassInkColor}" />
-  <SolidColorBrush x:Key="GlassMuteOnDarkBrush" Color="#93A3BA" />
-  <SolidColorBrush x:Key="GlassLineOnDarkBrush" Color="#1FEAF1FB" />
-  <SolidColorBrush x:Key="GlassPinkOnDarkBrush" Color="#F08CBC" />
-  <SolidColorBrush x:Key="ReadoutOnDarkBrush" Color="#F1FBF7" />
-  <SolidColorBrush x:Key="MintOnDarkBrush" Color="{StaticResource MintColor}" />
-  <SolidColorBrush x:Key="MintWashOnDarkBrush" Color="#267FE3B8" />
-  <SolidColorBrush x:Key="MintLineOnDarkBrush" Color="#4D7FE3B8" />
-  <SolidColorBrush x:Key="MarkRingOnDarkBrush" Color="#38EAF1FB" />
-  <SolidColorBrush x:Key="MarkTailOnDarkBrush" Color="#59EAF1FB" />
-
-  <!--  Chart-only marine blue ramp (temperature bands, dB), the same in any theme  -->
-<SolidColorBrush x:Key="MarineRamp0FixedBrush" Color="#E5EDF6" />
-  <SolidColorBrush x:Key="MarineRamp1FixedBrush" Color="#C9DAEC" />
-  <SolidColorBrush x:Key="MarineRamp2FixedBrush" Color="#A9C3E0" />
-  <SolidColorBrush x:Key="MarineRamp3FixedBrush" Color="#86A9D2" />
-  <SolidColorBrush x:Key="MarineRamp4FixedBrush" Color="#6390C3" />
-  <SolidColorBrush x:Key="MarineRamp5FixedBrush" Color="#4576B0" />
-  <SolidColorBrush x:Key="MarineRamp6FixedBrush" Color="#2E5E98" />
-  <SolidColorBrush x:Key="MarineRamp7FixedBrush" Color="#1F4A7F" />
-  <SolidColorBrush x:Key="MarineRamp8FixedBrush" Color="#133461" />
-
   <!--  Shape  -->
-  <CornerRadius x:Key="SheetRadius">18</CornerRadius>
-  <CornerRadius x:Key="InstrumentRadius">22</CornerRadius>
-  <CornerRadius x:Key="ControlRadius">12</CornerRadius>
-  <CornerRadius x:Key="ChipRadius">8</CornerRadius>
-  <Thickness x:Key="SheetPadding">28,22,28,22</Thickness>
-  <Thickness x:Key="SheetPaddingCompact">18,16,18,16</Thickness>
+  <CornerRadius x:Key="ControlRadius">6</CornerRadius>
 </ResourceDictionary>

@@ -118,10 +118,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ApplicationName" xml:space="preserve">
-    <value>Uno Survey</value>
+    <value>Seaward</value>
   </data>
   <data name="Along_PageTitle.Text" xml:space="preserve">
-    <value>Le long de SL-04</value>
+    <value>Ligne SL-04</value>
   </data>
   <data name="Track_Temperature.Content" xml:space="preserve">
     <value>Température</value>
@@ -129,35 +129,8 @@
   <data name="Track_Echogram.Content" xml:space="preserve">
     <value>Échogramme</value>
   </data>
-  <data name="Along_Title.Text" xml:space="preserve">
-    <value>Le long de SL-04</value>
-  </data>
-  <data name="App_Name.Text" xml:space="preserve">
-    <value>Uno Survey</value>
-  </data>
-  <data name="App_NameShort.Text" xml:space="preserve">
-    <value>Uno Survey</value>
-  </data>
-  <data name="App_Vessel.Text" xml:space="preserve">
-    <value>NR Laurentide</value>
-  </data>
-  <data name="Binnacle_Heading.Text" xml:space="preserve">
-    <value>CAP · VRAI</value>
-  </data>
-  <data name="Binnacle_Heading2.Text" xml:space="preserve">
-    <value>CAP · VRAI</value>
-  </data>
-  <data name="Binnacle_NextStation.Text" xml:space="preserve">
-    <value>PROCHAINE STATION</value>
-  </data>
   <data name="Casts_Title.Text" xml:space="preserve">
     <value>Profils sur cette ligne</value>
-  </data>
-  <data name="Common_Retry.Content" xml:space="preserve">
-    <value>Réessayer</value>
-  </data>
-  <data name="Common_Retry2.Content" xml:space="preserve">
-    <value>Réessayer</value>
   </data>
   <data name="Common_Retry3.Content" xml:space="preserve">
     <value>Réessayer</value>
@@ -186,74 +159,11 @@
   <data name="Legend_Weather.Text" xml:space="preserve">
     <value>Limité par la météo</value>
   </data>
-  <data name="Nav_Casts.Text" xml:space="preserve">
-    <value>Profils et données</value>
-  </data>
-  <data name="Nav_Crew.Text" xml:space="preserve">
-    <value>Équipage</value>
-  </data>
-  <data name="Nav_Lines.Text" xml:space="preserve">
-    <value>Lignes de levé</value>
-  </data>
-  <data name="Nav_Plan.Text" xml:space="preserve">
-    <value>Plan des stations</value>
-  </data>
-  <data name="Nav_Today.Text" xml:space="preserve">
-    <value>Aujourd’hui</value>
-  </data>
-  <data name="Nav_Views.Text" xml:space="preserve">
-    <value>VUES</value>
-  </data>
-  <data name="Nav_Windows.Text" xml:space="preserve">
-    <value>Fenêtres</value>
-  </data>
-  <data name="Nav_Workspace.Text" xml:space="preserve">
-    <value>ESPACE DE TRAVAIL</value>
-  </data>
-  <data name="Plan_Add.PlaceholderText" xml:space="preserve">
-    <value>Ajouter un événement</value>
-  </data>
-  <data name="Plan_AddHint.Text" xml:space="preserve">
-    <value>Vérifié selon les fenêtres</value>
-  </data>
-  <data name="Plan_Error.Text" xml:space="preserve">
-    <value>Impossible de bâtir le plan à partir des données de marée.</value>
-  </data>
-  <data name="Plan_Loading.Text" xml:space="preserve">
-    <value>Ajustement de la journée à la marée…</value>
-  </data>
-  <data name="Plan_Logged.Text" xml:space="preserve">
-    <value>consigné</value>
-  </data>
-  <data name="Plan_NoMatch.Text" xml:space="preserve">
-    <value>Rien au plan ne correspond. Retirez le filtre pour voir toute la journée.</value>
-  </data>
-  <data name="Plan_Title.Text" xml:space="preserve">
-    <value>Plan de la journée</value>
-  </data>
-  <data name="Plan_Title2.Text" xml:space="preserve">
-    <value>Plan de la journée</value>
-  </data>
-  <data name="Plan_Title3.Text" xml:space="preserve">
-    <value>Plan de la journée</value>
-  </data>
-  <data name="Settings_ReduceMotion.Header" xml:space="preserve">
-    <value>Réduire les animations</value>
-  </data>
-  <data name="Settings_ReduceMotion2.Header" xml:space="preserve">
-    <value>Réduire les animations</value>
-  </data>
-  <data name="Settings_ReduceMotionHint.Text" xml:space="preserve">
-    <value>Saute la chorégraphie d’entrée et garde la rose immobile entre les lectures.</value>
-  </data>
-  <data name="Settings_Title.Text" xml:space="preserve">
-    <value>AFFICHAGE</value>
-  </data>
   <data name="Soon_Back.Text" xml:space="preserve">
     <value>Retour à aujourd’hui</value>
   </data>
   <data name="Soon_Badge.Text" xml:space="preserve">
-    <value>À VENIR</value>
+    <value>À venir</value>
   </data>
   <data name="Tab_Line.Tag" xml:space="preserve">
     <value>Ligne</value>
@@ -262,52 +172,19 @@
     <value>Aujourd’hui</value>
   </data>
   <data name="Tab_Windows.Tag" xml:space="preserve">
-    <value>Fenêtres</value>
-  </data>
-  <data name="Tide_Error.Text" xml:space="preserve">
-    <value>Marégraphe injoignable</value>
+    <value>Marées</value>
   </data>
   <data name="Tide_Error2.Text" xml:space="preserve">
     <value>Marégraphe injoignable</value>
   </data>
-  <data name="Tide_Loading.Text" xml:space="preserve">
-    <value>Lecture du marégraphe de Rimouski…</value>
-  </data>
   <data name="Tide_Loading2.Text" xml:space="preserve">
     <value>Lecture du marégraphe de Rimouski…</value>
-  </data>
-  <data name="Today_LogEvent.Text" xml:space="preserve">
-    <value>Consigner</value>
-  </data>
-  <data name="Today_LogEvent2.Text" xml:space="preserve">
-    <value>Consigner</value>
-  </data>
-  <data name="Today_Search.PlaceholderText" xml:space="preserve">
-    <value>Chercher stations, lignes, profils</value>
-  </data>
-  <data name="Today_SearchPhone.PlaceholderText" xml:space="preserve">
-    <value>Chercher dans le plan</value>
-  </data>
-  <data name="Today_Title.Text" xml:space="preserve">
-    <value>Aujourd’hui</value>
   </data>
   <data name="User_Role.Text" xml:space="preserve">
     <value>Chef scientifique</value>
   </data>
   <data name="User_RoleVessel.Text" xml:space="preserve">
     <value>Chef scientifique · NR Laurentide</value>
-  </data>
-  <data name="View_Front.Text" xml:space="preserve">
-    <value>Avant le front</value>
-  </data>
-  <data name="View_Qc.Text" xml:space="preserve">
-    <value>En attente de CQ</value>
-  </data>
-  <data name="View_Slack.Text" xml:space="preserve">
-    <value>Étale seulement</value>
-  </data>
-  <data name="Watch_Title.Text" xml:space="preserve">
-    <value>DE QUART</value>
   </data>
   <data name="Windows_Error.Text" xml:space="preserve">
     <value>Les fenêtres dépendent de la marée. Le marégraphe n’a pas répondu.</value>
@@ -322,12 +199,240 @@
     <value>Ouverte</value>
   </data>
   <data name="Windows_PageTitle.Text" xml:space="preserve">
-    <value>Fenêtres de travail</value>
+    <value>Fenêtres de marée</value>
   </data>
   <data name="Windows_PlanLink.Content" xml:space="preserve">
     <value>Plan</value>
   </data>
-  <data name="Windows_Title.Text" xml:space="preserve">
-    <value>Fenêtres de travail</value>
+  <data name="Rail_Vessel.Text" xml:space="preserve">
+    <value>NR Laurentide · Segment 2</value>
+  </data>
+  <data name="Rail_Today.Text" xml:space="preserve">
+    <value>Aujourd’hui</value>
+  </data>
+  <data name="Rail_Plan.Text" xml:space="preserve">
+    <value>Plan de nuit</value>
+  </data>
+  <data name="Rail_Windows.Text" xml:space="preserve">
+    <value>Fenêtres de marée</value>
+  </data>
+  <data name="Rail_Line.Text" xml:space="preserve">
+    <value>Ligne SL-04</value>
+  </data>
+  <data name="Rail_Casts.Text" xml:space="preserve">
+    <value>Profils et CQ</value>
+  </data>
+  <data name="Rail_Crew.Text" xml:space="preserve">
+    <value>Équipage et quarts</value>
+  </data>
+  <data name="Rail_ReduceMotion.Content" xml:space="preserve">
+    <value>Réduire les animations</value>
+  </data>
+  <data name="Rail_ReduceMotion2.Content" xml:space="preserve">
+    <value>Réduire les animations</value>
+  </data>
+  <data name="Rail_Theme.Text" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="Theme_Auto.Content" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Theme_Day.Content" xml:space="preserve">
+    <value>Jour</value>
+  </data>
+  <data name="Theme_Night.Content" xml:space="preserve">
+    <value>Nuit</value>
+  </data>
+  <data name="Theme_Auto2.Content" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Theme_Day2.Content" xml:space="preserve">
+    <value>Jour</value>
+  </data>
+  <data name="Theme_Night2.Content" xml:space="preserve">
+    <value>Nuit</value>
+  </data>
+  <data name="Tab_Plan.Tag" xml:space="preserve">
+    <value>Nuit</value>
+  </data>
+  <data name="Night_Along.Text" xml:space="preserve">
+    <value>Le long de SL-04</value>
+  </data>
+  <data name="Night_CondCurrent.Text" xml:space="preserve">
+    <value>Courant</value>
+  </data>
+  <data name="Night_CondLight.Text" xml:space="preserve">
+    <value>Clarté</value>
+  </data>
+  <data name="Night_CondTide.Text" xml:space="preserve">
+    <value>Marée</value>
+  </data>
+  <data name="Night_CondWind.Text" xml:space="preserve">
+    <value>Vent</value>
+  </data>
+  <data name="Night_Conditions.Text" xml:space="preserve">
+    <value>Conditions</value>
+  </data>
+  <data name="Night_Crew.Text" xml:space="preserve">
+    <value>Équipe</value>
+  </data>
+  <data name="Night_DropHint.Text" xml:space="preserve">
+    <value>Déposez sur la marée pour placer</value>
+  </data>
+  <data name="Night_EmptyBody.Text" xml:space="preserve">
+    <value>Rien n'attend. Envoyez le plan pour que la passerelle appelle l'équipe de pont à temps.</value>
+  </data>
+  <data name="Night_EmptyTitle.Text" xml:space="preserve">
+    <value>Chaque station a sa fenêtre</value>
+  </data>
+  <data name="Night_Gear.Text" xml:space="preserve">
+    <value>Matériel</value>
+  </data>
+  <data name="Night_ItNeeds.Text" xml:space="preserve">
+    <value>Il lui faut</value>
+  </data>
+  <data name="Night_JumpFront.Content" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Night_JumpNow.Content" xml:space="preserve">
+    <value>Maintenant</value>
+  </data>
+  <data name="Night_JumpSlack.Content" xml:space="preserve">
+    <value>Étale BM</value>
+  </data>
+  <data name="Night_JumpSunrise.Content" xml:space="preserve">
+    <value>Lever du soleil</value>
+  </data>
+  <data name="Night_LaneBridge.Text" xml:space="preserve">
+    <value>Passerelle</value>
+  </data>
+  <data name="Night_LaneDeck.Text" xml:space="preserve">
+    <value>Pont</value>
+  </data>
+  <data name="Night_LaneLight.Text" xml:space="preserve">
+    <value>Clarté</value>
+  </data>
+  <data name="Night_LaneScience.Text" xml:space="preserve">
+    <value>Science</value>
+  </data>
+  <data name="Night_LaneSignal.Text" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Night_LegendFront.Text" xml:space="preserve">
+    <value>Front</value>
+  </data>
+  <data name="Night_LegendSignal.Text" xml:space="preserve">
+    <value>Marques ou feux montrés</value>
+  </data>
+  <data name="Night_LegendSlack.Text" xml:space="preserve">
+    <value>Étale</value>
+  </data>
+  <data name="Night_LegendWater.Text" xml:space="preserve">
+    <value>Niveau d'eau</value>
+  </data>
+  <data name="Night_More.Content" xml:space="preserve">
+    <value>Matériel, équipe et notes</value>
+  </data>
+  <data name="Night_Notes.Text" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Night_PlaceAll.Content" xml:space="preserve">
+    <value>Tout placer au premier créneau</value>
+  </data>
+  <data name="Night_Queue.Text" xml:space="preserve">
+    <value>Stations à placer</value>
+  </data>
+  <data name="Night_QueueHint.Text" xml:space="preserve">
+    <value>Glissez une station sur la marée, ou ouvrez-la pour choisir une fenêtre.</value>
+  </data>
+  <data name="Night_Reading.Text" xml:space="preserve">
+    <value>Lecture du marégraphe de Rimouski…</value>
+  </data>
+  <data name="Night_Title.Text" xml:space="preserve">
+    <value>Planifier la nuit au rythme de la marée</value>
+  </data>
+  <data name="Night_Undo.Text" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Night_Water.Text" xml:space="preserve">
+    <value>La marée cette nuit</value>
+  </data>
+  <data name="Night_WindowsTonight.Text" xml:space="preserve">
+    <value>Fenêtres cette nuit</value>
+  </data>
+  <data name="Today_Along.Text" xml:space="preserve">
+    <value>Le long de SL-04</value>
+  </data>
+  <data name="Today_AtTheShip.Text" xml:space="preserve">
+    <value>Au navire</value>
+  </data>
+  <data name="Today_Brief.Text" xml:space="preserve">
+    <value>Informer le pont</value>
+  </data>
+  <data name="Today_ClearSearch.Text" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="Today_CondAir.Text" xml:space="preserve">
+    <value>Air · eau</value>
+  </data>
+  <data name="Today_CondCurrent.Text" xml:space="preserve">
+    <value>Courant</value>
+  </data>
+  <data name="Today_CondSea.Text" xml:space="preserve">
+    <value>Mer</value>
+  </data>
+  <data name="Today_CondSun.Text" xml:space="preserve">
+    <value>Soleil</value>
+  </data>
+  <data name="Today_CondVisibility.Text" xml:space="preserve">
+    <value>Visibilité</value>
+  </data>
+  <data name="Today_CondWind.Text" xml:space="preserve">
+    <value>Vent</value>
+  </data>
+  <data name="Today_LaneBridge.Text" xml:space="preserve">
+    <value>Passerelle</value>
+  </data>
+  <data name="Today_LaneDeck.Text" xml:space="preserve">
+    <value>Pont</value>
+  </data>
+  <data name="Today_LaneLight.Text" xml:space="preserve">
+    <value>Lumière</value>
+  </data>
+  <data name="Today_LaneSignal.Text" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Today_LegendSignal.Text" xml:space="preserve">
+    <value>Marques ou feux hissés</value>
+  </data>
+  <data name="Today_LegendSlack.Text" xml:space="preserve">
+    <value>Étale, moins de 1 nd</value>
+  </data>
+  <data name="Today_LegendWater.Text" xml:space="preserve">
+    <value>Niveau d’eau</value>
+  </data>
+  <data name="Today_LegendWeather.Text" xml:space="preserve">
+    <value>Limité par la météo</value>
+  </data>
+  <data name="Today_LogEvent.Text" xml:space="preserve">
+    <value>Consigner</value>
+  </data>
+  <data name="Today_NextTag.Text" xml:space="preserve">
+    <value>Ensuite</value>
+  </data>
+  <data name="Today_OpenJob.Text" xml:space="preserve">
+    <value>Ouvrir la tâche</value>
+  </data>
+  <data name="Today_Search.PlaceholderText" xml:space="preserve">
+    <value>Chercher stations, profils, équipage</value>
+  </data>
+  <data name="Today_Tide.Text" xml:space="preserve">
+    <value>Marée et fenêtres de travail</value>
+  </data>
+  <data name="Today_ViewEchogram.Content" xml:space="preserve">
+    <value>Échogramme</value>
+  </data>
+  <data name="Today_ViewTemperature.Content" xml:space="preserve">
+    <value>Température</value>
   </data>
 </root>

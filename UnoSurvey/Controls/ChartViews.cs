@@ -34,7 +34,7 @@ public abstract partial class RevealHost : Grid
 
     // The curtain matches the sheet under it. A brush assigned from code does not follow {ThemeResource}, so it is
     // looked up again when the theme changes.
-    private void PaintCurtain() => _curtain.Background = (Brush)Application.Current.Resources["SurfaceBrush"];
+    private void PaintCurtain() => _curtain.Background = (Brush)Application.Current.Resources["SwSurfaceBrush"];
 
     private bool Vertical { get; }
 

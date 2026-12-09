@@ -33,3 +33,45 @@ Append-only notes on how the app was built, for a later write-up.
 - ILLink killed (exit 137) on an 8 GB container building four Android ABIs → one RID, one node.
 
 **Quotable.** "The value read back right; the pixels were 9° off." — the keyframe-animation bug, found only because the tape's numerals and the readout disagreed in a screenshot.
+
+## 2026-12-09 — Seaward
+
+**Brief.** Two new prototypes were uploaded: "Seaward · Today" (desktop, day theme) and "Seaward · Night plan" (desktop, night theme). The ask was "Does our app match the prototype?", and the answer was no. Then: "Bring the app to par with the prototype."
+
+**Agreed scope** (SPEC amendment, 2026-12-09):
+
+- Today and Night plan match the prototypes.
+- The shell becomes the Seaward mast rail.
+- Tide windows and Line SL-04 keep their layouts and take the new tokens.
+- The binnacle, compass and saved views go.
+- The visible name is "Seaward"; the project stays `UnoSurvey`.
+
+**Order of work** (11 commits, `26a49cb` → `4dc3f90`):
+
+1. Spec amendment: three briefs, a spec graph and gates. One voyage storyline on the live clock, so both prototypes (21:40 and 08:10) are two moments of the same night.
+2. Runtime first: every head had gone blank since 2026-12-08. Root cause: Uno's ICU data initializer is skipped whenever `SkipIcuDataInitializerGenerator` is compiler-visible, even when empty. Fixed by exposing it only to the test build (`26a49cb`).
+3. Tokens copied 1:1 from the prototypes' custom properties into Day/Night theme dictionaries. Atkinson Hyperlegible Next and Mono cut to static instances with fontTools.
+4. Voyage domain: program, queue, wind, front, sun, slack and current. `Fit.Evaluate` rules, `PlaceAll` and undo. Tests for each rule.
+5. Shell as the mast rail: hoist card, nav counts, On watch, theme switch, narrow top bar and bottom tabs.
+6. Night plan: water timeline with cursor and drop, Along, conditions and jumps, queue with drag, inspector, place all, toast and undo, send.
+7. Today in the 12-column prototype grid.
+8. Charts redrawn in Seaward roles. The echogram is now drawn from the section model, and the bundled image is gone. Tide windows and Line SL-04 restyled.
+9. Removals: compass tape, heading service, saved views, legacy tokens, 37 unused strings per language.
+
+**Numbers.**
+
+- App: 6,609 lines of C#, 5,245 lines of XAML. Tests: 1,032 lines, 73 tests (from 26).
+- Seaward commits: 81 files changed, +9,695 / −4,077.
+- Release builds, all 0 warnings with `-warnaserror`: desktop 7.5 s, WASM 1 min 51 s, `net10.0` 8.5 s.
+- Android was not built (no SDK or JDK in the container); CI builds it on PRs.
+
+**What the screenshots caught.**
+
+- **Blank window on every head:** the ICU initializer, above.
+- **Tide windows body narrower than Line SL-04's:** a `Grid` with `HorizontalAlignment="Left"` sizes to its content. Fixed with `Width="*" MaxWidth="1344"`.
+- **"60 nm" clipped at the section's right edge:** right-aligned to the plot.
+- **Wrapped text cut off in a horizontal `StackPanel`:** replaced with a two-column `Grid`.
+- **Button text keeping the old theme's colour after a switch:** set an explicit ThemeResource foreground.
+- **Medium and phone captures byte-identical:** two headless runs had drawn on the same random Xvfb display. Recaptured one at a time.
+
+**Quotable.** "The window was blank because of a switch nobody had turned on: the generator only checks whether it can see the property, not what it says. The fix was one condition on one ItemGroup."

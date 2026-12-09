@@ -42,7 +42,6 @@ public class PlanBuilderTests
         PlanBuilder.GroupKey(Fixtures.At(30, 20, 30), anchor).Should().Be(1);
         PlanBuilder.GroupKey(new DateTimeOffset(2026, 12, 1, 1, 45, 0, Fixtures.Est), anchor).Should().Be(1);
         PlanBuilder.GroupKey(new DateTimeOffset(2026, 12, 1, 13, 30, 0, Fixtures.Est), anchor).Should().Be(2);
-        PlanBuilder.GroupTitle(1).Should().Be("TONIGHT");
     }
 
     [Test]

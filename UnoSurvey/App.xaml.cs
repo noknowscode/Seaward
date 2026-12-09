@@ -89,7 +89,6 @@ public partial class App : Application
                     services.AddSingleton<IClock, SystemClock>();
                     services.AddSingleton<ITideService, TideService>();
                     services.AddSingleton<IPlanStore, PlanStore>();
-                    services.AddSingleton<IHeadingService, HeadingService>();
                     services.AddSingleton<ISurveyService, SurveyService>();
                     services.AddHttpClient(TideService.ClientName, client =>
                     {
@@ -109,7 +108,7 @@ public partial class App : Application
         }
 #endif
         MainWindow.SetWindowIcon();
-        MainWindow.Title = "Uno Survey";
+        MainWindow.Title = "Seaward";
 #if DEBUG && HAS_UNO_SKIA
         // Verification runs pin the window size (UNOSURVEY_SIZE=1440x960).
         if (Environment.GetEnvironmentVariable("UNOSURVEY_SIZE") is { } size
@@ -141,7 +140,7 @@ public partial class App : Application
             new ViewMap<TodayPage, TodayModel>(),
             new ViewMap<WindowsPage, WindowsModel>(),
             new ViewMap<AlongPage, AlongModel>(),
-            new ViewMap<StationPlanPage, StationPlanModel>(),
+            new ViewMap<NightPlanPage, NightPlanModel>(),
             new ViewMap<CastsDataPage, CastsDataModel>(),
             new ViewMap<CrewPage, CrewModel>()
         );
@@ -154,7 +153,7 @@ public partial class App : Application
                     new RouteMap("Today", View: views.FindByViewModel<TodayModel>(), IsDefault: true),
                     new RouteMap("Windows", View: views.FindByViewModel<WindowsModel>()),
                     new RouteMap("Along", View: views.FindByViewModel<AlongModel>()),
-                    new RouteMap("Plan", View: views.FindByViewModel<StationPlanModel>()),
+                    new RouteMap("Plan", View: views.FindByViewModel<NightPlanModel>()),
                     new RouteMap("Casts", View: views.FindByViewModel<CastsDataModel>()),
                     new RouteMap("Crew", View: views.FindByViewModel<CrewModel>()),
                 ])

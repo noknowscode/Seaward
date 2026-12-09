@@ -3,64 +3,64 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:c="using:UnoSurvey.Controls"
              IsTabStop="False">
-  <!--  Key for the windows chart: line styles first, then fills, then the planned tag  -->
-  <c:FlowPanel HorizontalSpacing="18" VerticalSpacing="6">
-    <StackPanel Orientation="Horizontal" Spacing="7">
+  <!--  Key for the windows chart, in the chart's Seaward roles: lines first, then bands, then the planned tag  -->
+  <c:FlowPanel HorizontalSpacing="16" VerticalSpacing="6">
+    <StackPanel Orientation="Horizontal" Spacing="6">
       <Rectangle Width="16"
                  Height="2"
                  VerticalAlignment="Center"
-                 Fill="{ThemeResource OnSurfaceBrush}" />
+                 Fill="{ThemeResource SwTidePastBrush}" />
       <TextBlock x:Uid="Legend_Observed"
-                 Style="{StaticResource SmallTextStyle}"
+                 Style="{StaticResource SwSmallTextStyle}"
                  Text="Observed" />
     </StackPanel>
-    <StackPanel Orientation="Horizontal" Spacing="7">
+    <StackPanel Orientation="Horizontal" Spacing="6">
       <Line VerticalAlignment="Center"
-            Stroke="{ThemeResource OnSurfaceVariantBrush}"
-            StrokeDashArray="2.4,2.4"
-            StrokeThickness="1.25"
+            Stroke="{ThemeResource SwTideBrush}"
+            StrokeDashArray="2.5,2"
+            StrokeThickness="1.6"
             X1="0"
             X2="16"
             Y1="1"
             Y2="1" />
       <TextBlock x:Uid="Legend_Predicted"
-                 Style="{StaticResource SmallTextStyle}"
+                 Style="{StaticResource SwSmallTextStyle}"
                  Text="Predicted" />
     </StackPanel>
-    <StackPanel Orientation="Horizontal" Spacing="7">
-      <Rectangle Width="12"
-              Height="12"
-              VerticalAlignment="Center"
-              Fill="{ThemeResource SlackSwatchBrush}"
-              RadiusX="2" RadiusY="2" />
-      <TextBlock x:Uid="Legend_Slack"
-                 Style="{StaticResource SmallTextStyle}"
-                 Text="Slack" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Spacing="7">
-      <Grid Width="12"
-            Height="12"
-            VerticalAlignment="Center">
-        <!--  xaml-lint: allow icon - illustration: hatch swatch matching the chart's weather band  -->
-        <Path Data="M0,12 L12,0 M-4,8 L8,-4 M4,16 L16,4"
-              Stroke="{ThemeResource HatchBrush}"
-              StrokeThickness="1" />
-        <Grid.Clip>
-          <RectangleGeometry Rect="0,0,12,12" />
-        </Grid.Clip>
-      </Grid>
-      <TextBlock x:Uid="Legend_Weather"
-                 Style="{StaticResource SmallTextStyle}"
-                 Text="Weather-limited" />
-    </StackPanel>
-    <StackPanel Orientation="Horizontal" Spacing="7">
-      <Rectangle Width="14"
+    <StackPanel Orientation="Horizontal" Spacing="6">
+      <Border Width="16"
               Height="10"
               VerticalAlignment="Center"
-              Fill="{ThemeResource SecondaryBrush}"
-              RadiusX="3" RadiusY="3" />
+              Background="{ThemeResource SwInsetBrush}"
+              BorderBrush="{ThemeResource SwRuleStrongBrush}"
+              BorderThickness="1"
+              CornerRadius="2" />
+      <TextBlock x:Uid="Legend_Slack"
+                 Style="{StaticResource SwSmallTextStyle}"
+                 Text="Slack" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="6">
+      <Border Width="16"
+              Height="10"
+              VerticalAlignment="Center"
+              Background="{ThemeResource SwPortWashBrush}"
+              BorderBrush="{ThemeResource SwPortLineBrush}"
+              BorderThickness="1"
+              CornerRadius="2" />
+      <TextBlock x:Uid="Legend_Weather"
+                 Style="{StaticResource SwSmallTextStyle}"
+                 Text="Weather-limited" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="6">
+      <Border Width="16"
+              Height="10"
+              VerticalAlignment="Center"
+              Background="{ThemeResource SwInsetBrush}"
+              BorderBrush="{ThemeResource SwInkBrush}"
+              BorderThickness="1"
+              CornerRadius="3" />
       <TextBlock x:Uid="Legend_Planned"
-                 Style="{StaticResource SmallTextStyle}"
+                 Style="{StaticResource SwSmallTextStyle}"
                  Text="Planned" />
     </StackPanel>
   </c:FlowPanel>

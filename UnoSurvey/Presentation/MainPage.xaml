@@ -4,24 +4,48 @@
       xmlns:c="using:UnoSurvey.Controls"
       xmlns:uen="using:Uno.Extensions.Navigation.UI"
       xmlns:utu="using:Uno.Toolkit.UI"
-      Background="{ThemeResource BackgroundBrush}"
-      Foreground="{ThemeResource OnSurfaceBrush}"
+      AppTheme="{Binding Rail.AppTheme}"
+      Background="{ThemeResource SwGroundBrush}"
+      Foreground="{ThemeResource SwInkBrush}"
       NavigationCacheMode="Required">
 
   <Page.Resources>
-    <c:BoolToObjectConverter x:Key="ActiveDotFill"
-                             FalseValue="Transparent"
-                             TrueValue="{ThemeResource TertiaryBrush}" />
-    <c:BoolToObjectConverter x:Key="ActiveViewFont"
-                             FalseValue="{StaticResource PlexSans}"
-                             TrueValue="{StaticResource PlexSansSemiBold}" />
-    <Style x:Key="SheetFlyoutPresenterStyle" TargetType="FlyoutPresenter">
-      <Setter Property="Background" Value="{ThemeResource SurfaceBrush}" />
-      <Setter Property="BorderBrush" Value="{ThemeResource OutlineVariantBrush}" />
+    <c:BoolToVisibilityConverter x:Key="Visible" />
+    <c:IndexToVisibilityConverter x:Key="IndexVisible" />
+    <c:BoolToObjectConverter x:Key="WatchDot"
+                             FalseValue="{ThemeResource SwMastRuleBrush}"
+                             TrueValue="{ThemeResource SwAmberFillBrush}" />
+    <c:BoolToObjectConverter x:Key="WatchInk"
+                             FalseValue="{ThemeResource SwMastInk3Brush}"
+                             TrueValue="{ThemeResource SwMastInkBrush}" />
+
+    <Style x:Key="RailLabelStyle" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style x:Key="RailCountStyle" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource NumFont}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{ThemeResource SwMastInk3Brush}" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="RailSmallStyle" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="LineHeight" Value="17" />
+      <Setter Property="Foreground" Value="{ThemeResource SwMastInk2Brush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="SettingsFlyoutPresenterStyle" TargetType="FlyoutPresenter">
+      <Setter Property="Background" Value="{ThemeResource SwMastBrush}" />
+      <Setter Property="BorderBrush" Value="{ThemeResource SwMastRuleBrush}" />
       <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="14" />
-      <Setter Property="Padding" Value="18,16,18,14" />
-      <Setter Property="MinWidth" Value="260" />
+      <Setter Property="CornerRadius" Value="{StaticResource SwRadiusL}" />
+      <Setter Property="Padding" Value="12" />
+      <Setter Property="MinWidth" Value="240" />
     </Style>
   </Page.Resources>
 
@@ -34,7 +58,7 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <Grid.ColumnDefinitions>
-      <ColumnDefinition x:Name="SidebarColumn" Width="232" />
+      <ColumnDefinition x:Name="RailColumn" Width="252" />
       <ColumnDefinition Width="*" />
     </Grid.ColumnDefinitions>
 
@@ -45,398 +69,447 @@
             <AdaptiveTrigger MinWindowWidth="0" />
           </VisualState.StateTriggers>
           <VisualState.Setters>
-            <Setter Target="Sidebar.Visibility" Value="Collapsed" />
-            <Setter Target="SidebarColumn.Width" Value="0" />
-            <Setter Target="AppBar.Visibility" Value="Visible" />
+            <Setter Target="Rail.Visibility" Value="Collapsed" />
+            <Setter Target="RailColumn.Width" Value="0" />
+            <Setter Target="TopBar.Visibility" Value="Visible" />
             <Setter Target="BottomTabs.Visibility" Value="Visible" />
           </VisualState.Setters>
         </VisualState>
         <VisualState x:Name="Wide">
           <VisualState.StateTriggers>
-            <AdaptiveTrigger MinWindowWidth="840" />
+            <AdaptiveTrigger MinWindowWidth="761" />
           </VisualState.StateTriggers>
           <VisualState.Setters>
-            <Setter Target="Sidebar.Visibility" Value="Visible" />
-            <Setter Target="SidebarColumn.Width" Value="232" />
-            <Setter Target="AppBar.Visibility" Value="Collapsed" />
+            <Setter Target="Rail.Visibility" Value="Visible" />
+            <Setter Target="RailColumn.Width" Value="252" />
+            <Setter Target="TopBar.Visibility" Value="Collapsed" />
             <Setter Target="BottomTabs.Visibility" Value="Collapsed" />
           </VisualState.Setters>
         </VisualState>
       </VisualStateGroup>
     </VisualStateManager.VisualStateGroups>
 
-    <!--  ============================================================ Sidebar (≥ 840)  -->
-    <Grid x:Name="Sidebar"
+    <!--  ============================================================ Mast rail (≥ 761)  -->
+    <Grid x:Name="Rail"
           Grid.RowSpan="3"
-          Background="{ThemeResource SidebarBrush}">
-      <Border Width="1"
-              HorizontalAlignment="Right"
-              Background="{ThemeResource OutlineVariantBrush}" />
-      <Grid Padding="14,26,14,18" RowSpacing="0">
-        <Grid.RowDefinitions>
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="*" />
-          <RowDefinition Height="Auto" />
-          <RowDefinition Height="Auto" />
-        </Grid.RowDefinitions>
+          Background="{ThemeResource SwMastBrush}">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
 
-        <!--  Brand  -->
-        <StackPanel Margin="10,0,0,0"
-                    Orientation="Horizontal"
-                    Spacing="12">
-          <c:BrandMark VerticalAlignment="Center" />
-          <StackPanel VerticalAlignment="Center" Spacing="1">
-            <TextBlock x:Uid="App_Name"
-                       Style="{StaticResource BrandTextStyle}"
-                       Text="Uno Survey" />
-            <TextBlock x:Uid="App_Vessel"
-                       Style="{StaticResource SmallTextStyle}"
-                       Text="RV Laurentide" />
-          </StackPanel>
+      <!--  Brand  -->
+      <StackPanel Padding="20,20,20,0"
+                  Orientation="Horizontal"
+                  Spacing="10">
+        <Canvas Width="28"
+                Height="28"
+                VerticalAlignment="Center">
+          <Ellipse Canvas.Left="8.5"
+                   Canvas.Top="5"
+                   Width="11"
+                   Height="11"
+                   Fill="{ThemeResource SwMastInkBrush}" />
+          <Path Data="M3 19.5h22M8 24h12"
+                Stroke="{ThemeResource SwMastInkBrush}"
+                StrokeEndLineCap="Round"
+                StrokeStartLineCap="Round"
+                StrokeThickness="1.8" />
+        </Canvas>
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock FontFamily="{StaticResource UiFontBold}"
+                     FontSize="16"
+                     Foreground="{ThemeResource SwMastInkBrush}"
+                     LineHeight="18"
+                     Text="Seaward" />
+          <TextBlock x:Uid="Rail_Vessel"
+                     FontFamily="{StaticResource UiFont}"
+                     FontSize="12"
+                     Foreground="{ThemeResource SwMastInk2Brush}"
+                     Text="RV Laurentide · Leg 2" />
         </StackPanel>
+      </StackPanel>
 
-        <ScrollViewer Grid.Row="1"
-                      Margin="0,30,0,12"
-                      HorizontalScrollMode="Disabled"
-                      VerticalScrollBarVisibility="Hidden">
-          <StackPanel Spacing="0">
-            <TextBlock x:Uid="Nav_Workspace"
-                       Margin="10,0,0,10"
-                       Style="{StaticResource EyebrowTextStyle}"
-                       Text="WORKSPACE" />
-            <utu:TabBar x:Name="SideTabs"
-                        uen:Region.Attached="True"
-                        AutomationProperties.Name="Workspace"
-                        Style="{StaticResource SidebarTabBarStyle}">
-              <utu:TabBarItem uen:Region.Name="Today"
-                              AutomationProperties.Name="Today"
-                              Style="{StaticResource SideTabItemStyle}">
-                <Grid ColumnSpacing="12">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
-                  <c:LineIcon Glyph="{StaticResource IconToday}" />
-                  <TextBlock x:Uid="Nav_Today"
-                             Grid.Column="1"
-                             Style="{StaticResource NavTextStyle}"
-                             Text="Today" />
-                  <TextBlock Grid.Column="2"
-                             VerticalAlignment="Center"
-                             Style="{StaticResource CountTextStyle}"
-                             Text="{Binding Views.ToDo}" />
-                </Grid>
-              </utu:TabBarItem>
-              <utu:TabBarItem uen:Region.Name="Plan"
-                              AutomationProperties.Name="Station plan"
-                              Style="{StaticResource SideTabItemStyle}">
-                <Grid ColumnSpacing="12">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
-                  <c:LineIcon Glyph="{StaticResource IconMapPin}" />
-                  <TextBlock x:Uid="Nav_Plan"
-                             Grid.Column="1"
-                             Style="{StaticResource NavTextStyle}"
-                             Text="Station plan" />
-                  <TextBlock Grid.Column="2"
-                             VerticalAlignment="Center"
-                             Style="{StaticResource CountTextStyle}"
-                             Text="14" />
-                </Grid>
-              </utu:TabBarItem>
-              <utu:TabBarItem uen:Region.Name="Windows"
-                              AutomationProperties.Name="Working windows"
-                              Style="{StaticResource SideTabItemStyle}">
-                <Grid ColumnSpacing="12">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                  </Grid.ColumnDefinitions>
-                  <c:LineIcon Glyph="{StaticResource IconWaveSine}" />
-                  <TextBlock x:Uid="Nav_Windows"
-                             Grid.Column="1"
-                             Style="{StaticResource NavTextStyle}"
-                             Text="Windows" />
-                </Grid>
-              </utu:TabBarItem>
-              <utu:TabBarItem uen:Region.Name="Along"
-                              AutomationProperties.Name="Survey lines"
-                              Style="{StaticResource SideTabItemStyle}">
-                <Grid ColumnSpacing="12">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
-                  <c:LineIcon Glyph="{StaticResource IconRoute}" />
-                  <TextBlock x:Uid="Nav_Lines"
-                             Grid.Column="1"
-                             Style="{StaticResource NavTextStyle}"
-                             Text="Survey lines" />
-                  <TextBlock Grid.Column="2"
-                             VerticalAlignment="Center"
-                             Style="{StaticResource CountTextStyle}"
-                             Text="3" />
-                </Grid>
-              </utu:TabBarItem>
-              <utu:TabBarItem uen:Region.Name="Casts"
-                              AutomationProperties.Name="Casts and data"
-                              Style="{StaticResource SideTabItemStyle}">
-                <Grid ColumnSpacing="12">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
-                  <c:LineIcon Glyph="{StaticResource IconChartLine}" />
-                  <TextBlock x:Uid="Nav_Casts"
-                             Grid.Column="1"
-                             Style="{StaticResource NavTextStyle}"
-                             Text="Casts and data" />
-                  <TextBlock Grid.Column="2"
-                             VerticalAlignment="Center"
-                             Style="{StaticResource CountTextStyle}"
-                             Text="11" />
-                </Grid>
-              </utu:TabBarItem>
-              <utu:TabBarItem uen:Region.Name="Crew"
-                              AutomationProperties.Name="Crew"
-                              Style="{StaticResource SideTabItemStyle}">
-                <Grid ColumnSpacing="12">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
-                  <c:LineIcon Glyph="{StaticResource IconUsers}" />
-                  <TextBlock x:Uid="Nav_Crew"
-                             Grid.Column="1"
-                             Style="{StaticResource NavTextStyle}"
-                             Text="Crew" />
-                  <TextBlock Grid.Column="2"
-                             VerticalAlignment="Center"
-                             Style="{StaticResource CountTextStyle}"
-                             Text="9" />
-                </Grid>
-              </utu:TabBarItem>
-            </utu:TabBar>
-
-            <!--  Saved views: filters over the plan and the casts  -->
-            <TextBlock x:Uid="Nav_Views"
-                       Margin="10,30,0,8"
-                       Style="{StaticResource EyebrowTextStyle}"
-                       Text="VIEWS" />
-            <Button AutomationProperties.Name="Saved view: slack water only"
-                    Command="{Binding ShowView}"
-                    CommandParameter="SlackOnly"
-                    Style="{StaticResource RowButtonStyle}">
-              <Grid ColumnSpacing="8">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <Ellipse Width="6"
-                           Height="6"
-                           VerticalAlignment="Center"
-                           Fill="{Binding Views.IsSlack, Converter={StaticResource ActiveDotFill}}" />
-                  <TextBlock x:Uid="View_Slack"
-                             FontFamily="{Binding Views.IsSlack, Converter={StaticResource ActiveViewFont}}"
-                             Style="{StaticResource NavPlainTextStyle}"
-                             Text="Slack water only" />
-                </StackPanel>
-                <TextBlock Grid.Column="1"
-                           VerticalAlignment="Center"
-                           Style="{StaticResource CountTextStyle}"
-                           Text="{Binding Views.Slack}" />
-              </Grid>
-            </Button>
-            <Button AutomationProperties.Name="Saved view: before the front"
-                    Command="{Binding ShowView}"
-                    CommandParameter="BeforeFront"
-                    Style="{StaticResource RowButtonStyle}">
-              <Grid ColumnSpacing="8">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <Ellipse Width="6"
-                           Height="6"
-                           VerticalAlignment="Center"
-                           Fill="{Binding Views.IsFront, Converter={StaticResource ActiveDotFill}}" />
-                  <TextBlock x:Uid="View_Front"
-                             FontFamily="{Binding Views.IsFront, Converter={StaticResource ActiveViewFont}}"
-                             Style="{StaticResource NavPlainTextStyle}"
-                             Text="Before the front" />
-                </StackPanel>
-                <TextBlock Grid.Column="1"
-                           VerticalAlignment="Center"
-                           Style="{StaticResource CountTextStyle}"
-                           Text="{Binding Views.Front}" />
-              </Grid>
-            </Button>
-            <Button AutomationProperties.Name="Saved view: casts awaiting QC"
-                    Command="{Binding ShowView}"
-                    CommandParameter="AwaitingQc"
-                    Style="{StaticResource RowButtonStyle}">
-              <Grid ColumnSpacing="8">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                  <Ellipse Width="6"
-                           Height="6"
-                           VerticalAlignment="Center"
-                           Fill="{Binding Views.IsQc, Converter={StaticResource ActiveDotFill}}" />
-                  <TextBlock x:Uid="View_Qc"
-                             FontFamily="{Binding Views.IsQc, Converter={StaticResource ActiveViewFont}}"
-                             Style="{StaticResource NavPlainTextStyle}"
-                             Text="Awaiting QC" />
-                </StackPanel>
-                <TextBlock Grid.Column="1"
-                           VerticalAlignment="Center"
-                           Style="{StaticResource CountTextStyle}"
-                           Text="{Binding Views.AwaitingQc}" />
-              </Grid>
-            </Button>
+      <!--  Hoist: what the ship shows now, and what goes up next  -->
+      <Border Grid.Row="1"
+              Margin="12,20,12,8"
+              Padding="8,14,12,14"
+              AutomationProperties.Name="{Binding Rail.HoistName}"
+              Background="{ThemeResource SwMast2Brush}"
+              BorderBrush="{ThemeResource SwMastRuleBrush}"
+              BorderThickness="1"
+              CornerRadius="{StaticResource SwRadiusL}">
+        <Grid ColumnSpacing="10">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="40" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Canvas Width="24"
+                  Height="120"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Top">
+            <Line Stroke="{ThemeResource SwRailHalyardBrush}"
+                  StrokeThickness="1"
+                  X1="12"
+                  X2="12"
+                  Y1="0"
+                  Y2="120" />
+            <!--  Day: ball, diamond, ball  -->
+            <Canvas Visibility="{Binding Rail.ShowRamDay, Converter={StaticResource Visible}}">
+              <Ellipse Canvas.Left="6"
+                       Canvas.Top="6"
+                       Width="12"
+                       Height="12"
+                       Fill="{ThemeResource SwMastInkBrush}" />
+              <Path Data="M12 48L18 60L12 72L6 60Z" Fill="{ThemeResource SwMastInkBrush}" />
+              <Ellipse Canvas.Left="6"
+                       Canvas.Top="102"
+                       Width="12"
+                       Height="12"
+                       Fill="{ThemeResource SwMastInkBrush}" />
+            </Canvas>
+            <!--  Night: red, white, red  -->
+            <Canvas Visibility="{Binding Rail.ShowRamNight, Converter={StaticResource Visible}}">
+              <Ellipse Canvas.Left="3" Canvas.Top="3" Width="18" Height="18" Fill="{StaticResource SwLightRedBrush}" Opacity="0.35" />
+              <Ellipse Canvas.Left="8" Canvas.Top="8" Width="8" Height="8" Fill="{StaticResource SwLightRedBrush}" />
+              <Ellipse Canvas.Left="3" Canvas.Top="51" Width="18" Height="18" Fill="{StaticResource SwLightWhiteBrush}" Opacity="0.35" />
+              <Ellipse Canvas.Left="8" Canvas.Top="56" Width="8" Height="8" Fill="{StaticResource SwLightWhiteBrush}" />
+              <Ellipse Canvas.Left="3" Canvas.Top="99" Width="18" Height="18" Fill="{StaticResource SwLightRedBrush}" Opacity="0.35" />
+              <Ellipse Canvas.Left="8" Canvas.Top="104" Width="8" Height="8" Fill="{StaticResource SwLightRedBrush}" />
+            </Canvas>
+            <!--  Night, making way: masthead light, sidelights  -->
+            <Canvas Visibility="{Binding Rail.ShowWayNight, Converter={StaticResource Visible}}">
+              <Ellipse Canvas.Left="3" Canvas.Top="21" Width="18" Height="18" Fill="{StaticResource SwLightWhiteBrush}" Opacity="0.35" />
+              <Ellipse Canvas.Left="8" Canvas.Top="26" Width="8" Height="8" Fill="{StaticResource SwLightWhiteBrush}" />
+              <Ellipse Canvas.Left="-3" Canvas.Top="70" Width="16" Height="16" Fill="{StaticResource SwLightGreenBrush}" Opacity="0.35" />
+              <Ellipse Canvas.Left="1.4" Canvas.Top="74.4" Width="7.2" Height="7.2" Fill="{StaticResource SwLightGreenBrush}" />
+              <Ellipse Canvas.Left="11" Canvas.Top="70" Width="16" Height="16" Fill="{StaticResource SwLightRedBrush}" Opacity="0.35" />
+              <Ellipse Canvas.Left="15.4" Canvas.Top="74.4" Width="7.2" Height="7.2" Fill="{StaticResource SwLightRedBrush}" />
+            </Canvas>
+          </Canvas>
+          <StackPanel Grid.Column="1">
+            <TextBlock FontFamily="{StaticResource UiFontBold}"
+                       FontSize="14"
+                       Foreground="{ThemeResource SwMastInkBrush}"
+                       LineHeight="18"
+                       Text="{Binding Rail.HoistState}"
+                       TextWrapping="Wrap" />
+            <TextBlock Margin="0,4,0,0"
+                       Style="{StaticResource RailSmallStyle}"
+                       Text="{Binding Rail.HoistWhy}" />
+            <Border Height="1"
+                    Margin="0,10,0,9"
+                    Background="{ThemeResource SwMastRuleBrush}" />
+            <TextBlock Style="{StaticResource RailSmallStyle}" Text="{Binding Rail.HoistNext}" />
           </StackPanel>
-        </ScrollViewer>
+        </Grid>
+      </Border>
 
-        <!--  On watch  -->
-        <utu:CardContentControl Grid.Row="2"
-                                Margin="0,0,0,16"
-                                Style="{StaticResource SheetCardStyle}"
-                                Translation="0,0,8">
-          <StackPanel Padding="14,12,14,10" Spacing="8">
-            <TextBlock x:Uid="Watch_Title"
-                       Style="{StaticResource EyebrowTextStyle}"
-                       Text="ON WATCH" />
-            <ItemsRepeater ItemsSource="{Binding Watches}">
-              <ItemsRepeater.Layout>
-                <StackLayout Spacing="6" />
-              </ItemsRepeater.Layout>
+      <ScrollViewer Grid.Row="2"
+                    HorizontalScrollMode="Disabled"
+                    VerticalScrollBarVisibility="Hidden">
+        <StackPanel>
+          <utu:TabBar x:Name="SideTabs"
+                      Margin="12,10,12,10"
+                      uen:Region.Attached="True"
+                      AutomationProperties.Name="Sections"
+                      Style="{StaticResource SwRailTabBarStyle}">
+            <utu:TabBarItem uen:Region.Name="Today"
+                            AutomationProperties.Name="Today"
+                            Style="{StaticResource SwRailItemStyle}">
+              <Grid ColumnSpacing="11">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <c:LineIcon Glyph="{StaticResource SwIconToday}" StrokeThickness="1.75" />
+                <TextBlock x:Uid="Rail_Today"
+                           Grid.Column="1"
+                           Style="{StaticResource RailLabelStyle}"
+                           Text="Today" />
+              </Grid>
+            </utu:TabBarItem>
+            <utu:TabBarItem uen:Region.Name="Plan"
+                            AutomationProperties.Name="Night plan"
+                            Style="{StaticResource SwRailItemStyle}">
+              <Grid ColumnSpacing="11">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <c:LineIcon Glyph="{StaticResource SwIconPlan}" StrokeThickness="1.75" />
+                <TextBlock x:Uid="Rail_Plan"
+                           Grid.Column="1"
+                           Style="{StaticResource RailLabelStyle}"
+                           Text="Night plan" />
+                <TextBlock Grid.Column="2"
+                           Style="{StaticResource RailCountStyle}"
+                           Text="{Binding Rail.QueueCount}" />
+              </Grid>
+            </utu:TabBarItem>
+            <utu:TabBarItem uen:Region.Name="Windows"
+                            AutomationProperties.Name="Tide windows"
+                            Style="{StaticResource SwRailItemStyle}">
+              <Grid ColumnSpacing="11">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <c:LineIcon Glyph="{StaticResource SwIconWindows}" StrokeThickness="1.75" />
+                <TextBlock x:Uid="Rail_Windows"
+                           Grid.Column="1"
+                           Style="{StaticResource RailLabelStyle}"
+                           Text="Tide windows" />
+              </Grid>
+            </utu:TabBarItem>
+            <utu:TabBarItem uen:Region.Name="Along"
+                            AutomationProperties.Name="Line SL-04"
+                            Style="{StaticResource SwRailItemStyle}">
+              <Grid ColumnSpacing="11">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <c:LineIcon Glyph="{StaticResource SwIconLine}" StrokeThickness="1.75" />
+                <TextBlock x:Uid="Rail_Line"
+                           Grid.Column="1"
+                           Style="{StaticResource RailLabelStyle}"
+                           Text="Line SL-04" />
+                <TextBlock Grid.Column="2"
+                           Style="{StaticResource RailCountStyle}"
+                           Text="7" />
+              </Grid>
+            </utu:TabBarItem>
+            <utu:TabBarItem uen:Region.Name="Casts"
+                            AutomationProperties.Name="Casts and QC"
+                            Style="{StaticResource SwRailItemStyle}">
+              <Grid ColumnSpacing="11">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <c:LineIcon Glyph="{StaticResource SwIconCasts}" StrokeThickness="1.75" />
+                <TextBlock x:Uid="Rail_Casts"
+                           Grid.Column="1"
+                           Style="{StaticResource RailLabelStyle}"
+                           Text="Casts and QC" />
+                <TextBlock Grid.Column="2"
+                           Style="{StaticResource RailCountStyle}"
+                           Text="4" />
+              </Grid>
+            </utu:TabBarItem>
+            <utu:TabBarItem uen:Region.Name="Crew"
+                            AutomationProperties.Name="Crew and watches"
+                            Style="{StaticResource SwRailItemStyle}">
+              <Grid ColumnSpacing="11">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <c:LineIcon Glyph="{StaticResource SwIconCrew}" StrokeThickness="1.75" />
+                <TextBlock x:Uid="Rail_Crew"
+                           Grid.Column="1"
+                           Style="{StaticResource RailLabelStyle}"
+                           Text="Crew and watches" />
+                <TextBlock Grid.Column="2"
+                           Style="{StaticResource RailCountStyle}"
+                           Text="24" />
+              </Grid>
+            </utu:TabBarItem>
+          </utu:TabBar>
+
+          <!--  Watches at the cursor: the night plan's companion  -->
+          <StackPanel Padding="18,6,18,8"
+                      AutomationProperties.Name="Watches at the cursor time"
+                      Spacing="2"
+                      Visibility="{Binding SelectedIndex, ElementName=SideTabs, Converter={StaticResource IndexVisible}, ConverterParameter=1}">
+            <TextBlock Padding="0,0,0,4"
+                       FontFamily="{StaticResource UiFont}"
+                       FontSize="12"
+                       Foreground="{ThemeResource SwMastInk2Brush}"
+                       Text="{Binding Rail.WatchCaption}" />
+            <ItemsRepeater ItemsSource="{Binding Rail.Watches}">
               <ItemsRepeater.ItemTemplate>
                 <DataTemplate>
-                  <Grid Height="24" ColumnSpacing="10">
+                  <Grid MinHeight="24" ColumnSpacing="9">
                     <Grid.ColumnDefinitions>
-                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="10" />
                       <ColumnDefinition Width="*" />
                       <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <Ellipse Width="6"
                              Height="6"
+                             HorizontalAlignment="Left"
                              VerticalAlignment="Center"
-                             Fill="{Binding IsActive, Converter={StaticResource ActiveDotFill}}"
-                             Stroke="{ThemeResource TertiaryBrush}"
-                             StrokeThickness="1" />
+                             Fill="{Binding IsActive, Converter={StaticResource WatchDot}}" />
                     <TextBlock Grid.Column="1"
                                VerticalAlignment="Center"
-                               Style="{StaticResource NavPlainTextStyle}"
+                               FontFamily="{StaticResource UiFont}"
+                               FontSize="12"
+                               Foreground="{Binding IsActive, Converter={StaticResource WatchInk}}"
                                Text="{Binding Name}" />
                     <TextBlock Grid.Column="2"
                                VerticalAlignment="Center"
-                               Style="{StaticResource MonoSmallTextStyle}"
+                               FontFamily="{StaticResource NumFont}"
+                               FontSize="12"
+                               Foreground="{Binding IsActive, Converter={StaticResource WatchInk}}"
                                Text="{Binding Hours}" />
                   </Grid>
                 </DataTemplate>
               </ItemsRepeater.ItemTemplate>
             </ItemsRepeater>
           </StackPanel>
-        </utu:CardContentControl>
+        </StackPanel>
+      </ScrollViewer>
 
-        <!--  Who is signed in + motion preference  -->
-        <Grid Grid.Row="3"
-              Padding="6,0,0,0"
-              ColumnSpacing="12">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-          </Grid.ColumnDefinitions>
-          <PersonPicture Width="34"
-                         Height="34"
-                         Background="{ThemeResource OnSurfaceBrush}"
-                         FontFamily="{StaticResource PlexMonoSemiBold}"
-                         Foreground="{ThemeResource SurfaceBrush}"
-                         Initials="MM"
-                         IsTabStop="False" />
-          <StackPanel Grid.Column="1"
-                      VerticalAlignment="Center"
-                      Spacing="1">
-            <TextBlock Style="{StaticResource LabelStrongTextStyle}" Text="Matthew Mattei" />
-            <TextBlock x:Uid="User_Role"
-                       Style="{StaticResource SmallTextStyle}"
-                       Text="Chief scientist" />
+      <!--  Foot: motion, theme, who is signed in  -->
+      <Border Grid.Row="3"
+              Padding="12,14,12,16"
+              BorderBrush="{ThemeResource SwMastRuleBrush}"
+              BorderThickness="0,1,0,0">
+        <StackPanel Spacing="12">
+          <ToggleButton x:Uid="Rail_ReduceMotion"
+                        AutomationProperties.Name="Reduce motion"
+                        Content="Reduce motion"
+                        IsChecked="{Binding ReduceMotion, Mode=TwoWay}"
+                        Style="{StaticResource SwRailSwitchStyle}" />
+          <StackPanel Padding="6,0,6,0" Spacing="6">
+            <Grid>
+              <TextBlock x:Uid="Rail_Theme"
+                         FontFamily="{StaticResource UiFont}"
+                         FontSize="12"
+                         Foreground="{ThemeResource SwMastInk2Brush}"
+                         Text="Theme" />
+              <TextBlock HorizontalAlignment="Right"
+                         FontFamily="{StaticResource UiFont}"
+                         FontSize="12"
+                         Foreground="{ThemeResource SwMastInk2Brush}"
+                         Text="{Binding Rail.ThemeCaption}" />
+            </Grid>
+            <utu:TabBar AutomationProperties.Name="Theme"
+                        SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
+                        Style="{StaticResource SwMastSegmentedTabBarStyle}">
+              <utu:TabBarItem x:Uid="Theme_Auto" Content="Auto" />
+              <utu:TabBarItem x:Uid="Theme_Day" Content="Day" />
+              <utu:TabBarItem x:Uid="Theme_Night" Content="Night" />
+            </utu:TabBar>
           </StackPanel>
-          <Button Grid.Column="2"
-                  AutomationProperties.Name="Settings"
-                  Style="{StaticResource QuietButtonStyle}">
-            <c:LineIcon Glyph="{StaticResource IconAdjustments}" Foreground="{ThemeResource OnSurfaceVariantBrush}" />
-            <Button.Flyout>
-              <Flyout FlyoutPresenterStyle="{StaticResource SheetFlyoutPresenterStyle}" Placement="TopEdgeAlignedRight">
-                <StackPanel Spacing="6">
-                  <TextBlock x:Uid="Settings_Title"
-                             Style="{StaticResource EyebrowTextStyle}"
-                             Text="DISPLAY" />
-                  <ToggleSwitch x:Uid="Settings_ReduceMotion"
-                                Header="Reduce motion"
-                                IsOn="{Binding ReduceMotion, Mode=TwoWay}" />
-                  <TextBlock x:Uid="Settings_ReduceMotionHint"
-                             MaxWidth="240"
-                             Style="{StaticResource SmallTextStyle}"
-                             Text="Skips the entrance choreography and holds the compass card still between readings."
-                             TextWrapping="Wrap" />
-                </StackPanel>
-              </Flyout>
-            </Button.Flyout>
-          </Button>
-        </Grid>
-      </Grid>
+          <StackPanel Padding="6,0,6,0"
+                      Orientation="Horizontal"
+                      Spacing="10">
+            <Border Width="32"
+                    Height="32"
+                    Background="{ThemeResource SwMast2Brush}"
+                    BorderBrush="{ThemeResource SwMastRuleBrush}"
+                    BorderThickness="1"
+                    CornerRadius="16">
+              <TextBlock HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         FontFamily="{StaticResource UiFontBold}"
+                         FontSize="12"
+                         Foreground="{ThemeResource SwMastInkBrush}"
+                         Text="MM" />
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock FontFamily="{StaticResource UiFontSemiBold}"
+                         FontSize="13"
+                         Foreground="{ThemeResource SwMastInkBrush}"
+                         Text="Matthew Mattei" />
+              <TextBlock x:Uid="User_Role"
+                         FontFamily="{StaticResource UiFont}"
+                         FontSize="12"
+                         Foreground="{ThemeResource SwMastInk2Brush}"
+                         Text="Chief scientist" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </Border>
     </Grid>
 
-    <!--  ============================================================ Phone app bar (< 840)  -->
-    <Grid x:Name="AppBar"
+    <!--  ============================================================ Top bar (≤ 760)  -->
+    <Grid x:Name="TopBar"
           Grid.Column="1"
           Height="56"
           Padding="16,0,12,0"
+          Background="{ThemeResource SwMastBrush}"
           Visibility="Collapsed">
       <StackPanel VerticalAlignment="Center"
                   Orientation="Horizontal"
                   Spacing="10">
-        <c:BrandMark Width="24" Height="24" />
-        <TextBlock x:Uid="App_NameShort"
-                   VerticalAlignment="Center"
-                   Style="{StaticResource BrandTextStyle}"
-                   Text="Uno Survey" />
+        <Canvas Width="28"
+                Height="28"
+                VerticalAlignment="Center">
+          <Ellipse Canvas.Left="8.5"
+                   Canvas.Top="5"
+                   Width="11"
+                   Height="11"
+                   Fill="{ThemeResource SwMastInkBrush}" />
+          <Path Data="M3 19.5h22M8 24h12"
+                Stroke="{ThemeResource SwMastInkBrush}"
+                StrokeEndLineCap="Round"
+                StrokeStartLineCap="Round"
+                StrokeThickness="1.8" />
+        </Canvas>
+        <TextBlock VerticalAlignment="Center"
+                   FontFamily="{StaticResource UiFontBold}"
+                   FontSize="16"
+                   Foreground="{ThemeResource SwMastInkBrush}"
+                   Text="Seaward" />
       </StackPanel>
       <Button HorizontalAlignment="Right"
               AutomationProperties.Name="Settings"
-              Padding="0"
-              Style="{StaticResource QuietButtonStyle}">
-        <PersonPicture Width="34"
-                       Height="34"
-                       Background="{ThemeResource OnSurfaceBrush}"
-                       FontFamily="{StaticResource PlexMonoSemiBold}"
-                       Foreground="{ThemeResource SurfaceBrush}"
-                       Initials="MM"
-                       IsTabStop="False" />
+              Style="{StaticResource SwQuietButtonStyle}">
+        <Border Width="32"
+                Height="32"
+                Background="{ThemeResource SwMast2Brush}"
+                BorderBrush="{ThemeResource SwMastRuleBrush}"
+                BorderThickness="1"
+                CornerRadius="16">
+          <TextBlock HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontFamily="{StaticResource UiFontBold}"
+                     FontSize="12"
+                     Foreground="{ThemeResource SwMastInkBrush}"
+                     Text="MM" />
+        </Border>
         <Button.Flyout>
-          <Flyout FlyoutPresenterStyle="{StaticResource SheetFlyoutPresenterStyle}" Placement="BottomEdgeAlignedRight">
-            <StackPanel Spacing="6">
-              <TextBlock Style="{StaticResource LabelStrongTextStyle}" Text="Matthew Mattei" />
-              <TextBlock x:Uid="User_RoleVessel"
-                         Margin="0,0,0,8"
-                         Style="{StaticResource SmallTextStyle}"
-                         Text="Chief scientist · RV Laurentide" />
-              <ToggleSwitch x:Uid="Settings_ReduceMotion2"
-                            Header="Reduce motion"
-                            IsOn="{Binding ReduceMotion, Mode=TwoWay}" />
+          <Flyout FlyoutPresenterStyle="{StaticResource SettingsFlyoutPresenterStyle}" Placement="BottomEdgeAlignedRight">
+            <StackPanel Spacing="12">
+              <StackPanel Padding="6,0,6,0">
+                <TextBlock FontFamily="{StaticResource UiFontSemiBold}"
+                           FontSize="13"
+                           Foreground="{ThemeResource SwMastInkBrush}"
+                           Text="Matthew Mattei" />
+                <TextBlock x:Uid="User_RoleVessel"
+                           FontFamily="{StaticResource UiFont}"
+                           FontSize="12"
+                           Foreground="{ThemeResource SwMastInk2Brush}"
+                           Text="Chief scientist · RV Laurentide" />
+              </StackPanel>
+              <ToggleButton x:Uid="Rail_ReduceMotion2"
+                            AutomationProperties.Name="Reduce motion"
+                            Content="Reduce motion"
+                            IsChecked="{Binding ReduceMotion, Mode=TwoWay}"
+                            Style="{StaticResource SwRailSwitchStyle}" />
+              <StackPanel Padding="6,0,6,0" Spacing="6">
+                <TextBlock FontFamily="{StaticResource UiFont}"
+                           FontSize="12"
+                           Foreground="{ThemeResource SwMastInk2Brush}"
+                           Text="{Binding Rail.ThemeCaption}" />
+                <utu:TabBar AutomationProperties.Name="Theme"
+                            SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"
+                            Style="{StaticResource SwMastSegmentedTabBarStyle}">
+                  <utu:TabBarItem x:Uid="Theme_Auto2" Content="Auto" />
+                  <utu:TabBarItem x:Uid="Theme_Day2" Content="Day" />
+                  <utu:TabBarItem x:Uid="Theme_Night2" Content="Night" />
+                </utu:TabBar>
+              </StackPanel>
             </StackPanel>
           </Flyout>
         </Button.Flyout>
@@ -450,12 +523,12 @@
           uen:Region.Attached="True"
           uen:Region.Navigator="Visibility" />
 
-    <!--  ============================================================ Bottom tabs (< 840)  -->
+    <!--  ============================================================ Bottom tabs (≤ 760)  -->
     <utu:TabBar x:Name="BottomTabs"
                 Grid.Row="2"
                 Grid.Column="1"
                 uen:Region.Attached="True"
-                AutomationProperties.Name="Destinations"
+                AutomationProperties.Name="Sections"
                 Style="{StaticResource BottomTabBarStyle}"
                 Visibility="Collapsed">
       <utu:TabBarItem x:Uid="Tab_Today"
@@ -463,27 +536,33 @@
                       AutomationProperties.Name="Today"
                       Style="{StaticResource BottomTabItemStyle}"
                       Tag="Today">
-        <c:LineIcon Glyph="{StaticResource IconToday}" />
+        <c:LineIcon Glyph="{StaticResource SwIconToday}" StrokeThickness="1.75" />
+      </utu:TabBarItem>
+      <utu:TabBarItem x:Uid="Tab_Plan"
+                      uen:Region.Name="Plan"
+                      AutomationProperties.Name="Night plan"
+                      Style="{StaticResource BottomTabItemStyle}"
+                      Tag="Night">
+        <c:LineIcon Glyph="{StaticResource SwIconPlan}" StrokeThickness="1.75" />
       </utu:TabBarItem>
       <utu:TabBarItem x:Uid="Tab_Windows"
                       uen:Region.Name="Windows"
-                      AutomationProperties.Name="Working windows"
+                      AutomationProperties.Name="Tide windows"
                       Style="{StaticResource BottomTabItemStyle}"
-                      Tag="Windows">
-        <c:LineIcon Glyph="{StaticResource IconWaveSine}" />
+                      Tag="Tides">
+        <c:LineIcon Glyph="{StaticResource SwIconWindows}" StrokeThickness="1.75" />
       </utu:TabBarItem>
       <utu:TabBarItem x:Uid="Tab_Line"
                       uen:Region.Name="Along"
-                      AutomationProperties.Name="Along the line"
+                      AutomationProperties.Name="Line SL-04"
                       Style="{StaticResource BottomTabItemStyle}"
                       Tag="Line">
-        <c:LineIcon Glyph="{StaticResource IconRoute}" />
+        <c:LineIcon Glyph="{StaticResource SwIconLine}" StrokeThickness="1.75" />
       </utu:TabBarItem>
       <!--
-        Sidebar-only destinations. Both TabBars must know every route, or the region treats a
-        sidebar request as local to the sidebar and the content never switches. Hidden on phone.
+        Rail-only destinations. Both TabBars must know every route, or the region treats a
+        rail request as local to the rail and the content never switches. Hidden on phone.
       -->
-      <utu:TabBarItem uen:Region.Name="Plan" Visibility="Collapsed" />
       <utu:TabBarItem uen:Region.Name="Casts" Visibility="Collapsed" />
       <utu:TabBarItem uen:Region.Name="Crew" Visibility="Collapsed" />
     </utu:TabBar>
