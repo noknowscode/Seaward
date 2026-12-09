@@ -57,42 +57,6 @@ public partial record PlanEvent(
 
 public record DayPlan(DateTimeOffset Anchor, IImmutableList<PlanEvent> Events, WeatherFront Front);
 
-// ---------------------------------------------------------------- navigation
-
-public record NavReading(
-    DateTimeOffset Time,
-    double Heading,
-    double CourseToSteer,
-    double SpeedOverGround,
-    double Depth,
-    string WindFrom,
-    double WindKnots)
-{
-    /// <summary>Always true on a real reading; a binding with no reading yet reads false.</summary>
-    public bool IsLive => true;
-    public int HeadingRounded => ((int)Math.Round(Heading) % 360 + 360) % 360;
-    public bool OnCourse => Math.Abs(Angle.Delta(Heading, CourseToSteer)) <= 5;
-    public string HeadingText => HeadingRounded.ToString("000", System.Globalization.CultureInfo.InvariantCulture);
-    public string CourseText => $"CTS {((int)Math.Round(CourseToSteer)).ToString("000", System.Globalization.CultureInfo.InvariantCulture)}°";
-    public string SogText => SpeedOverGround.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
-    public string DepthText => Depth.ToString("0", System.Globalization.CultureInfo.InvariantCulture);
-    public string WindText => $"{WindFrom} {WindKnots:0}";
-    public string CourseState => OnCourse ? "ON COURSE" : "OFF COURSE";
-    public string HeadingName => $"Heading {HeadingText} degrees true, {(OnCourse ? "on course" : "off course")}";
-}
-
-public static class Angle
-{
-    /// <summary>Signed smallest difference a − b in degrees (−180, 180].</summary>
-    public static double Delta(double a, double b)
-    {
-        var d = (a - b) % 360;
-        if (d > 180) d -= 360;
-        if (d <= -180) d += 360;
-        return d;
-    }
-}
-
 // ---------------------------------------------------------------- survey line
 
 public enum QcStatus { Passed, Suspect, Awaiting }
@@ -111,5 +75,3 @@ public record SurveyLine(
     public double Progress => ShipNm / LengthNm;
     public Cast? Latest => Casts.Count == 0 ? null : Casts[^1];
 }
-
-public enum TrackView { Temperature, Echogram }

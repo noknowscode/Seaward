@@ -3,11 +3,9 @@
                     xmlns:c="using:UnoSurvey.Controls"
                     xmlns:utu="using:Uno.Toolkit.UI">
 
-  <ThemeShadow x:Key="AppShadow" />
 
   <c:BoolToVisibilityConverter x:Key="TrueToVisible" />
   <c:BoolToVisibilityConverter x:Key="TrueToCollapsed" Invert="True" />
-  <c:VisibilityInverseConverter x:Key="VisibilityInverse" />
 
   <!--  ============================================================  Line icon  -->
   <!--  Why a template: the icon set (Tabler) is stroke-drawn and PathIcon only fills; this strokes keyed path data in a 24-unit Viewbox.  -->
@@ -45,346 +43,12 @@
     <Setter Property="FocusVisualMargin" Value="-3" />
   </Style>
 
-  <!--  Primary: the one dark, raised action on a screen.
-       Why a template: gradient face, separate rim layer and a 1 px press lift; Button lightweight keys recolour a flat face only.  -->
-  <Style x:Key="PrimaryButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
-    <Setter Property="Foreground" Value="{ThemeResource PrimaryInkBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
-    <Setter Property="FontSize" Value="14.5" />
-    <Setter Property="Padding" Value="16,0,18,0" />
-    <Setter Property="MinHeight" Value="44" />
-    <Setter Property="CornerRadius" Value="{StaticResource ControlRadius}" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="Button">
-          <Grid x:Name="Root">
-            <Grid.RenderTransform>
-              <TranslateTransform x:Name="Lift" />
-            </Grid.RenderTransform>
-            <Border Background="{ThemeResource PrimaryFaceBrush}"
-                    BorderBrush="{ThemeResource PrimaryRimBrush}"
-                    BorderThickness="1"
-                    CornerRadius="{TemplateBinding CornerRadius}" />
-            <Border x:Name="HoverLayer"
-                    Background="{ThemeResource PrimaryHoverBrush}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <Border x:Name="PressLayer"
-                    Background="{ThemeResource PrimaryPressBrush}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <ContentPresenter x:Name="ContentPresenter"
-                              Padding="{TemplateBinding Padding}"
-                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                              Content="{TemplateBinding Content}"
-                              ContentTemplate="{TemplateBinding ContentTemplate}"
-                              FontFamily="{TemplateBinding FontFamily}"
-                              FontSize="{TemplateBinding FontSize}"
-                              Foreground="{TemplateBinding Foreground}" />
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PointerOver">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
-                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="-1" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Pressed">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Disabled">
-                  <VisualState.Setters>
-                    <Setter Target="Root.Opacity" Value="0.4" />
-                  </VisualState.Setters>
-                </VisualState>
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
-  <!--  Quiet: text action on paper, wash on hover.
-       Why a template: the wash fades on its own layer over the paper; Button lightweight keys swap the face brush with no fade.  -->
-  <Style x:Key="QuietButtonStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
-    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
-    <Setter Property="FontSize" Value="13" />
-    <Setter Property="Padding" Value="10,0,10,0" />
-    <Setter Property="MinHeight" Value="36" />
-    <Setter Property="MinWidth" Value="36" />
-    <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="Button">
-          <Grid x:Name="Root" Background="Transparent">
-            <Grid.RenderTransform>
-              <TranslateTransform x:Name="Lift" />
-            </Grid.RenderTransform>
-            <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
-            <Border x:Name="HoverLayer"
-                    Background="{ThemeResource HoverOverlayBrush}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <Border x:Name="PressLayer"
-                    Background="{ThemeResource PressOverlayBrush}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <ContentPresenter x:Name="ContentPresenter"
-                              Padding="{TemplateBinding Padding}"
-                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                              Content="{TemplateBinding Content}"
-                              ContentTemplate="{TemplateBinding ContentTemplate}"
-                              FontFamily="{TemplateBinding FontFamily}"
-                              FontSize="{TemplateBinding FontSize}"
-                              Foreground="{TemplateBinding Foreground}" />
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PointerOver">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Pressed">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Disabled">
-                  <VisualState.Setters>
-                    <Setter Target="Root.Opacity" Value="0.4" />
-                  </VisualState.Setters>
-                </VisualState>
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
-  <!--  Row button: full-width quiet surface for list rows and view filters  -->
-  <Style x:Key="RowButtonStyle" BasedOn="{StaticResource QuietButtonStyle}" TargetType="Button">
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSans}" />
-    <Setter Property="FontSize" Value="14" />
-    <Setter Property="Padding" Value="10,0,12,0" />
-    <Setter Property="MinHeight" Value="38" />
-  </Style>
-
-  <!--  Glass quiet button (icon actions on the instrument)  -->
-  <Style x:Key="LinkButtonStyle" BasedOn="{StaticResource QuietButtonStyle}" TargetType="Button">
-    <Setter Property="Padding" Value="6,0,6,0" />
-    <Setter Property="MinHeight" Value="32" />
-    <Setter Property="ContentTemplate">
-      <Setter.Value>
-        <DataTemplate>
-          <StackPanel Spacing="3">
-            <TextBlock FontFamily="{StaticResource PlexSansMedium}"
-                       FontSize="13"
-                       Text="{Binding}" />
-            <Border Height="1" Background="{ThemeResource LineStrongBrush}" />
-          </StackPanel>
-        </DataTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
-  <!--  Window chip: magenta = planned; links to Working windows.
-       Why a template: it is a link, so Button semantics; utu:Chip is a ToggleButton with selection state this must not carry.  -->
-  <Style x:Key="WindowChipStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="Button">
-    <Setter Property="Foreground" Value="{ThemeResource SecondaryBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
-    <Setter Property="FontSize" Value="12.5" />
-    <Setter Property="Padding" Value="8,0,10,0" />
-    <Setter Property="Height" Value="26" />
-    <Setter Property="CornerRadius" Value="{StaticResource ChipRadius}" />
-    <Setter Property="Background" Value="{ThemeResource SecondaryContainerBrush}" />
-    <Setter Property="BorderBrush" Value="{ThemeResource SecondaryLineBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="Button">
-          <Grid x:Name="Root">
-            <Grid.RenderTransform>
-              <TranslateTransform x:Name="Lift" />
-            </Grid.RenderTransform>
-            <Border Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{TemplateBinding CornerRadius}" />
-            <Border x:Name="HoverLayer"
-                    Background="{ThemeResource SecondaryContainerBrush}"
-                    CornerRadius="{TemplateBinding CornerRadius}"
-                    Opacity="0" />
-            <ContentPresenter Padding="{TemplateBinding Padding}"
-                              VerticalContentAlignment="Center"
-                              Content="{TemplateBinding Content}"
-                              FontFamily="{TemplateBinding FontFamily}"
-                              FontSize="{TemplateBinding FontSize}"
-                              Foreground="{TemplateBinding Foreground}" />
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PointerOver">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="-1" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Pressed">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Disabled" />
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
-  <!--  Dot toggle: the plan's done/undone control (44 hit area, 18 dot).
-       Why a template: a round dot that fills when done; CheckBox lightweight keys keep the square glyph box.  -->
-  <Style x:Key="DotToggleStyle" BasedOn="{StaticResource FocusRingBase}" TargetType="ToggleButton">
-    <Setter Property="Width" Value="44" />
-    <Setter Property="Height" Value="44" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="{ThemeResource OutlineBrush}" />
-    <Setter Property="CornerRadius" Value="22" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ToggleButton">
-          <Grid x:Name="Root" Background="Transparent">
-            <Grid x:Name="Dot"
-                  Width="18"
-                  Height="18"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center"
-                  RenderTransformOrigin="0.5,0.5">
-              <Grid.RenderTransform>
-                <ScaleTransform x:Name="DotScale" />
-              </Grid.RenderTransform>
-              <Ellipse x:Name="Ring"
-                       Fill="{ThemeResource SurfaceBrush}"
-                       Stroke="{TemplateBinding BorderBrush}"
-                       StrokeThickness="1.5" />
-              <Ellipse x:Name="Fill"
-                       Fill="{ThemeResource OnSurfaceBrush}"
-                       Opacity="0" />
-              <Path x:Name="Check"
-                    Width="18"
-                    Height="18"
-                    Data="M5.2 9.3l2.6 2.6l5 -5.2"
-                    Opacity="0"
-                    Stroke="{ThemeResource SurfaceBrush}"
-                    StrokeEndLineCap="Round"
-                    StrokeLineJoin="Round"
-                    StrokeStartLineCap="Round"
-                    StrokeThickness="2" />
-            </Grid>
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24" />
-                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PointerOver">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1.15" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1.15" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.4" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.24" />
-                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Pressed">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.1" />
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.1" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Checked">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.5" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase Amplitude="0.5" EasingMode="EaseOut" /></DoubleAnimation.EasingFunction></DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.24" />
-                    <DoubleAnimation BeginTime="0:0:0.06" Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="CheckedPointerOver">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="1.15" Duration="0:0:0.3" />
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="1.15" Duration="0:0:0.3" />
-                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.24" />
-                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="CheckedPressed">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleX" To="0.92" Duration="0:0:0.1" />
-                    <DoubleAnimation Storyboard.TargetName="DotScale" Storyboard.TargetProperty="ScaleY" To="0.92" Duration="0:0:0.1" />
-                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
-                    <DoubleAnimation Storyboard.TargetName="Check" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.1" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Disabled" />
-                <VisualState x:Name="CheckedDisabled" />
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
   <!--  ============================================================  Text inputs  -->
-  <!--  Search and Add-an-event share one shell: icon, field, trailing hint. Focus = magenta halo.
+  <!--  The search field shell: icon, field, trailing hint. Focus = halo outside the border.
        Why a template: TextBox lightweight keys recolour the field but cannot add the icon slot or the halo outside the border.  -->
   <Style x:Key="FieldBoxStyle" TargetType="TextBox">
     <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSans}" />
+    <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
     <Setter Property="FontSize" Value="14" />
     <Setter Property="MinHeight" Value="44" />
     <Setter Property="Padding" Value="0" />
@@ -480,118 +144,7 @@
     </Setter>
   </Style>
 
-  <!--  Add-an-event row: inset tray on paper  -->
-  <Style x:Key="AddRowBoxStyle" BasedOn="{StaticResource FieldBoxStyle}" TargetType="TextBox">
-    <Setter Property="Background" Value="{ThemeResource TrayBrush}" />
-    <Setter Property="BorderBrush" Value="{ThemeResource TrayRimBrush}" />
-    <Setter Property="MinHeight" Value="48" />
-  </Style>
-
   <!--  ============================================================  Navigation  -->
-  <!--  Sidebar TabBar: the Toolkit TabBar as a bare vertical list  -->
-  <Style x:Key="SidebarTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
-    <Setter Property="Orientation" Value="Vertical" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="MinHeight" Value="0" />
-    <Setter Property="ItemsPanel">
-      <Setter.Value>
-        <ItemsPanelTemplate>
-          <StackPanel Orientation="Vertical" Spacing="4" />
-        </ItemsPanelTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
-  <!--  Sidebar item: a sheet lifts under the current destination.
-       Why a template: a raised paper face with shadow fades in under the selection; TabBarItem lightweight keys recolour a flat plate only.  -->
-  <Style x:Key="SideTabItemStyle" TargetType="utu:TabBarItem">
-    <Setter Property="Foreground" Value="{ThemeResource OnSurfaceBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource PlexSansMedium}" />
-    <Setter Property="FontSize" Value="14.5" />
-    <Setter Property="Height" Value="42" />
-    <Setter Property="Padding" Value="12,0,14,0" />
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="UseSystemFocusVisuals" Value="True" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwFocusBrush}" />
-    <Setter Property="FocusVisualMargin" Value="-2" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="utu:TabBarItem">
-          <Grid x:Name="LayoutRoot" Background="Transparent">
-            <Grid.RenderTransform>
-              <TranslateTransform x:Name="Lift" />
-            </Grid.RenderTransform>
-            <Border x:Name="HoverLayer"
-                    Background="{ThemeResource HoverOverlayBrush}"
-                    CornerRadius="10"
-                    Opacity="0" />
-            <Border x:Name="SelectedFace"
-                    Background="{ThemeResource SurfaceBrush}"
-                    BorderBrush="{ThemeResource SheetRimBrush}"
-                    BorderThickness="1"
-                    CornerRadius="10"
-                    Opacity="0" />
-            <ContentPresenter x:Name="ContentPresenter"
-                              Padding="{TemplateBinding Padding}"
-                              HorizontalContentAlignment="Stretch"
-                              VerticalContentAlignment="Center"
-                              Content="{TemplateBinding Content}"
-                              FontFamily="{TemplateBinding FontFamily}"
-                              FontSize="{TemplateBinding FontSize}"
-                              Foreground="{TemplateBinding Foreground}" />
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PointerOver">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
-                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.22" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Pressed">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Selected">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18" />
-                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.26" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PointerOverSelected">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.18" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="PressedSelected">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="SelectedFace" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.08" />
-                    <DoubleAnimation Storyboard.TargetName="Lift" Storyboard.TargetProperty="Y" To="1" Duration="0:0:0.08" />
-                  </Storyboard>
-                </VisualState>
-                <VisualState x:Name="Disabled">
-                  <VisualState.Setters>
-                    <Setter Target="LayoutRoot.Opacity" Value="0.4" />
-                  </VisualState.Setters>
-                </VisualState>
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-
   <!--  Bottom TabBar: the Toolkit TabBar on paper, its border drawn as a hairline top edge  -->
   <Style x:Key="BottomTabBarStyle" BasedOn="{StaticResource DefaultTabBarStyle}" TargetType="utu:TabBar">
     <Setter Property="Background" Value="{ThemeResource BackgroundBrush}" />
@@ -646,7 +199,7 @@
               </Grid>
               <TextBlock x:Name="Label"
                          HorizontalAlignment="Center"
-                         FontFamily="{StaticResource PlexSansMedium}"
+                         FontFamily="{StaticResource UiFontSemiBold}"
                          FontSize="12"
                          Foreground="{ThemeResource OnSurfaceVariantBrush}"
                          Text="{TemplateBinding Tag}" />
@@ -674,7 +227,7 @@
                   <VisualState.Setters>
                     <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SurfaceBrush}" />
                     <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
-                    <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
                   </VisualState.Setters>
                   <Storyboard>
                     <DoubleAnimation Storyboard.TargetName="Pill" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
@@ -685,7 +238,7 @@
                   <VisualState.Setters>
                     <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SurfaceBrush}" />
                     <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
-                    <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
                     <Setter Target="Pill.Opacity" Value="1" />
                     <Setter Target="PillScale.ScaleX" Value="1" />
                   </VisualState.Setters>
@@ -694,7 +247,7 @@
                   <VisualState.Setters>
                     <Setter Target="ContentPresenter.Foreground" Value="{ThemeResource SurfaceBrush}" />
                     <Setter Target="Label.Foreground" Value="{ThemeResource OnSurfaceBrush}" />
-                    <Setter Target="Label.FontFamily" Value="{StaticResource PlexSansSemiBold}" />
+                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
                     <Setter Target="Pill.Opacity" Value="1" />
                     <Setter Target="PillScale.ScaleX" Value="0.94" />
                   </VisualState.Setters>
@@ -918,86 +471,6 @@
       </Setter.Value>
     </Setter>
   </Style>
-
-  <!--  ============================================================  Surfaces  -->
-  <!--  Paper sheet: Toolkit Outlined card with the raised-paper rim. Sheets are static containers, so hover keeps the surface.  -->
-  <Style x:Key="SheetCardStyle" BasedOn="{StaticResource OutlinedCardContentControlStyle}" TargetType="utu:CardContentControl">
-    <Setter Property="utu:ResourceExtensions.Resources">
-      <Setter.Value>
-        <ResourceDictionary>
-          <!--  Lightweight-styling overrides scoped to this style, aliased per theme like WinUI's own theme resources  -->
-          <ResourceDictionary.ThemeDictionaries>
-            <ResourceDictionary x:Key="Light">
-              <StaticResource x:Key="OutlinedCardContentBackground" ResourceKey="SheetFaceBrush" />
-              <StaticResource x:Key="CardContentBackgroundPointerOver" ResourceKey="SheetFaceBrush" />
-              <StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="SheetRimBrush" />
-            </ResourceDictionary>
-            <ResourceDictionary x:Key="Dark">
-              <StaticResource x:Key="OutlinedCardContentBackground" ResourceKey="SheetFaceBrush" />
-              <StaticResource x:Key="CardContentBackgroundPointerOver" ResourceKey="SheetFaceBrush" />
-              <StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="SheetRimBrush" />
-            </ResourceDictionary>
-          </ResourceDictionary.ThemeDictionaries>
-        </ResourceDictionary>
-      </Setter.Value>
-    </Setter>
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="VerticalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="Background" Value="{ThemeResource SheetFaceBrush}" />
-    <Setter Property="BorderBrush" Value="{ThemeResource SheetRimBrush}" />
-    <Setter Property="CornerRadius" Value="{StaticResource SheetRadius}" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="IsTabStop" Value="False" />
-      </Style>
-
-  <!--  Instrument glass: the same card on the dark fixed ground  -->
-  <Style x:Key="GlassCardStyle" BasedOn="{StaticResource OutlinedCardContentControlStyle}" TargetType="utu:CardContentControl">
-    <Setter Property="utu:ResourceExtensions.Resources">
-      <Setter.Value>
-        <ResourceDictionary>
-          <!--  Lightweight-styling overrides scoped to this style; the glass is the same in both themes  -->
-          <ResourceDictionary.ThemeDictionaries>
-            <ResourceDictionary x:Key="Default">
-              <StaticResource x:Key="OutlinedCardContentBackground" ResourceKey="GlassFixedBrush" />
-              <StaticResource x:Key="CardContentBackgroundPointerOver" ResourceKey="GlassFixedBrush" />
-              <StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="GlassBorderFixedBrush" />
-            </ResourceDictionary>
-          </ResourceDictionary.ThemeDictionaries>
-        </ResourceDictionary>
-      </Setter.Value>
-    </Setter>
-    <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="VerticalAlignment" Value="Stretch" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="Background" Value="{StaticResource GlassFixedBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource GlassBorderFixedBrush}" />
-    <Setter Property="CornerRadius" Value="{StaticResource InstrumentRadius}" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="IsTabStop" Value="False" />
-      </Style>
-
-  <Style x:Key="HairlineStyle" TargetType="Border">
-    <Setter Property="Height" Value="1" />
-    <Setter Property="Background" Value="{ThemeResource OutlineVariantBrush}" />
-  </Style>
-
-  <Style x:Key="GlassRuleStyle" TargetType="Border">
-    <Setter Property="Width" Value="1" />
-    <Setter Property="Background" Value="{StaticResource GlassRuleOnDarkBrush}" />
-  </Style>
-
-  <!--  Status tags (QC)  -->
-  <Style x:Key="TagBorderStyle" TargetType="Border">
-    <Setter Property="CornerRadius" Value="{StaticResource ChipRadius}" />
-    <Setter Property="Padding" Value="8,3,8,4" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="HorizontalAlignment" Value="Right" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-  </Style>
-
 
   <!--  ============================================================  Seaward  -->
   <!--
@@ -1329,56 +802,6 @@
     </Setter>
   </Style>
   <!--  The same segment on the mast  -->
-  <Style x:Key="SwMastSegmentStyle" BasedOn="{StaticResource SwSegmentStyle}" TargetType="RadioButton">
-    <Setter Property="Foreground" Value="{ThemeResource SwMastInk2Brush}" />
-    <Setter Property="FocusVisualPrimaryBrush" Value="{ThemeResource SwMastFocusBrush}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="RadioButton">
-          <Grid x:Name="Root" Background="Transparent">
-            <Border x:Name="Face"
-                    Background="{TemplateBinding Background}"
-                    CornerRadius="4" />
-            <ContentPresenter x:Name="Label"
-                              Padding="{TemplateBinding Padding}"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center"
-                              Content="{TemplateBinding Content}"
-                              FontFamily="{TemplateBinding FontFamily}"
-                              FontSize="{TemplateBinding FontSize}"
-                              Foreground="{TemplateBinding Foreground}" />
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="CommonStates">
-                <VisualState x:Name="Normal" />
-                <VisualState x:Name="PointerOver">
-                  <VisualState.Setters>
-                    <Setter Target="Label.Foreground" Value="{ThemeResource SwMastInkBrush}" />
-                  </VisualState.Setters>
-                </VisualState>
-                <VisualState x:Name="Pressed">
-                  <VisualState.Setters>
-                    <Setter Target="Label.Foreground" Value="{ThemeResource SwMastInkBrush}" />
-                  </VisualState.Setters>
-                </VisualState>
-                <VisualState x:Name="Disabled" />
-              </VisualStateGroup>
-              <VisualStateGroup x:Name="CheckStates">
-                <VisualState x:Name="Checked">
-                  <VisualState.Setters>
-                    <Setter Target="Face.Background" Value="{ThemeResource SwMast2Brush}" />
-                    <Setter Target="Label.Foreground" Value="{ThemeResource SwMastInkBrush}" />
-                    <Setter Target="Label.FontFamily" Value="{StaticResource UiFontBold}" />
-                  </VisualState.Setters>
-                </VisualState>
-                <VisualState x:Name="Unchecked" />
-                <VisualState x:Name="Indeterminate" />
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </Grid>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
 
   <Style x:Key="SwSegTrayStyle" TargetType="Border">
     <Setter Property="Padding" Value="3" />

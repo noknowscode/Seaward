@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-
 namespace UnoSurvey.Services;
 
 /// <summary>
@@ -139,46 +137,5 @@ public sealed class SurveyService(IClock clock) : ISurveyService
             At("P-11", 2, 35, QcStatus.Awaiting));
         var planned = ImmutableList.Create(new PlannedCast("P-12", Nm("P-12")), new PlannedCast("P-13", Nm("P-13")));
         return new SurveyLine("SL-04", 61.9, 43.1, casts, planned);
-    }
-}
-
-public interface IHeadingService
-{
-    /// <summary>Gyro heading and bridge instruments, one reading every 1.2 s.</summary>
-    IAsyncEnumerable<NavReading> Readings(CancellationToken ct);
-}
-
-/// <summary>Sample gyro: the ship holds 063° with a slow swell-driven sway.</summary>
-public sealed class HeadingService(IClock clock) : IHeadingService
-{
-    public static readonly TimeSpan Interval = TimeSpan.FromMilliseconds(1200);
-
-    public async IAsyncEnumerable<NavReading> Readings([EnumeratorCancellation] CancellationToken ct)
-    {
-        var start = DateTimeOffset.UtcNow;
-        while (!ct.IsCancellationRequested)
-        {
-            var t = (DateTimeOffset.UtcNow - start).TotalSeconds;
-            yield return Sample(t, clock.Now);
-            try
-            {
-                await Task.Delay(Interval, ct);
-            }
-            catch (OperationCanceledException)
-            {
-                yield break;
-            }
-        }
-    }
-
-    public static NavReading Sample(double t, DateTimeOffset now)
-    {
-        var heading = 62.4
-            + 1.6 * Math.Sin(2 * Math.PI * t / 9.3)
-            + 0.7 * Math.Sin(2 * Math.PI * t / 3.7 + 1)
-            + 0.25 * Math.Sin(2 * Math.PI * t / 1.9 + 2);
-        var sog = 3.1 + 0.08 * Math.Sin(2 * Math.PI * t / 23);
-        var depth = Math.Round(SectionField.Bathymetry(43.1) + 1.2 * Math.Sin(2 * Math.PI * t / 31));
-        return new NavReading(now, heading, 63, sog, depth, "SW", 18);
     }
 }

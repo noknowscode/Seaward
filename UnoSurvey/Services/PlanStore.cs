@@ -1,7 +1,5 @@
 namespace UnoSurvey.Services;
 
-public enum SavedView { None, SlackOnly, BeforeFront, AwaitingQc }
-
 public enum ThemeChoice { Auto, Day, Night }
 
 public enum SendState { Idle, Sending, Sent }
@@ -81,8 +79,6 @@ public interface IPlanStore
 
     Signal<ImmutableList<PlanEvent>> Added { get; }
 
-    Signal<SavedView> View { get; }
-
     /// <summary>The night plan's cursor. The rail's watch list reads it.</summary>
     Signal<TimeCursor> Cursor { get; }
 
@@ -100,7 +96,6 @@ public sealed class PlanStore(IClock clock, ITideService tides) : IPlanStore
     public Signal<PlanBook> Book { get; } = new(PlanBook.Empty);
     public Signal<ImmutableHashSet<string>> Done { get; } = new(ImmutableHashSet<string>.Empty);
     public Signal<ImmutableList<PlanEvent>> Added { get; } = new(ImmutableList<PlanEvent>.Empty);
-    public Signal<SavedView> View { get; } = new(SavedView.None);
     public Signal<TimeCursor> Cursor { get; } = new(TimeCursor.FollowNow);
 
     /// <summary>Auto unless a capture pins the theme (UNOSURVEY_THEME=Light|Dark), so the shell applies the same one.</summary>

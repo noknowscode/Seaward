@@ -129,35 +129,8 @@
   <data name="Track_Echogram.Content" xml:space="preserve">
     <value>Echogram</value>
   </data>
-  <data name="Along_Title.Text" xml:space="preserve">
-    <value>Along SL-04</value>
-  </data>
-  <data name="App_Name.Text" xml:space="preserve">
-    <value>Seaward</value>
-  </data>
-  <data name="App_NameShort.Text" xml:space="preserve">
-    <value>Seaward</value>
-  </data>
-  <data name="App_Vessel.Text" xml:space="preserve">
-    <value>RV Laurentide</value>
-  </data>
-  <data name="Binnacle_Heading.Text" xml:space="preserve">
-    <value>HEADING · TRUE</value>
-  </data>
-  <data name="Binnacle_Heading2.Text" xml:space="preserve">
-    <value>HEADING · TRUE</value>
-  </data>
-  <data name="Binnacle_NextStation.Text" xml:space="preserve">
-    <value>NEXT STATION</value>
-  </data>
   <data name="Casts_Title.Text" xml:space="preserve">
     <value>Casts on this line</value>
-  </data>
-  <data name="Common_Retry.Content" xml:space="preserve">
-    <value>Try again</value>
-  </data>
-  <data name="Common_Retry2.Content" xml:space="preserve">
-    <value>Try again</value>
   </data>
   <data name="Common_Retry3.Content" xml:space="preserve">
     <value>Try again</value>
@@ -186,74 +159,11 @@
   <data name="Legend_Weather.Text" xml:space="preserve">
     <value>Weather-limited</value>
   </data>
-  <data name="Nav_Casts.Text" xml:space="preserve">
-    <value>Casts and data</value>
-  </data>
-  <data name="Nav_Crew.Text" xml:space="preserve">
-    <value>Crew</value>
-  </data>
-  <data name="Nav_Lines.Text" xml:space="preserve">
-    <value>Survey lines</value>
-  </data>
-  <data name="Nav_Plan.Text" xml:space="preserve">
-    <value>Station plan</value>
-  </data>
-  <data name="Nav_Today.Text" xml:space="preserve">
-    <value>Today</value>
-  </data>
-  <data name="Nav_Views.Text" xml:space="preserve">
-    <value>VIEWS</value>
-  </data>
-  <data name="Nav_Windows.Text" xml:space="preserve">
-    <value>Windows</value>
-  </data>
-  <data name="Nav_Workspace.Text" xml:space="preserve">
-    <value>WORKSPACE</value>
-  </data>
-  <data name="Plan_Add.PlaceholderText" xml:space="preserve">
-    <value>Add an event</value>
-  </data>
-  <data name="Plan_AddHint.Text" xml:space="preserve">
-    <value>Checked against the windows</value>
-  </data>
-  <data name="Plan_Error.Text" xml:space="preserve">
-    <value>The plan could not be built from the tide data.</value>
-  </data>
-  <data name="Plan_Loading.Text" xml:space="preserve">
-    <value>Fitting the day to the tide…</value>
-  </data>
-  <data name="Plan_Logged.Text" xml:space="preserve">
-    <value>logged</value>
-  </data>
-  <data name="Plan_NoMatch.Text" xml:space="preserve">
-    <value>Nothing on the plan matches. Clear the filter to see the whole day.</value>
-  </data>
-  <data name="Plan_Title.Text" xml:space="preserve">
-    <value>Plan of the day</value>
-  </data>
-  <data name="Plan_Title2.Text" xml:space="preserve">
-    <value>Plan of the day</value>
-  </data>
-  <data name="Plan_Title3.Text" xml:space="preserve">
-    <value>Plan of the day</value>
-  </data>
-  <data name="Settings_ReduceMotion.Header" xml:space="preserve">
-    <value>Reduce motion</value>
-  </data>
-  <data name="Settings_ReduceMotion2.Header" xml:space="preserve">
-    <value>Reduce motion</value>
-  </data>
-  <data name="Settings_ReduceMotionHint.Text" xml:space="preserve">
-    <value>Skips the entrance choreography and holds the compass card still between readings.</value>
-  </data>
-  <data name="Settings_Title.Text" xml:space="preserve">
-    <value>DISPLAY</value>
-  </data>
   <data name="Soon_Back.Text" xml:space="preserve">
     <value>Back to today</value>
   </data>
   <data name="Soon_Badge.Text" xml:space="preserve">
-    <value>COMING NEXT</value>
+    <value>Coming next</value>
   </data>
   <data name="Tab_Line.Tag" xml:space="preserve">
     <value>Line</value>
@@ -264,14 +174,8 @@
   <data name="Tab_Windows.Tag" xml:space="preserve">
     <value>Tides</value>
   </data>
-  <data name="Tide_Error.Text" xml:space="preserve">
-    <value>Tide gauge unreachable</value>
-  </data>
   <data name="Tide_Error2.Text" xml:space="preserve">
     <value>Tide gauge unreachable</value>
-  </data>
-  <data name="Tide_Loading.Text" xml:space="preserve">
-    <value>Reading the Rimouski gauge…</value>
   </data>
   <data name="Tide_Loading2.Text" xml:space="preserve">
     <value>Reading the Rimouski gauge…</value>
@@ -281,18 +185,6 @@
   </data>
   <data name="User_RoleVessel.Text" xml:space="preserve">
     <value>Chief scientist · RV Laurentide</value>
-  </data>
-  <data name="View_Front.Text" xml:space="preserve">
-    <value>Before the front</value>
-  </data>
-  <data name="View_Qc.Text" xml:space="preserve">
-    <value>Awaiting QC</value>
-  </data>
-  <data name="View_Slack.Text" xml:space="preserve">
-    <value>Slack water only</value>
-  </data>
-  <data name="Watch_Title.Text" xml:space="preserve">
-    <value>ON WATCH</value>
   </data>
   <data name="Windows_Error.Text" xml:space="preserve">
     <value>Windows need the tide. The gauge did not answer.</value>
@@ -311,9 +203,6 @@
   </data>
   <data name="Windows_PlanLink.Content" xml:space="preserve">
     <value>Plan</value>
-  </data>
-  <data name="Windows_Title.Text" xml:space="preserve">
-    <value>Working windows</value>
   </data>
   <data name="Rail_Vessel.Text" xml:space="preserve">
     <value>RV Laurentide · Leg 2</value>

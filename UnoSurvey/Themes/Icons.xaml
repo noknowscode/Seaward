@@ -2,23 +2,11 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!--
-    One icon set: Tabler Icons (MIT, tabler.io/icons), 24-unit outline paths drawn as strokes by c:LineIcon.
-    The two filled glyphs at the end are chart-key marks in the same 24-unit frame.
+    Shared glyphs: Tabler Icons (MIT, tabler.io/icons), 24-unit outline paths drawn as strokes by c:LineIcon,
+    and the ship marker under the section (filled, same frame).
   -->
-  <x:String x:Key="IconToday">M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5l2.5 -2.5M4 12l1.5 1.5l2.5 -2.5M4 18l1.5 1.5l2.5 -2.5</x:String>
-  <x:String x:Key="IconMapPin">M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0M17.66 16.66l-4.25 4.24a2 2 0 0 1 -2.82 0l-4.25 -4.24a8 8 0 1 1 11.32 0z</x:String>
-  <x:String x:Key="IconWaveSine">M3 12c1.5 -4 3 -6 4.5 -6s3 2 4.5 6s3 6 4.5 6s3 -2 4.5 -6</x:String>
-  <x:String x:Key="IconRoute">M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M12 19h4.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h3.5</x:String>
-  <x:String x:Key="IconChartLine">M3 3v18h18M7 15l4 -4l3 3l5 -6</x:String>
-  <x:String x:Key="IconUsers">M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0 -3 -3.85</x:String>
   <x:String x:Key="IconSearch">M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M21 21l-6 -6</x:String>
-  <x:String x:Key="IconPlus">M12 5v14M5 12h14</x:String>
-  <x:String x:Key="IconX">M6 6l12 12M18 6l-12 12</x:String>
-  <x:String x:Key="IconAdjustments">M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 6h8M16 6h4M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 12h2M10 12h10M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M4 18h11M19 18h1</x:String>
-  <x:String x:Key="IconChevronDown">M6 9l6 6l6 -6</x:String>
   <x:String x:Key="IconChevronRight">M9 6l6 6l-6 6</x:String>
-  <x:String x:Key="IconWind">M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24</x:String>
-  <x:String x:Key="IconTriangle">M12 4l8.5 15h-17z</x:String>
   <x:String x:Key="IconMarkerDown">M5 6h14l-7 12z</x:String>
 
   <!--  Seaward icon set: the prototypes' own 24-unit stroked paths (stroke 1.75, round caps and joins)  -->
@@ -30,16 +18,11 @@
   <x:String x:Key="SwIconCrew">M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M21.5 20a6.5 6.5 0 0 0-4-6</x:String>
   <x:String x:Key="SwIconCheck">M5 12.5l4.5 4.5L19 7.5</x:String>
   <x:String x:Key="SwIconCross">M6.5 6.5l11 11M17.5 6.5l-11 11</x:String>
-  <x:String x:Key="SwIconClock">M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2</x:String>
   <x:String x:Key="SwIconAlert">M12 4l9 16H3zM12 10v4M12 17h.01</x:String>
   <x:String x:Key="SwIconSearch">M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3</x:String>
-  <x:String x:Key="SwIconPlus">M12 5v14M5 12h14</x:String>
   <x:String x:Key="SwIconWater">M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0</x:String>
   <x:String x:Key="SwIconWind">M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8</x:String>
   <x:String x:Key="SwIconSun">M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4</x:String>
-  <x:String x:Key="SwIconMoon">M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z</x:String>
-  <x:String x:Key="SwIconShip">M4 14l2 5h12l2-5zM12 3v11M8 8h8</x:String>
-  <x:String x:Key="SwIconChevron">M9 6l6 6-6 6</x:String>
   <x:String x:Key="SwIconDown">M6 9l6 6 6-6</x:String>
   <x:String x:Key="SwIconGrip">M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01</x:String>
   <x:String x:Key="SwIconSend">M4 12l16-7-6 16-3-7z</x:String>

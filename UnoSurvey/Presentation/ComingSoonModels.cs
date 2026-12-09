@@ -1,18 +1,18 @@
 namespace UnoSurvey.Presentation;
 
 /// <summary>Copy for the destinations that are planned but not designed yet.</summary>
-public record ComingSoon(string Eyebrow, string Title, string Body, string Hint);
+public record ComingSoon(string Title, string Meta, string Body, string Hint);
 
 public partial record CastsDataModel
 {
-    public ComingSoon Info { get; } = new("CASTS AND DATA · 11 FILES", "Casts and data",
+    public ComingSoon Info { get; } = new("Casts and QC", "11 files on this leg",
         "Profiles, property-vs-property plots and QC for every cast on the leg.",
-        "The casts on SL-04 are listed on Along SL-04.");
+        "The casts on SL-04 and their QC status are on Line SL-04.");
 }
 
 public partial record CrewModel
 {
-    public ComingSoon Info { get; } = new("CREW · 9 ABOARD", "Crew",
+    public ComingSoon Info { get; } = new("Crew and watches", "9 aboard",
         "Watches, roles and who is on deck for each job.",
-        "The current watches are in the sidebar.");
+        "Tonight's watches show in the rail while the Night plan is open.");
 }

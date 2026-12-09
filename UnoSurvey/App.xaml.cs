@@ -89,7 +89,6 @@ public partial class App : Application
                     services.AddSingleton<IClock, SystemClock>();
                     services.AddSingleton<ITideService, TideService>();
                     services.AddSingleton<IPlanStore, PlanStore>();
-                    services.AddSingleton<IHeadingService, HeadingService>();
                     services.AddSingleton<ISurveyService, SurveyService>();
                     services.AddHttpClient(TideService.ClientName, client =>
                     {

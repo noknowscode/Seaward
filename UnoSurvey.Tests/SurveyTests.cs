@@ -38,17 +38,4 @@ public class SurveyTests
         SectionField.Band(6.3).Should().Be(8);
         SectionField.Band(9).Should().Be(8);
     }
-
-    [Test]
-    public void Gyro_sways_around_the_course()
-    {
-        for (var t = 0.0; t < 60; t += 1.2)
-        {
-            var r = HeadingService.Sample(t, Fixtures.Anchor);
-            r.Heading.Should().BeInRange(59, 66);
-            r.OnCourse.Should().BeTrue();
-        }
-        Angle.Delta(359, 1).Should().Be(-2);
-        Angle.Delta(1, 359).Should().Be(2);
-    }
 }

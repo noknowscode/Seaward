@@ -1,57 +1,84 @@
 <UserControl x:Class="UnoSurvey.Controls.ComingSoonView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:utu="using:Uno.Toolkit.UI"
-             xmlns:c="using:UnoSurvey.Controls"
              xmlns:uen="using:Uno.Extensions.Navigation.UI"
              IsTabStop="False">
   <ScrollViewer HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
-    <Grid Padding="24,40,24,40">
+    <Grid Padding="28,40,28,40">
       <!--  A planned destination: say what it will hold and where that information lives today  -->
-      <utu:CardContentControl MaxWidth="520"
+      <Border MaxWidth="520"
+              Padding="24,22,24,22"
               VerticalAlignment="Center"
-              Style="{StaticResource SheetCardStyle}"
-                Translation="0,0,12">
-        <StackPanel Padding="32,30,32,28" Spacing="10">
-          <c:BrandMark Width="36"
-                       Height="36"
-                       Margin="0,0,0,8"
-                       HorizontalAlignment="Left" />
-          <TextBlock Style="{StaticResource EyebrowTextStyle}" Text="{Binding Info.Eyebrow}" />
-          <TextBlock AutomationProperties.HeadingLevel="Level1"
-                     Style="{StaticResource DisplayCompactTextStyle}"
-                     Text="{Binding Info.Title}" />
-          <TextBlock Style="{StaticResource BodyTextStyle}"
-                     Text="{Binding Info.Body}"
-                     TextWrapping="Wrap" />
-          <Border Margin="0,10,0,4" Style="{StaticResource HairlineStyle}" />
-          <StackPanel Orientation="Horizontal" Spacing="8">
-            <!--  xaml-lint: allow card - read-only status badge, not a container  -->
-            <Border Padding="7,2,7,3"
-                    VerticalAlignment="Center"
-                    Background="{ThemeResource SecondaryContainerBrush}"
-                    CornerRadius="5">
-              <TextBlock x:Uid="Soon_Badge"
-                         FontFamily="{StaticResource PlexMonoMedium}"
-                         FontSize="10.5"
-                         Foreground="{ThemeResource SecondaryBrush}"
-                         Text="COMING NEXT" />
-            </Border>
-            <TextBlock VerticalAlignment="Center"
-                       Style="{StaticResource MetaTextStyle}"
-                       Text="{Binding Info.Hint}"
+              Style="{StaticResource SwPanelStyle}">
+        <StackPanel Spacing="10">
+          <!--  The Seaward mark: a ball over the waterline, as on the rail  -->
+          <Viewbox Width="36"
+                   Height="36"
+                   Margin="0,0,0,6"
+                   HorizontalAlignment="Left"
+                   AutomationProperties.AccessibilityView="Raw">
+            <Canvas Width="28" Height="28">
+              <Ellipse Canvas.Left="8.5"
+                       Canvas.Top="5"
+                       Width="11"
+                       Height="11"
+                       Fill="{ThemeResource SwInkBrush}" />
+              <Path Data="M3 19.5h22M8 24h12"
+                    Stroke="{ThemeResource SwInkBrush}"
+                    StrokeEndLineCap="Round"
+                    StrokeStartLineCap="Round"
+                    StrokeThickness="1.8" />
+            </Canvas>
+          </Viewbox>
+          <StackPanel>
+            <TextBlock AutomationProperties.HeadingLevel="Level1"
+                       Style="{StaticResource SwPageTitleTextStyle}"
+                       Text="{Binding Info.Title}"
+                       TextTrimming="None"
                        TextWrapping="Wrap" />
+            <TextBlock Margin="0,2,0,0"
+                       Style="{StaticResource SwMetaTextStyle}"
+                       Text="{Binding Info.Meta}" />
           </StackPanel>
-          <Button Margin="0,12,0,0"
+          <TextBlock Style="{StaticResource SwTextStyle}"
+                     Text="{Binding Info.Body}"
+                     TextTrimming="None"
+                     TextWrapping="Wrap" />
+          <Border Margin="0,6,0,2" Style="{StaticResource SwRuleStyle}" />
+          <Grid ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border VerticalAlignment="Top" Style="{StaticResource SwTagStyle}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <Ellipse Width="6"
+                         Height="6"
+                         VerticalAlignment="Center"
+                         Stroke="{ThemeResource SwInk3Brush}"
+                         StrokeThickness="1.2" />
+                <TextBlock x:Uid="Soon_Badge"
+                           Style="{StaticResource SwTagTextStyle}"
+                           Text="Coming next" />
+              </StackPanel>
+            </Border>
+            <TextBlock Grid.Column="1"
+                       Margin="0,3,0,0"
+                       Style="{StaticResource SwSmallTextStyle}"
+                       Text="{Binding Info.Hint}"
+                       TextTrimming="None"
+                       TextWrapping="Wrap" />
+          </Grid>
+          <Button Margin="0,10,0,0"
                   HorizontalAlignment="Left"
                   uen:Navigation.Request="Today"
-                  Style="{StaticResource PrimaryButtonStyle}">
+                  Style="{StaticResource SwPrimaryButtonStyle}">
             <TextBlock x:Uid="Soon_Back"
-                       Style="{StaticResource ButtonTextStyle}"
+                       Foreground="{ThemeResource SwPrimaryInkBrush}"
                        Text="Back to today" />
           </Button>
         </StackPanel>
-      </utu:CardContentControl>
+      </Border>
     </Grid>
   </ScrollViewer>
 </UserControl>
