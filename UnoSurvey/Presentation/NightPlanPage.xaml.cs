@@ -221,7 +221,7 @@ public sealed partial class NightPlanPage : Page
             var origin = Timeline.TransformToVisual(GhostLayer).TransformPoint(new Point(0, 0));
             var x = origin.X + Timeline.XAt(hot.StartF);
             var width = Math.Max(Timeline.XAt(hot.EndF) - Timeline.XAt(hot.StartF), 24);
-            var y = origin.Y + NightTimeline.DeckTop + 5;
+            var y = origin.Y + Timeline.LaneTop(Lane.Deck) + 5;
             Land(p, () => vm?.Drop.Execute(drop), x, y, width, 24);
             return;
         }
@@ -292,7 +292,7 @@ public sealed partial class NightPlanPage : Page
     /// <summary>Which segment is under the pointer, how the job fares there, and where the cursor should sit.</summary>
     private void Hover(QueueCard item, Point onTimeline)
     {
-        var inside = onTimeline.X >= NightTimeline.Gutter && onTimeline.X <= Timeline.ActualWidth - NightTimeline.Gutter
+        var inside = onTimeline.X >= WaterTimeline.Gutter && onTimeline.X <= Timeline.ActualWidth - WaterTimeline.Gutter
                      && onTimeline.Y >= -24 && onTimeline.Y <= Timeline.ActualHeight + 24;
         if (!inside)
         {

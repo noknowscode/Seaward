@@ -12,24 +12,48 @@ public sealed record DragProbe(IImmutableList<SegmentFit> Segments, string HotId
 }
 
 /// <summary>
-/// "Tonight's water": the light row, tide segments, water level, hour ticks, the signal row and the bridge, deck and science
-/// lanes, with the now line and the time cursor. One canvas, so a drag or a scrub redraws without rebuilding any list.
-/// Rows and sizes are the prototype's (.track): 20 / 196 / 24 / 28 / 34 / 34 / 34.
+/// The water over a span of hours: the light row, tide segments, water level, hour ticks, the signal row and the lanes, with
+/// the now line and (night plan) the time cursor. One canvas, so a drag or a scrub redraws without rebuilding any list.
+/// Two layouts from the prototypes' .track rows: the night plan's 20 / 196 / 24 / 28 / 34 × 3 (bridge, deck, science) and
+/// Today's 20 / 150 / 24 / 28 / 32 × 2 (deck, bridge).
 /// </summary>
-public sealed partial class NightTimeline : SKCanvasElement
+public sealed partial class WaterTimeline : SKCanvasElement
 {
     /// <summary>Room each side of the track for labels centred on its ends. The page offsets the canvas by it.</summary>
     public const float Gutter = 14;
 
-    public const float SunH = 20, ChartH = 196, TicksH = 24, SignalH = 28, LaneH = 34;
-    public const float ChartTop = SunH, TicksTop = ChartTop + ChartH, SignalTop = TicksTop + TicksH, BridgeTop = SignalTop + SignalH;
-    public const float DeckTop = BridgeTop + LaneH, ScienceTop = DeckTop + LaneH, TotalH = ScienceTop + LaneH;
+    public const float SunH = 20, TicksH = 24, SignalH = 28;
+
+    /// <summary>Row tops for one layout. Levels map to y as each prototype's polyline does.</summary>
+    private sealed record Rows(float ChartH, float LaneH, Lane[] Lanes, bool Day)
+    {
+        public float ChartTop => SunH;
+
+        public float TicksTop => ChartTop + ChartH;
+
+        public float SignalTop => TicksTop + TicksH;
+
+        public float LanesTop => SignalTop + SignalH;
+
+        public float TotalH => LanesTop + Lanes.Length * LaneH;
+
+        public float LaneTop(Lane lane) => LanesTop + Array.IndexOf(Lanes, lane) * LaneH;
+
+        /// <summary>Night: 0 m 10 px off the floor, 4.6 m at the top band. Day: 0.3 m 8 px off the floor, 4.5 m 14 px from the top.</summary>
+        public float LevelY(double metres) => Day
+            ? ChartTop + (float)(ChartH - 8 - (metres - 0.3) / 4.2 * (ChartH - 22))
+            : ChartTop + (float)(186 - metres / 4.6 * 168);
+    }
+
+    private static readonly Rows NightRows = new(196, 34, [Lane.Bridge, Lane.Deck, Lane.Science], Day: false);
+    private static readonly Rows DayRows = new(150, 32, [Lane.Deck, Lane.Bridge], Day: true);
 
     private SwInk _ink = SwInk.Day;
+    private Rows R = NightRows;
 
-    public NightTimeline()
+    public WaterTimeline()
     {
-        Height = TotalH;
+        Height = R.TotalH;
         SizeChanged += (_, _) => Invalidate();
         Loaded += (_, _) => SyncTheme();
         ActualThemeChanged += (_, _) => SyncTheme();
@@ -53,8 +77,27 @@ public sealed partial class NightTimeline : SKCanvasElement
     public static readonly DependencyProperty CursorLiveProperty = Redraws(nameof(CursorLive), typeof(bool), false);
     public static readonly DependencyProperty ProbeProperty = Redraws(nameof(Probe), typeof(DragProbe), null);
 
+    public static readonly DependencyProperty IsDayLayoutProperty = DependencyProperty.Register(
+        nameof(IsDayLayout), typeof(bool), typeof(WaterTimeline), new PropertyMetadata(false, (d, e) =>
+        {
+            var t = (WaterTimeline)d;
+            t.R = (bool)e.NewValue ? DayRows : NightRows;
+            t.Height = t.R.TotalH;
+            t.Invalidate();
+        }));
+
+    /// <summary>Today's rows (chart 150, deck then bridge lanes at 32) in place of the night plan's.</summary>
+    public bool IsDayLayout
+    {
+        get => (bool)GetValue(IsDayLayoutProperty);
+        set => SetValue(IsDayLayoutProperty, value);
+    }
+
+    /// <summary>Top of a lane in this canvas's coordinates.</summary>
+    public double LaneTop(Lane lane) => R.LaneTop(lane);
+
     private static DependencyProperty Redraws(string name, Type type, object? fallback)
-        => DependencyProperty.Register(name, type, typeof(NightTimeline), new PropertyMetadata(fallback, (d, _) => ((NightTimeline)d).Invalidate()));
+        => DependencyProperty.Register(name, type, typeof(WaterTimeline), new PropertyMetadata(fallback, (d, _) => ((WaterTimeline)d).Invalidate()));
 
     public TimelineScene? Scene
     {
@@ -86,9 +129,6 @@ public sealed partial class NightTimeline : SKCanvasElement
     /// <summary>x in this canvas's coordinates for a fraction of the night.</summary>
     public double XAt(double f) => Gutter + f * Math.Max(1, ActualWidth - 2 * Gutter);
 
-    /// <summary>The water's y for a level in metres: 0 m sits 10 px off the chart's floor, 4.6 m at its top band.</summary>
-    public static float LevelY(double metres) => ChartTop + (float)(186 - metres / 4.6 * 168);
-
     protected override void RenderOverride(SKCanvas canvas, Size area)
     {
         var s = Scene;
@@ -117,11 +157,12 @@ public sealed partial class NightTimeline : SKCanvasElement
         {
             foreach (var t in s.Ticks.Skip(1).Take(s.Ticks.Count - 2))
             {
-                canvas.DrawRect(MathF.Round(X(t.Left)), ChartTop, 1, ChartH, grid);
+                canvas.DrawRect(MathF.Round(X(t.Left)), R.ChartTop, 1, R.ChartH, grid);
             }
         }
 
         DrawWater(canvas, s, ink, X);
+        DrawExtremes(canvas, s, ink, X, w, numBold, num);
         if (probe?.Hot is { } hot)
         {
             DrawDropTag(canvas, ink, X(hot.Left), X(hot.Left + hot.Width), hot, bold);
@@ -132,7 +173,7 @@ public sealed partial class NightTimeline : SKCanvasElement
         {
             var f = t.Day ? numBold : num;
             using var p = Ink.Fill(t.Day ? ink.Ink : ink.Ink2);
-            canvas.DrawText(t.Label, X(t.Left), TicksTop + 17, SKTextAlign.Center, f, p);
+            canvas.DrawText(t.Label, X(t.Left), R.TicksTop + 17, SKTextAlign.Center, f, p);
         }
 
         DrawLaneRules(canvas, ink, w);
@@ -143,10 +184,10 @@ public sealed partial class NightTimeline : SKCanvasElement
         {
             var x = X(s.NowLeft);
             using var line = Ink.Fill(ink.AmberFill);
-            canvas.DrawRect(x - 1, ChartTop, 2, TotalH - ChartTop, line);
+            canvas.DrawRect(x - 1, R.ChartTop, 2, R.TotalH - R.ChartTop, line);
             using var dot = Ink.Fill(ink.AmberFill);
             using var ring = Ink.Stroke(ink.Surface, 2);
-            var y = LevelY(s.LevelAt(s.NowLeft));
+            var y = R.LevelY(s.LevelAt(s.NowLeft));
             canvas.DrawCircle(x, y, 5.5f, dot);
             canvas.DrawCircle(x, y, 5.5f, ring);
             Pill(canvas, s.NowText, x, 1, nowFont, ink.AmberFill, SwInk.OnAmber, 6, 17, w, radius: 4);
@@ -157,8 +198,8 @@ public sealed partial class NightTimeline : SKCanvasElement
         {
             var x = MathF.Round(X(cf)) + 0.5f;
             using var rule = CursorLive ? Ink.Stroke(ink.Ink, 1, 3, 3) : Ink.Stroke(ink.Ink, 1);
-            canvas.DrawLine(x, ChartTop, x, TotalH, rule);
-            var y = LevelY(s.LevelAt(cf));
+            canvas.DrawLine(x, R.ChartTop, x, R.TotalH, rule);
+            var y = R.LevelY(s.LevelAt(cf));
             using var bead = Ink.Fill(ink.Surface);
             using var beadRing = Ink.Stroke(ink.Ink, 2);
             canvas.DrawCircle(x, y, 4.5f, bead);
@@ -196,14 +237,17 @@ public sealed partial class NightTimeline : SKCanvasElement
             }
         }
         canvas.Restore();
-        Pill(canvas, s.SunriseText, X(s.SunriseLeft), 0, small, ink.Surface, ink.Ink2, 6, 18, w, radius: 4);
+        if (s.SunriseText.Length > 0)
+        {
+            Pill(canvas, s.SunriseText, X(s.SunriseLeft), 0, small, ink.Surface, ink.Ink2, 6, 18, w, radius: 4);
+        }
     }
 
-    private static void DrawBands(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, SKFont label, DragProbe? probe)
+    private void DrawBands(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, SKFont label, DragProbe? probe)
     {
         foreach (var b in s.Bands)
         {
-            var r = new SKRect(X(b.Left), ChartTop, X(b.Left + b.Width), ChartTop + ChartH);
+            var r = new SKRect(X(b.Left), R.ChartTop, X(b.Left + b.Width), R.ChartTop + R.ChartH);
             if (b.Kind == SegmentKind.Slack)
             {
                 using var fill = Ink.Fill(ink.Inset);
@@ -264,29 +308,29 @@ public sealed partial class NightTimeline : SKCanvasElement
             }
             rowEnds[row] = x + label.MeasureText(text);
             using var p = Ink.Fill(b.Kind == SegmentKind.Front ? ink.PortInk : ink.Ink2);
-            canvas.DrawText(text, x, ChartTop + 18 + row * 15, SKTextAlign.Left, label, p);
+            canvas.DrawText(text, x, R.ChartTop + 18 + row * 15, SKTextAlign.Left, label, p);
         }
     }
 
-    private static void DrawWater(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X)
+    private void DrawWater(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X)
     {
         var all = s.Past.Concat(s.Future).GroupBy(p => p.F).Select(g => g.First()).OrderBy(p => p.F).ToList();
         if (all.Count < 2)
         {
             return;
         }
-        var floor = ChartTop + ChartH;
+        var floor = R.ChartTop + R.ChartH;
         using (var builder = new SKPathBuilder())
         {
             builder.MoveTo(X(all[0].F), floor);
             foreach (var p in all)
             {
-                builder.LineTo(X(p.F), LevelY(p.Level));
+                builder.LineTo(X(p.F), R.LevelY(p.Level));
             }
             builder.LineTo(X(all[^1].F), floor);
             builder.Close();
             using var area = builder.Snapshot();
-            using var shader = SKShader.CreateLinearGradient(new SKPoint(0, ChartTop), new SKPoint(0, floor),
+            using var shader = SKShader.CreateLinearGradient(new SKPoint(0, R.ChartTop), new SKPoint(0, floor),
                 [ink.TideFill.A(0.34), ink.TideFill.A(0.03)], SKShaderTileMode.Clamp);
             using var fill = new SKPaint { Shader = shader, IsAntialias = true, Style = SKPaintStyle.Fill };
             canvas.DrawPath(area, fill);
@@ -295,7 +339,28 @@ public sealed partial class NightTimeline : SKCanvasElement
         Trace(canvas, s.Past, X, Ink.Stroke(ink.TidePast, 2.2f));
     }
 
-    private static void Trace(SKCanvas canvas, IImmutableList<LevelSample> samples, Func<double, float> X, SKPaint paint)
+    /// <summary>"HW 08:35 3.9 m" under a high water, over a low; one beside the now line starts at it instead of centring.</summary>
+    private void DrawExtremes(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, float w, SKFont bold, SKFont plain)
+    {
+        foreach (var e in s.Extremes)
+        {
+            var head = e.Text + " ";
+            var tw = bold.MeasureText(head) + plain.MeasureText(e.Height) + 10;
+            var y = R.LevelY(e.Level);
+            var top = e.After || e.High ? y + 10 : y - 28;
+            var left = e.After ? X(e.Left) : X(e.Left) - tw / 2;
+            left = Math.Clamp(left, Gutter, w - Gutter - tw);
+            var r = new SKRect(left, top, left + tw, top + 18);
+            using var bg = Ink.Fill(ink.Surface);
+            canvas.DrawRoundRect(r, 4, 4, bg);
+            using var strong = Ink.Fill(ink.Ink);
+            using var soft = Ink.Fill(ink.Ink2);
+            canvas.DrawText(head, r.Left + 5, r.Top + 13, SKTextAlign.Left, bold, strong);
+            canvas.DrawText(e.Height, r.Left + 5 + bold.MeasureText(head), r.Top + 13, SKTextAlign.Left, plain, soft);
+        }
+    }
+
+    private void Trace(SKCanvas canvas, IImmutableList<LevelSample> samples, Func<double, float> X, SKPaint paint)
     {
         using (paint)
         {
@@ -304,22 +369,22 @@ public sealed partial class NightTimeline : SKCanvasElement
                 return;
             }
             using var builder = new SKPathBuilder();
-            builder.MoveTo(X(samples[0].F), LevelY(samples[0].Level));
+            builder.MoveTo(X(samples[0].F), R.LevelY(samples[0].Level));
             foreach (var p in samples.Skip(1))
             {
-                builder.LineTo(X(p.F), LevelY(p.Level));
+                builder.LineTo(X(p.F), R.LevelY(p.Level));
             }
             using var path = builder.Snapshot();
             canvas.DrawPath(path, paint);
         }
     }
 
-    private static void DrawDropTag(SKCanvas canvas, SwInk ink, float left, float right, SegmentFit hot, SKFont bold)
+    private void DrawDropTag(SKCanvas canvas, SwInk ink, float left, float right, SegmentFit hot, SKFont bold)
     {
         var text = hot.DropText;
         var tw = bold.MeasureText(text);
         var cx = (left + right) / 2;
-        var r = new SKRect(cx - tw / 2 - 9, ChartTop + ChartH - 10 - 24, cx + tw / 2 + 9, ChartTop + ChartH - 10);
+        var r = new SKRect(cx - tw / 2 - 9, R.ChartTop + R.ChartH - 10 - 24, cx + tw / 2 + 9, R.ChartTop + R.ChartH - 10);
         using var shadow = new SKPaint
         {
             Color = SKColors.Black.A(ink.IsNight ? 0.5 : 0.22),
@@ -335,20 +400,20 @@ public sealed partial class NightTimeline : SKCanvasElement
         canvas.DrawText(text, cx, r.Top + 16.5f, SKTextAlign.Center, bold, fg);
     }
 
-    private static void DrawLaneRules(SKCanvas canvas, SwInk ink, float w)
+    private void DrawLaneRules(SKCanvas canvas, SwInk ink, float w)
     {
         using var dashed = Ink.Stroke(ink.Rule, 1, 4, 3);
-        canvas.DrawLine(Gutter, BridgeTop - 0.5f, w - Gutter, BridgeTop - 0.5f, dashed);
+        canvas.DrawLine(Gutter, R.LanesTop - 0.5f, w - Gutter, R.LanesTop - 0.5f, dashed);
         using var solid = Ink.Fill(ink.Rule);
-        foreach (var bottom in new[] { DeckTop, ScienceTop, TotalH })
+        foreach (var lane in R.Lanes)
         {
-            canvas.DrawRect(Gutter, bottom - 1, w - 2 * Gutter, 1, solid);
+            canvas.DrawRect(Gutter, R.LaneTop(lane) + R.LaneH - 1, w - 2 * Gutter, 1, solid);
         }
     }
 
     // ------------------------------------------------------------ signal row
 
-    private static void DrawRams(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, DragProbe? probe)
+    private void DrawRams(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, DragProbe? probe)
     {
         var rams = s.Rams.Select(r => (r.Left, r.Width, r.Done, r.Lights, Preview: false)).ToList();
         if (probe?.Hot is { Fits: true } hot)
@@ -360,7 +425,7 @@ public sealed partial class NightTimeline : SKCanvasElement
             var x0 = X(left);
             var x1 = X(left + width);
             canvas.Save();
-            canvas.Translate(x0, SignalTop);
+            canvas.Translate(x0, R.SignalTop);
             using var layer = new SKPaint { Color = SKColors.White.A(done ? 0.45 : preview ? 0.9 : 1) };
             canvas.SaveLayer(layer);
             Glyph(canvas, ink, lights);
@@ -405,11 +470,11 @@ public sealed partial class NightTimeline : SKCanvasElement
 
     // ------------------------------------------------------------ lanes
 
-    private static void DrawChips(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, float tw, SKFont label, DragProbe? probe)
+    private void DrawChips(SKCanvas canvas, TimelineScene s, SwInk ink, Func<double, float> X, float tw, SKFont label, DragProbe? probe)
     {
-        foreach (var lane in new[] { Lane.Bridge, Lane.Deck, Lane.Science })
+        foreach (var lane in R.Lanes)
         {
-            var top = lane switch { Lane.Bridge => BridgeTop, Lane.Deck => DeckTop, _ => ScienceTop };
+            var top = R.LaneTop(lane);
             if (lane == Lane.Deck && probe?.Hot is { Fits: true } hot)
             {
                 var slot = new SKRect(X(hot.StartF), top + 4, X(hot.EndF), top + 30);
@@ -427,7 +492,8 @@ public sealed partial class NightTimeline : SKCanvasElement
                 var x0 = X(c.Left);
                 var x1 = Math.Max(x0 + 6, X(c.Left + c.Width));
                 var next = i + 1 < chips.Count ? X(chips[i + 1].Left) : X(1);
-                DrawChip(canvas, ink, lane, c, new SKRect(x0, top + 5, x1, top + 29), next - x1, label);
+                var chipTop = top + (R.LaneH - 24) / 2;
+                DrawChip(canvas, ink, lane, c, new SKRect(x0, chipTop, x1, chipTop + 24), next - x1, label);
             }
         }
     }
@@ -439,7 +505,9 @@ public sealed partial class NightTimeline : SKCanvasElement
         {
             ChipTone.Now => (ink.AmberWash, ink.AmberFill, ink.AmberInk, false, false),
             ChipTone.Done => (bridge ? SKColors.Transparent : ink.Inset, ink.Rule, ink.Ink3, bridge, false),
-            _ => bridge ? (SKColors.Transparent, ink.RuleStrong, ink.Ink2, true, false) : (ink.Inset, ink.Ink, ink.Ink, false, true),
+            _ when bridge => (SKColors.Transparent, ink.RuleStrong, ink.Ink2, true, false),
+            ChipTone.Plain => (ink.Surface, ink.RuleStrong, ink.Ink, false, false),
+            _ => (ink.Inset, ink.Ink, ink.Ink, false, true),
         };
 
         using (var bg = Ink.Fill(fill))

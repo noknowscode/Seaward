@@ -276,21 +276,6 @@
   <data name="Tide_Loading2.Text" xml:space="preserve">
     <value>Lecture du marégraphe de Rimouski…</value>
   </data>
-  <data name="Today_LogEvent.Text" xml:space="preserve">
-    <value>Consigner</value>
-  </data>
-  <data name="Today_LogEvent2.Text" xml:space="preserve">
-    <value>Consigner</value>
-  </data>
-  <data name="Today_Search.PlaceholderText" xml:space="preserve">
-    <value>Chercher stations, lignes, profils</value>
-  </data>
-  <data name="Today_SearchPhone.PlaceholderText" xml:space="preserve">
-    <value>Chercher dans le plan</value>
-  </data>
-  <data name="Today_Title.Text" xml:space="preserve">
-    <value>Aujourd’hui</value>
-  </data>
   <data name="User_Role.Text" xml:space="preserve">
     <value>Chef scientifique</value>
   </data>
@@ -485,5 +470,80 @@
   </data>
   <data name="Night_WindowsTonight.Text" xml:space="preserve">
     <value>Fenêtres cette nuit</value>
+  </data>
+  <data name="Today_Along.Text" xml:space="preserve">
+    <value>Le long de SL-04</value>
+  </data>
+  <data name="Today_AtTheShip.Text" xml:space="preserve">
+    <value>Au navire</value>
+  </data>
+  <data name="Today_Brief.Text" xml:space="preserve">
+    <value>Informer le pont</value>
+  </data>
+  <data name="Today_ClearSearch.Text" xml:space="preserve">
+    <value>Effacer la recherche</value>
+  </data>
+  <data name="Today_CondAir.Text" xml:space="preserve">
+    <value>Air · eau</value>
+  </data>
+  <data name="Today_CondCurrent.Text" xml:space="preserve">
+    <value>Courant</value>
+  </data>
+  <data name="Today_CondSea.Text" xml:space="preserve">
+    <value>Mer</value>
+  </data>
+  <data name="Today_CondSun.Text" xml:space="preserve">
+    <value>Soleil</value>
+  </data>
+  <data name="Today_CondVisibility.Text" xml:space="preserve">
+    <value>Visibilité</value>
+  </data>
+  <data name="Today_CondWind.Text" xml:space="preserve">
+    <value>Vent</value>
+  </data>
+  <data name="Today_LaneBridge.Text" xml:space="preserve">
+    <value>Passerelle</value>
+  </data>
+  <data name="Today_LaneDeck.Text" xml:space="preserve">
+    <value>Pont</value>
+  </data>
+  <data name="Today_LaneLight.Text" xml:space="preserve">
+    <value>Lumière</value>
+  </data>
+  <data name="Today_LaneSignal.Text" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Today_LegendSignal.Text" xml:space="preserve">
+    <value>Marques ou feux hissés</value>
+  </data>
+  <data name="Today_LegendSlack.Text" xml:space="preserve">
+    <value>Étale, moins de 1 nd</value>
+  </data>
+  <data name="Today_LegendWater.Text" xml:space="preserve">
+    <value>Niveau d’eau</value>
+  </data>
+  <data name="Today_LegendWeather.Text" xml:space="preserve">
+    <value>Limité par la météo</value>
+  </data>
+  <data name="Today_LogEvent.Text" xml:space="preserve">
+    <value>Consigner</value>
+  </data>
+  <data name="Today_NextTag.Text" xml:space="preserve">
+    <value>Ensuite</value>
+  </data>
+  <data name="Today_OpenJob.Text" xml:space="preserve">
+    <value>Ouvrir la tâche</value>
+  </data>
+  <data name="Today_Search.PlaceholderText" xml:space="preserve">
+    <value>Chercher stations, profils, équipage</value>
+  </data>
+  <data name="Today_Tide.Text" xml:space="preserve">
+    <value>Marée et fenêtres de travail</value>
+  </data>
+  <data name="Today_ViewEchogram.Content" xml:space="preserve">
+    <value>Échogramme</value>
+  </data>
+  <data name="Today_ViewTemperature.Content" xml:space="preserve">
+    <value>Température</value>
   </data>
 </root>

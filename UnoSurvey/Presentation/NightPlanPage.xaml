@@ -274,7 +274,7 @@
                     </Grid>
 
                     <Grid x:Name="Track" Grid.Column="1">
-                      <c:NightTimeline x:Name="Timeline"
+                      <c:WaterTimeline x:Name="Timeline"
                                        Margin="-14,0,-14,0"
                                        AutomationProperties.Name="Tonight's water: tide segments, water level and the bridge, deck and science lanes"
                                        CursorFraction="{Binding At.Fraction}"

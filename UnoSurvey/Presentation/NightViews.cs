@@ -2,69 +2,9 @@ using System.Globalization;
 
 namespace UnoSurvey.Presentation;
 
-public enum ChipTone { Planned, Now, Done }
-
 public enum StationState { None, Done, Planned, Queued }
 
 public enum NeedIcon { Water, Wind, Sun }
-
-/// <summary>A strip of the light row: dark before sunrise, lit after.</summary>
-public sealed record Shade(double Left, double Width, bool Lit);
-
-/// <summary>A tide segment as drawn: slack and front bands carry a tag, open water does not.</summary>
-public sealed record BandMark(string SegmentId, double Left, double Width, SegmentKind Kind, string Tag);
-
-public sealed record TickMark(double Left, string Label, bool Day);
-
-/// <summary>Water level at a fraction of the night.</summary>
-public sealed record LevelSample(double F, double Level);
-
-/// <summary>An activity on a lane. LongLabel and ShortLabel are the label candidates; the canvas fits one inside or beside the chip.</summary>
-public sealed record LaneChip(Lane Lane, double Left, double Width, string LongLabel, string ShortLabel, ChipTone Tone);
-
-/// <summary>A deck job's restricted-ability signal on the signal row. Lights at night, shapes by day.</summary>
-public sealed record RamMark(double Left, double Width, bool Done, bool Lights);
-
-/// <summary>Everything the timeline canvas draws that does not move with the cursor or a drag.</summary>
-public sealed record TimelineScene(
-    IImmutableList<Shade> Sun,
-    double SunriseLeft,
-    string SunriseText,
-    IImmutableList<BandMark> Bands,
-    IImmutableList<TickMark> Ticks,
-    IImmutableList<LevelSample> Past,
-    IImmutableList<LevelSample> Future,
-    double NowLeft,
-    string NowText,
-    IImmutableList<RamMark> Rams,
-    IImmutableList<LaneChip> Chips)
-{
-    public bool HasNow => NowLeft is >= 0 and <= 1;
-
-    /// <summary>Water level at a fraction, read off the drawn trace.</summary>
-    public double LevelAt(double f)
-    {
-        var all = Past.Concat(Future).OrderBy(s => s.F).ToList();
-        if (all.Count == 0)
-        {
-            return 0;
-        }
-        if (f <= all[0].F)
-        {
-            return all[0].Level;
-        }
-        for (var i = 1; i < all.Count; i++)
-        {
-            if (all[i].F >= f)
-            {
-                var (a, b) = (all[i - 1], all[i]);
-                var k = b.F > a.F ? (f - a.F) / (b.F - a.F) : 0;
-                return a.Level + (b.Level - a.Level) * k;
-            }
-        }
-        return all[^1].Level;
-    }
-}
 
 /// <summary>How a queued job fares in one segment: the drag's band tint, drop tag and ghost status.</summary>
 public sealed record SegmentFit(
@@ -310,7 +250,7 @@ public static class NightViews
             .ToImmutableList();
 
         return new TimelineScene(sun, sunrise, $"sunrise {Hhmm(night.Sunrise)}", bands, ticks, past.ToImmutableList(), future.ToImmutableList(),
-            night.IsNowInside ? night.Fraction(v.Now) : -1, $"Now {Hhmm(v.Now)}", rams, chips);
+            night.IsNowInside ? night.Fraction(v.Now) : -1, $"Now {Hhmm(v.Now)}", rams, chips, []);
     }
 
     // ------------------------------------------------------------ cursor
